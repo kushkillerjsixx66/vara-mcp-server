@@ -535,7 +535,7 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
     return merged
 
 
-def _merge_state_text(name: str, local_text: str) -> str:
+def _merge_state_text(name: str, local_text: str, remote_text: Optional[str] = None) -> str:
     """Union-merge local state with the durable copy before persisting.
 
     Audit 2026-11-27, finding M6: persist_state_files used to overwrite the
@@ -555,7 +555,8 @@ def _merge_state_text(name: str, local_text: str) -> str:
       (the pre-fix behavior), so a corrupt durable copy never blocks a
       persist.
     """
-    remote_text = _store_get_text(_state_path(name))
+    if remote_text is None:
+        remote_text = _store_get_text(_state_path(name))
     if not remote_text:
         return local_text
     try:
@@ -663,19 +664,19 @@ def hydrate_from_durable() -> dict:
             continue
         try:
             if dest.exists():
-                if name == "veil_hold.json":
-                    local_text = dest.read_text(encoding="utf-8")
-                    try:
-                        merged = _merge_veil_hold(
-                            json.loads(local_text), json.loads(remote_text)
-                        )
-                        reconciled = json.dumps(merged, indent=2, default=str)
-                        if reconciled != local_text:
-                            dest.write_text(reconciled, encoding="utf-8")
-                            result["hydrated_state"] += 1
-                    except Exception:
-                        # Keep the existing local file if either side is malformed.
-                        pass
+                # Reconcile every durable state file into an existing warm
+                # instance, not only Veil. Otherwise read-only requests can
+                # observe stale Vault-signal, trajectory, or drift state
+                # until that instance happens to perform a later write.
+                local_text = dest.read_text(encoding="utf-8")
+                try:
+                    reconciled = _merge_state_text(name, local_text, remote_text)
+                    if reconciled != local_text:
+                        dest.write_text(reconciled, encoding="utf-8")
+                        result["hydrated_state"] += 1
+                except Exception:
+                    # Preserve the local hot cache if either side is malformed.
+                    pass
                 continue
             dest.write_text(remote_text, encoding="utf-8")
             result["hydrated_state"] += 1
