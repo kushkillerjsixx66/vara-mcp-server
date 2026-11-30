@@ -377,3 +377,52 @@ def test_blob_put_access_header_matches_store_mode(monkeypatch):
     monkeypatch.setenv("VARA_BLOB_ACCESS", "private")
     assert durable._blob_put_text("data/x.json", "{}") is True
     assert seen == ["public", "private"]
+
+
+def test_blob_index_cas_retries_and_preserves_concurrent_scan(monkeypatch):
+    """A stale ETag retry merges both scan-index writers without data loss."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "private")
+    local = [{"scan_id": "local-scan", "timestamp": "2026-11-30T10:02:00Z"}]
+    remote_versions = [
+        ('[{"scan_id":"older-scan"}]', '"etag-1"'),
+        ('[{"scan_id":"older-scan"},{"scan_id":"other-writer"}]', '"etag-2"'),
+    ]
+    reads = []
+    writes = []
+
+    def fake_read(path):
+        reads.append(path)
+        return remote_versions[min(len(reads) - 1, 1)]
+
+    def fake_put(path, content, etag):
+        writes.append((path, json.loads(content), etag))
+        return 412 if len(writes) == 1 else 200
+
+    monkeypatch.setattr(durable, "_blob_get_text_with_etag", fake_read)
+    monkeypatch.setattr(durable, "_blob_put_text_conditional", fake_put)
+
+    assert durable.save_index(local) is True
+    assert len(reads) == 2
+    assert len(writes) == 2
+    saved = writes[-1][1]
+    assert [item["scan_id"] for item in saved] == [
+        "local-scan", "older-scan", "other-writer"
+    ]
+    assert writes[-1][2] == '"etag-2"'
+
+
+def test_blob_index_public_reconcile_preserves_concurrent_scan(monkeypatch):
+    """Route 1 (2026-11-30): on a public store the index write reconciles
+    instead of refusing — local and remote entries both survive."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    path = durable._index_path()
+    store = {path: json.dumps([{"scan_id": "older-scan"}])}
+    _public_store_fakes(monkeypatch, store)
+
+    assert durable.save_index([{"scan_id": "local-scan"}]) is True
+    saved = json.loads(store[path])
+    assert {item["scan_id"] for item in saved} == {"local-scan", "older-scan"}

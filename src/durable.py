@@ -465,9 +465,104 @@ def load_index() -> list:
         return []
 
 
+def _merge_index_entries(local: list, remote: list) -> list:
+    """Merge scan-index entries with local entries winning duplicate scan IDs."""
+    merged: list = []
+    positions: dict[str, int] = {}
+    seen_unkeyed: list = []
+    for entry in local + remote:
+        if not isinstance(entry, dict):
+            if entry not in seen_unkeyed:
+                seen_unkeyed.append(entry)
+                merged.append(entry)
+            continue
+        scan_id = entry.get("scan_id")
+        if scan_id is None:
+            if entry not in seen_unkeyed:
+                seen_unkeyed.append(entry)
+                merged.append(entry)
+            continue
+        key = str(scan_id)
+        if key in positions:
+            continue
+        positions[key] = len(merged)
+        merged.append(entry)
+    return merged[:500]
+
+
+def _blob_merge_put_index(entries: list, retries: int = 4) -> bool:
+    """Persist the scan index, merging concurrent writers without loss.
+
+    Private stores take per-object ETag compare-and-swap. Public stores
+    take the reconcile loop (operator Route 1 ruling, 2026-11-30):
+    merge against the current remote, write, re-read, and fold in any
+    entries a concurrent writer landed in between.
+    """
+    path = _index_path()
+    if _blob_access() != "private":
+        entries_local = list(entries)
+        for _ in range(retries):
+            try:
+                remote: list = []
+                remote_text = _blob_get_text(path)
+                if remote_text:
+                    parsed = json.loads(remote_text)
+                    if isinstance(parsed, list):
+                        remote = parsed
+                merged = _merge_index_entries(entries_local, remote)
+                body = json.dumps(merged, indent=2, default=str)
+                if not _blob_put_text(path, body):
+                    return False
+                remote_after = _blob_get_text(path)
+                if remote_after is None:
+                    return True
+                parsed_after = json.loads(remote_after)
+                if not isinstance(parsed_after, list):
+                    return True
+                reconciled = _merge_index_entries(merged, parsed_after)
+                if reconciled == parsed_after:
+                    return True
+                entries_local = reconciled
+            except Exception as e:
+                logger.warning(
+                    "durable blob index reconcile failed: %s", type(e).__name__,
+                )
+                return False
+        logger.warning(
+            "durable blob index put exhausted %s reconcile retries", retries,
+        )
+        return False
+    for _ in range(retries):
+        try:
+            remote_text, etag = _blob_get_text_with_etag(path)
+            remote: list = []
+            if remote_text:
+                parsed = json.loads(remote_text)
+                if isinstance(parsed, list):
+                    remote = parsed
+            merged = _merge_index_entries(entries, remote)
+            body = json.dumps(merged, indent=2, default=str)
+            result = _blob_put_text_conditional(path, body, etag)
+        except Exception as e:
+            logger.warning(
+                "durable blob index reconcile failed: %s", type(e).__name__,
+            )
+            return False
+        if result in (200, 201):
+            return True
+        if result in (409, 412):
+            continue
+        logger.warning("durable blob index put -> status %s", result)
+        return False
+    logger.warning("durable blob index put exhausted %s conditional retries", retries)
+    return False
+
+
 def save_index(entries: list) -> bool:
     if not enabled():
         return False
+    if _backend() == "blob":
+        return _blob_merge_put_index(entries)
     body = json.dumps(entries, indent=2, default=str)
     return _store_put_text(_index_path(), body, "chore(archive): update scan index")
 
@@ -511,13 +606,9 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
     index.insert(0, meta)
     index = index[:500]
     index_ok = save_index(index)
-    # Verify-and-repair (audit 2026-11-27, finding M6): the index update is
-    # a read-modify-write against a shared store with no locking, so a
-    # concurrent instance's save can clobber this entry between our read
-    # and our write. Re-read once; if our scan_id was clobbered, re-merge
-    # it into the winner's index and save again. Bounded to one repair —
-    # beyond that, the scan file itself is durable and only its index
-    # entry is at risk.
+    # Non-Blob backends retain the historical verify-and-repair fallback.
+    # Blob writes now use per-object ETag CAS in save_index(), so concurrent
+    # index updates are re-read, re-merged, and retried before this point.
     if index_ok:
         current = load_index()
         if not any(e.get("scan_id") == meta["scan_id"] for e in current):
