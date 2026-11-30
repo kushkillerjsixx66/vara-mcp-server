@@ -153,7 +153,11 @@ def save_veil_hold(hold: dict) -> None:
         json.dump(serializable, f, indent=2)
 
 
-def run_veil(deferred_signals: list, scan_id: str) -> VeilReport:
+def run_veil(
+    deferred_signals: list,
+    scan_id: str,
+    unobserved_planes: Optional[list[str]] = None,
+) -> VeilReport:
     """
     Process deferred signals through the Veil.
 
@@ -166,6 +170,9 @@ def run_veil(deferred_signals: list, scan_id: str) -> VeilReport:
     timestamp = datetime.datetime.utcnow().isoformat()
     promoted = []
     expired = 0
+    # A failed acquisition plane is not evidence of signal absence. Do not
+    # advance missed-scan TTL for held signals originating on those planes.
+    unobserved = {str(plane) for plane in (unobserved_planes or [])}
 
     deduped: dict = {}
     for signal in deferred_signals:
@@ -177,6 +184,9 @@ def run_veil(deferred_signals: list, scan_id: str) -> VeilReport:
 
     for key, entry in list(hold.items()):
         if key.startswith("__terminal__:") or entry.status != "HELD":
+            continue
+        signal_plane = str((entry.signal or {}).get("plane") or "")
+        if signal_plane in unobserved:
             continue
         if entry.signal_id not in deduped and scan_id != entry.last_processed_scan:
             entry.missed_scans += 1
