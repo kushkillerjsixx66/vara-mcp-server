@@ -470,6 +470,16 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
                 chosen["missed_scans"] = 0
         merged[key] = chosen
 
+    # Normalize any terminal record still using its legacy active key.
+    for key, entry in list(merged.items()):
+        if entry.get("status") in {"PROMOTED", "EXPIRED"} and not key.startswith("__terminal__:"):
+            signal_id = str(entry.get("signal_id") or key)
+            lifecycle = str(entry.get("lifecycle_id") or
+                            f"legacy:{entry.get('first_seen_scan', '')}")
+            terminal_key = f"__terminal__:{signal_id}:{lifecycle}"
+            merged.pop(key, None)
+            merged[terminal_key] = entry
+
     terminal_lifecycles = {
         str(entry.get("lifecycle_id"))
         for key, entry in merged.items()
