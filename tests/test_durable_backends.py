@@ -131,3 +131,61 @@ def test_blob_backend_round_trip_against_fake_api(monkeypatch):
 
     fetched = durable.fetch_durable_scan("beef5678")
     assert fetched is not None and fetched["scan_label"] == "blobtest"
+
+
+
+def test_warm_hydration_merges_all_existing_state_files(monkeypatch, tmp_path):
+    """A warm instance must see durable-only state before serving read tools."""
+    from src import config
+
+    data_root = tmp_path / "data"
+    data_root.mkdir()
+    paths = {
+        "vault_signals.json": data_root / "vault_signals.json",
+        "veil_hold.json": data_root / "veil_hold.json",
+        "veil_trajectories.json": data_root / "veil_trajectories.json",
+        "vara_drift_log.json": data_root / "vara_drift_log.json",
+    }
+    local_state = {
+        "vault_signals.json": [{"vault_id": "local-vault"}],
+        "veil_hold.json": {},
+        "veil_trajectories.json": {"local-signal": {"score": 0.2}},
+        "vara_drift_log.json": [
+            {"scan_id": "local-scan", "source_id": "local-source", "plane": "tech"}
+        ],
+    }
+    remote_state = {
+        "vault_signals.json": [{"vault_id": "remote-vault"}],
+        "veil_hold.json": {},
+        "veil_trajectories.json": {"remote-signal": {"score": 0.8}},
+        "vara_drift_log.json": [
+            {"scan_id": "remote-scan", "source_id": "remote-source", "plane": "science"}
+        ],
+    }
+    for name, path in paths.items():
+        path.write_text(json.dumps(local_state[name]), encoding="utf-8")
+
+    monkeypatch.setattr(config, "VARA_DATA_ROOT", data_root)
+    monkeypatch.setattr(config, "OUTPUT_DIR", data_root / "vara_output")
+    monkeypatch.setattr(durable, "enabled", lambda: True)
+    monkeypatch.setattr(durable, "_backend", lambda: "test")
+    monkeypatch.setattr(
+        durable,
+        "_store_get_text",
+        lambda path: json.dumps(remote_state[path.rsplit("/", 1)[-1]])
+        if path.rsplit("/", 1)[-1] in remote_state else None,
+    )
+    monkeypatch.setattr(config, "ensure_writable_data_root", lambda: None)
+    monkeypatch.setattr(durable, "load_index", lambda: [])
+
+    result = durable.hydrate_from_durable()
+
+    assert result["hydrated_state"] == 3
+    assert {entry["vault_id"] for entry in json.loads(paths["vault_signals.json"].read_text())} == {
+        "local-vault", "remote-vault"
+    }
+    assert set(json.loads(paths["veil_trajectories.json"].read_text())) == {
+        "local-signal", "remote-signal"
+    }
+    drift = json.loads(paths["vara_drift_log.json"].read_text())
+    assert {entry["scan_id"] for entry in drift} == {"local-scan", "remote-scan"}
