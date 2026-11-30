@@ -425,27 +425,33 @@ def load_index() -> list:
 
 
 def _merge_index_entries(local: list, remote: list) -> list:
-    """Merge scan-index entries with local entries winning duplicate scan IDs."""
+    """Merge newest-first indexes fairly, preserving both writers' recent entries.
+
+    Entries are interleaved by position (local first at each position), then
+    deduplicated. This keeps a concurrent writer's newest entry inside the
+    500-entry retention window even when both snapshots were already full,
+    while preserving the relative order within each input list.
+    """
     merged: list = []
-    positions: dict[str, int] = {}
+    seen_scan_ids: set[str] = set()
     seen_unkeyed: list = []
-    for entry in local + remote:
-        if not isinstance(entry, dict):
-            if entry not in seen_unkeyed:
+    for index in range(max(len(local), len(remote))):
+        for source in (local, remote):
+            if index >= len(source):
+                continue
+            entry = source[index]
+            if isinstance(entry, dict) and entry.get("scan_id") is not None:
+                key = str(entry["scan_id"])
+                if key in seen_scan_ids:
+                    continue
+                seen_scan_ids.add(key)
+            else:
+                if entry in seen_unkeyed:
+                    continue
                 seen_unkeyed.append(entry)
-                merged.append(entry)
-            continue
-        scan_id = entry.get("scan_id")
-        if scan_id is None:
-            if entry not in seen_unkeyed:
-                seen_unkeyed.append(entry)
-                merged.append(entry)
-            continue
-        key = str(scan_id)
-        if key in positions:
-            continue
-        positions[key] = len(merged)
-        merged.append(entry)
+            merged.append(entry)
+            if len(merged) >= 500:
+                return merged
     return merged[:500]
 
 
