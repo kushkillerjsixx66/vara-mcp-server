@@ -193,7 +193,7 @@ def run_veil(deferred_signals: list, scan_id: str) -> VeilReport:
     for sid, signal in deduped.items():
         entry = hold.get(sid)
         if entry is not None and entry.status == "HELD":
-            if scan_id != entry.last_seen_scan:
+            if scan_id != entry.last_processed_scan:
                 entry.recurrence_count += 1
                 entry.consecutive_scans += 1
                 entry.missed_scans = 0
