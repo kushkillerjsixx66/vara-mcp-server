@@ -195,11 +195,19 @@ def vara_run_scan(arguments: dict) -> dict:
     if config.SCAN_BUDGET_ENABLED:
         resolved = budget_mod.resolve_tier(request_context.current_api_key())
         caller_id = budget_mod.caller_id_for(request_context.current_caller_ip())
+        budget_planes = list(planes)
+        if cfg_kwargs.get("use_firecrawl") and "firecrawl" not in budget_planes:
+            budget_planes.append("firecrawl")
         sweep, planes, budget_notices = budget_mod.apply_caps(
-            resolved["tier"], sweep, planes
+            resolved["tier"], sweep, budget_planes
         )
         cfg_kwargs["sweep_depth_hours"] = sweep
         cfg_kwargs["active_planes"] = planes
+        # Firecrawl is an acquisition plane for budget accounting too. If
+        # the tier cap drops it, do not let the separate toggle append it
+        # again downstream and bypass the plane limit.
+        if cfg_kwargs.get("use_firecrawl"):
+            cfg_kwargs["use_firecrawl"] = "firecrawl" in planes
         decision = budget_mod.reserve(resolved["tier"], resolved["key_id"], caller_id)
         if not decision["allowed"]:
             return _budget_exhausted_payload(resolved["tier"], decision)
