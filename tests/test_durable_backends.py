@@ -342,3 +342,22 @@ def test_blob_index_cas_fails_closed_for_public_store(monkeypatch):
     )
 
     assert durable.save_index([{"scan_id": "local-scan"}]) is False
+
+
+
+def test_merge_index_entries_preserves_both_new_entries_at_capacity():
+    """A full index merge must retain each concurrent writer's newest scan."""
+    local = [{"scan_id": "local-new"}] + [
+        {"scan_id": f"shared-{i}"} for i in range(499)
+    ]
+    remote = [{"scan_id": "remote-new"}] + [
+        {"scan_id": f"shared-{i}"} for i in range(499)
+    ]
+
+    merged = durable._merge_index_entries(local, remote)
+
+    scan_ids = [entry["scan_id"] for entry in merged]
+    assert len(merged) == 500
+    assert scan_ids[:2] == ["local-new", "remote-new"]
+    assert len(scan_ids) == len(set(scan_ids))
+    assert all(f"shared-{i}" in scan_ids for i in range(498))
