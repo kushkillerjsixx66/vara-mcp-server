@@ -461,13 +461,12 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
             if sightings:
                 latest = sightings[-1]
                 chosen["last_seen_scan"] = latest.get("scan_id", chosen.get("last_seen_scan"))
-            if observations[-1].get("event") == "missed":
-                chosen["missed_scans"] = max(
-                    int(current.get("missed_scans") or 0),
-                    int(entry.get("missed_scans") or 0)
-                )
-            else:
-                chosen["missed_scans"] = 0
+            trailing_missed = 0
+            for event in reversed(observations):
+                if event.get("event") != "missed":
+                    break
+                trailing_missed += 1
+            chosen["missed_scans"] = trailing_missed
         merged[key] = chosen
 
     # Normalize any terminal record still using its legacy active key.
