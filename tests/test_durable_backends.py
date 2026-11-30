@@ -279,3 +279,18 @@ def test_blob_state_cas_reports_exhausted_conflicts(monkeypatch):
     assert outcome == "conflict_retry_exhausted"
     assert len(reads) == 3
     assert len(writes) == 3
+
+
+
+def test_blob_state_cas_fails_closed_for_public_store(monkeypatch):
+    """Public Blob stores cannot provide the uncached state read CAS requires."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "public")
+
+    ok, outcome = durable._blob_merge_put_state(
+        "vault_signals.json", '[{"vault_id":"local"}]',
+    )
+
+    assert ok is False
+    assert outcome == "requires_private_blob_store"
