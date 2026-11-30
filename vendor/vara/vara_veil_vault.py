@@ -157,6 +157,7 @@ def run_veil(
     deferred_signals: list,
     scan_id: str,
     unobserved_planes: Optional[list[str]] = None,
+    observed_planes: Optional[list[str]] = None,
 ) -> VeilReport:
     """
     Process deferred signals through the Veil.
@@ -173,6 +174,14 @@ def run_veil(
     # A failed acquisition plane is not evidence of signal absence. Do not
     # advance missed-scan TTL for held signals originating on those planes.
     unobserved = {str(plane) for plane in (unobserved_planes or [])}
+    # A plane the scan never requested is not evidence of absence either
+    # (operator ruling 2026-11-30): when the caller names the planes it
+    # actually observed, missed-scan TTL accrues only on those planes.
+    # Callers that pass no observed set keep the legacy behaviour (every
+    # non-failed plane accrues).
+    observed = None if observed_planes is None else {
+        str(plane) for plane in observed_planes
+    }
 
     deduped: dict = {}
     for signal in deferred_signals:
@@ -187,6 +196,8 @@ def run_veil(
             continue
         signal_plane = str((entry.signal or {}).get("plane") or "")
         if signal_plane in unobserved:
+            continue
+        if observed is not None and signal_plane not in observed:
             continue
         if entry.signal_id not in deduped and scan_id != entry.last_processed_scan:
             entry.missed_scans += 1
