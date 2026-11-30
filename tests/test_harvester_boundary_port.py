@@ -90,3 +90,51 @@ def test_stage_drift_uses_module_level_path(tmp_path, monkeypatch):
     enriched, entries = vara_scan.stage_drift([sig], _cfg(), "scan-1")
     assert drift_file.exists()  # save resolved through the module global
     assert isinstance(entries, list)
+
+
+def test_intake_preserves_partial_acquisition_failure(monkeypatch):
+    def harvest(plane, keywords, sweep_hours, **kwargs):
+        if plane == "social":
+            raise RuntimeError("feed unavailable")
+        return [{"plane": "tech", "title": "T", "content": "AI", "signal_id": "sig:t"}]
+
+    monkeypatch.setattr(vara_scan, "harvest_plane", harvest)
+    cfg = vara_scan.VaraConfig(
+        keywords=["AI"], sweep_depth_hours=24,
+        active_planes=["tech", "social"], scan_label="partial-intake",
+    )
+    signals, errors = vara_scan.stage_intake(cfg)
+    assert len(signals) == 1
+    assert errors and errors[0].startswith("social:")
+
+
+def test_acquisition_failure_is_not_reported_as_observed_null(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(vara_scan, "OUTPUT_DIR", str(tmp_path / "out"))
+    monkeypatch.setattr(
+        vara_scan, "stage_intake",
+        lambda config: ([], ["tech: RuntimeError: source timeout"]),
+    )
+    report = vara_scan.run_vara_scan(_cfg())
+    assert report.null_result is True
+    assert report.acquisition["status"] == "ACQUISITION_FAILURE"
+    assert report.error and "source timeout" in report.error
+
+
+def test_successful_empty_intake_is_observed_null(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(vara_scan, "OUTPUT_DIR", str(tmp_path / "out"))
+    monkeypatch.setattr(vara_scan, "stage_intake", lambda config: ([], []))
+    report = vara_scan.run_vara_scan(_cfg())
+    assert report.null_result is True
+    assert report.acquisition["status"] == "OBSERVED_NULL"
+    assert report.error is None
+
+
+def test_lineage_defaults_to_scan_output_not_vault_commit():
+    from src.lineage import enrich_report
+
+    report = {"scan_id": "scan-1", "timestamp": "2026-11-29T00:00:00",
+              "signals": [{"signal_id": "sig:1", "content": "evidence"}]}
+    enriched = enrich_report(report)
+    assert enriched["signals"][0]["disposition"] == "scan_output"
