@@ -4,6 +4,17 @@
 
 Vara is a **weak-signal scanner** that any MCP-compatible AI client can call. It searches public sources — papers, posts, releases, feeds — for early, low-volume signals on topics you choose, scores them for novelty, and returns every signal with its provenance: where it came from, when it was retrieved, and how it was judged. Signals too weak to trust yet are not discarded; they are held in a watch list (the Veil) and re-checked as they develop. Vara can also turn a scan into a **Field Intel Report**: a readable brief with its evidence attached.
 
+## Status
+
+**v1.0.0 — production** (designated 2026-11-30). The full loop — scan, tiered scan budget, durable archive, the Veil watch list, Field Intel Reports — is verified end to end against the live deployment, including durable-write convergence across server instances.
+
+Known limits of the v1 line:
+
+- Key fulfilment is manual: a purchased key is issued by the operator, not provisioned automatically.
+- Scan-budget counters are approximate across server instances (a budget, not a hard quota).
+- Durable storage runs in its public-store configuration in v1 (unguessable paths); a private-store configuration with compare-and-swap writes is supported and planned.
+- Veil promotion (a held signal strengthening across scans) is implemented and unit-tested; the first live promotion is still to come.
+
 ## Use it
 
 Vara is hosted — there is nothing to install, and no account or API key is needed to start. Point any MCP client at:
