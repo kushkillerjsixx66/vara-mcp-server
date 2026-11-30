@@ -392,6 +392,14 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
     events are unioned by (scan_id, event), making repeated reconciliation
     idempotent.
     """
+    terminal_ids = {
+        str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}")
+        for key, entry in list(remote.items()) + list(local.items())
+        if isinstance(entry, dict) and (
+            str(key).startswith("__terminal__:") or
+            entry.get("status") in {"PROMOTED", "EXPIRED"}
+        )
+    }
     merged: dict = {}
     for key, candidate in list(remote.items()) + list(local.items()):
         if not isinstance(candidate, dict) or not candidate.get("signal_id"):
@@ -407,14 +415,19 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
         current_lifecycle = str(current.get("lifecycle_id") or
                                 f"legacy:{current.get('first_seen_scan', '')}")
         if current_lifecycle != lifecycle:
-            # Same active key but a new lifecycle: retain the more recently
-            # created/updated lifecycle. Tombstones have their own stable key.
-            current_rank = (str(current.get("updated_at") or current.get("last_seen_scan") or ""),
-                            len(current.get("observations") or []))
-            candidate_rank = (str(entry.get("updated_at") or entry.get("last_seen_scan") or ""),
-                              len(entry.get("observations") or []))
-            if candidate_rank > current_rank:
+            # A tombstone for one lifecycle makes the competing active copy
+            # stale regardless of clock skew on the two instances.
+            if current_lifecycle in terminal_ids and lifecycle not in terminal_ids:
                 merged[key] = entry
+            elif lifecycle in terminal_ids and current_lifecycle not in terminal_ids:
+                pass
+            else:
+                current_rank = (str(current.get("updated_at") or current.get("last_seen_scan") or ""),
+                                len(current.get("observations") or []))
+                candidate_rank = (str(entry.get("updated_at") or entry.get("last_seen_scan") or ""),
+                                  len(entry.get("observations") or []))
+                if candidate_rank > current_rank:
+                    merged[key] = entry
             continue
 
         events = {}
