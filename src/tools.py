@@ -522,15 +522,22 @@ def vara_get_veil_state(arguments: dict) -> dict:
     plane = arguments.get("plane")
     signal_id = arguments.get("signal_id")
 
-    entries = list(hold.values()) if isinstance(hold, dict) else []
+    all_entries = list(hold.values()) if isinstance(hold, dict) else []
+    lifecycle_counts = {
+        "HELD": sum(1 for entry in all_entries if entry.get("status", "HELD") == "HELD"),
+        "PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "PROMOTED"),
+        "EXPIRED": sum(1 for entry in all_entries if entry.get("status") == "EXPIRED"),
+    }
+    entries = [entry for entry in all_entries if entry.get("status", "HELD") == "HELD"]
     if plane:
-        entries = [e for e in entries if (e.get("signal") or {}).get("plane") == plane]
+        entries = [entry for entry in entries if (entry.get("signal") or {}).get("plane") == plane]
     if signal_id:
-        entries = [e for e in entries if e.get("signal_id") == signal_id or e.get("source_id") == signal_id]
+        entries = [entry for entry in entries if entry.get("signal_id") == signal_id or entry.get("source_id") == signal_id]
 
     result = {
         "held_count": len(entries),
         "held_entries": entries[:100],
+        "lifecycle_counts": lifecycle_counts,
     }
     if arguments.get("include_trajectories", True):
         result["trajectories"] = trajectories
