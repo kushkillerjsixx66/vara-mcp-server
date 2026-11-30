@@ -7,7 +7,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import Field
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
@@ -526,8 +526,8 @@ def veil_state_resource() -> str:
     return _json.dumps(_tools_data.vara_get_veil_state({}), default=str)
 
 
-@mcp.custom_route("/health", methods=["GET"])
-async def health(request):
+async def health(request: Request):
+    """Return a lightweight health document from the parent FastAPI app."""
     from . import durable as _durable
     from . import ssrf_guard as _ssrf
 
@@ -654,6 +654,10 @@ app.add_middleware(
     allow_headers=["*"],
     expose_headers=["Mcp-Session-Id"],
 )
+
+# Health belongs to the parent app, not the mounted MCP sub-application.
+# This keeps the documented probe stable at /health, outside /api/mcp/.
+app.add_api_route("/health", health, methods=["GET"], include_in_schema=False)
 
 # Mount at the slash form that the Streamable HTTP app matches as path "/".
 app.mount("/api/mcp/", mcp_http_app)
