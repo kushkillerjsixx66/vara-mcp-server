@@ -196,6 +196,7 @@ def test_blob_state_cas_retries_and_merges_competing_create(monkeypatch):
     """A losing first writer re-reads, merges, and conditionally commits."""
     monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "private")
     path = durable._state_path("vault_signals.json")
     store: dict[str, str] = {}
     etags: dict[str, str] = {}
@@ -257,6 +258,7 @@ def test_blob_state_cas_reports_exhausted_conflicts(monkeypatch):
     """Repeated ETag conflicts fail honestly instead of claiming persistence."""
     monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "private")
     reads = []
     writes = []
 
@@ -282,26 +284,106 @@ def test_blob_state_cas_reports_exhausted_conflicts(monkeypatch):
 
 
 
-def test_blob_state_cas_fails_closed_for_public_store(monkeypatch):
-    """Public Blob stores cannot provide the uncached state read CAS requires."""
+def _public_store_fakes(monkeypatch, store, on_put=None):
+    """In-memory blob store behind the plain get/put pair (public path)."""
+    def fake_get(path):
+        return store.get(path)
+
+    def fake_put(path, content):
+        store[path] = content
+        if on_put is not None:
+            on_put(path, content)
+        return True
+
+    monkeypatch.setattr(durable, "_blob_get_text", fake_get)
+    monkeypatch.setattr(durable, "_blob_put_text", fake_put)
+
+
+def test_blob_state_public_reconcile_keeps_tombstones(monkeypatch):
+    """Route 1 (2026-11-30): on a public store the state write reconciles
+    instead of refusing — a stale local HELD copy cannot resurrect a
+    lifecycle the remote already tombstoned, and new local state lands."""
     monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
-    monkeypatch.setenv("VARA_BLOB_ACCESS", "public")
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    path = durable._state_path("veil_hold.json")
+    tombstone = {
+        "signal_id": "sig:x", "lifecycle_id": "legacy:s1",
+        "first_seen_scan": "s1", "status": "EXPIRED", "observations": [],
+    }
+    store = {path: json.dumps({"__terminal__:sig:x:legacy:s1": tombstone})}
+    _public_store_fakes(monkeypatch, store)
+    local = json.dumps({
+        "sig:x": {**tombstone, "status": "HELD"},
+        "sig:y": {
+            "signal_id": "sig:y", "lifecycle_id": "legacy:s2",
+            "first_seen_scan": "s2", "status": "HELD", "observations": [],
+        },
+    })
+
+    ok, outcome = durable._blob_merge_put_state("veil_hold.json", local)
+
+    assert ok is True and outcome == "ok"
+    saved = json.loads(store[path])
+    assert saved["__terminal__:sig:x:legacy:s1"]["status"] == "EXPIRED"
+    assert "sig:x" not in saved
+    assert saved["sig:y"]["status"] == "HELD"
+
+
+def test_blob_state_public_reconcile_folds_concurrent_writer(monkeypatch):
+    """A writer landing between our put and the verification re-read is
+    folded into the union on the next reconcile round, not clobbered."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    path = durable._state_path("vault_signals.json")
+    store = {path: json.dumps([{"vault_id": "remote-1"}])}
+    landed = {"done": False}
+
+    def inject_competitor(p, content):
+        if not landed["done"]:
+            landed["done"] = True
+            store[p] = json.dumps(
+                json.loads(content) + [{"vault_id": "remote-2"}]
+            )
+
+    _public_store_fakes(monkeypatch, store, on_put=inject_competitor)
 
     ok, outcome = durable._blob_merge_put_state(
         "vault_signals.json", '[{"vault_id":"local"}]',
     )
 
-    assert ok is False
-    assert outcome == "requires_private_blob_store"
+    assert ok is True and outcome == "ok"
+    saved = json.loads(store[path])
+    assert {item["vault_id"] for item in saved} == {
+        "local", "remote-1", "remote-2",
+    }
 
+
+def test_blob_put_access_header_matches_store_mode(monkeypatch):
+    """Writes demand the access mode the connected store uses: public by
+    default (the provisioned stores), private only when configured."""
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    seen = []
+
+    def fake_http(method, url, *, headers=None, params=None, json_body=None,
+                  content=None, timeout=60.0):
+        seen.append((headers or {}).get("x-vercel-blob-access"))
+        return 200, b"{}"
+
+    monkeypatch.setattr(durable, "_http_request", fake_http)
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    assert durable._blob_put_text("data/x.json", "{}") is True
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "private")
+    assert durable._blob_put_text("data/x.json", "{}") is True
+    assert seen == ["public", "private"]
 
 
 def test_blob_index_cas_retries_and_preserves_concurrent_scan(monkeypatch):
     """A stale ETag retry merges both scan-index writers without data loss."""
     monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
-    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "private")
     local = [{"scan_id": "local-scan", "timestamp": "2026-11-30T10:02:00Z"}]
     remote_versions = [
         ('[{"scan_id":"older-scan"}]', '"etag-1"'),
@@ -331,14 +413,16 @@ def test_blob_index_cas_retries_and_preserves_concurrent_scan(monkeypatch):
     assert writes[-1][2] == '"etag-2"'
 
 
-def test_blob_index_cas_fails_closed_for_public_store(monkeypatch):
-    """Public Blob index storage cannot use the private uncached CAS read."""
+def test_blob_index_public_reconcile_preserves_concurrent_scan(monkeypatch):
+    """Route 1 (2026-11-30): on a public store the index write reconciles
+    instead of refusing — local and remote entries both survive."""
     monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
-    monkeypatch.setenv("VARA_BLOB_ACCESS", "public")
-    monkeypatch.setattr(
-        durable, "_blob_get_text_with_etag",
-        lambda path: (_ for _ in ()).throw(AssertionError("must fail closed")),
-    )
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    path = durable._index_path()
+    store = {path: json.dumps([{"scan_id": "older-scan"}])}
+    _public_store_fakes(monkeypatch, store)
 
-    assert durable.save_index([{"scan_id": "local-scan"}]) is False
+    assert durable.save_index([{"scan_id": "local-scan"}]) is True
+    saved = json.loads(store[path])
+    assert {item["scan_id"] for item in saved} == {"local-scan", "older-scan"}
