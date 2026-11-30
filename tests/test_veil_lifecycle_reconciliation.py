@@ -196,3 +196,16 @@ def test_durable_merge_counts_distinct_trailing_missed_scan_events():
     })
     merged = durable._merge_veil_hold(left, {"sig:veil-test": right_entry})
     assert merged["sig:veil-test"]["missed_scans"] == 2
+
+
+def test_tombstoned_stale_lifecycle_cannot_beat_new_lifecycle_on_clock_skew():
+    stale = _entry("HELD", "life-1", "2026-11-30T12:00:00")
+    fresh = _entry("HELD", "life-2", "2026-11-29T00:02:00")
+    tombstone = _entry("PROMOTED", "life-1", "2026-11-29T00:01:00")
+    remote = {
+        "sig:veil-test": stale,
+        "__terminal__:sig:veil-test:life-1": tombstone,
+    }
+    merged = durable._merge_veil_hold({"sig:veil-test": fresh}, remote)
+    assert merged["sig:veil-test"]["lifecycle_id"] == "life-2"
+    assert "__terminal__:sig:veil-test:life-1" in merged
