@@ -297,6 +297,7 @@ def _public_store_fakes(monkeypatch, store, on_put=None):
 
     monkeypatch.setattr(durable, "_blob_get_text", fake_get)
     monkeypatch.setattr(durable, "_blob_put_text", fake_put)
+    monkeypatch.setattr(durable.time, "sleep", lambda s: None)
 
 
 def test_blob_state_public_reconcile_keeps_tombstones(monkeypatch):
@@ -426,3 +427,46 @@ def test_blob_index_public_reconcile_preserves_concurrent_scan(monkeypatch):
     assert durable.save_index([{"scan_id": "local-scan"}]) is True
     saved = json.loads(store[path])
     assert {item["scan_id"] for item in saved} == {"local-scan", "older-scan"}
+
+
+def test_blob_state_public_reconcile_converges_despite_entry_order(monkeypatch):
+    """Live evidence 2026-11-30: list-shaped state (the drift log)
+    reported conflict_retry_exhausted while fully converged as a set —
+    the merge emits entries in argument order, so string equality of
+    the verification read never held. Reads that flip entry order must
+    still read as converged."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    path = durable._state_path("vara_drift_log.json")
+    store = {path: json.dumps([{"scan_id": "s1", "source_id": "a"}])}
+
+    def fake_get(p):
+        raw = store.get(p)
+        if raw is None:
+            return None
+        try:
+            data = json.loads(raw)
+        except Exception:
+            return raw
+        if isinstance(data, list):
+            return json.dumps(list(reversed(data)))
+        return raw
+
+    def fake_put(p, content):
+        store[p] = content
+        return True
+
+    monkeypatch.setattr(durable, "_blob_get_text", fake_get)
+    monkeypatch.setattr(durable, "_blob_put_text", fake_put)
+    monkeypatch.setattr(durable.time, "sleep", lambda s: None)
+
+    ok, outcome = durable._blob_merge_put_state(
+        "vara_drift_log.json", '[{"scan_id":"s2","source_id":"b"}]',
+    )
+
+    assert ok is True and outcome == "ok"
+    saved = json.loads(store[path])
+    assert {(e["scan_id"], e["source_id"]) for e in saved} == {
+        ("s1", "a"), ("s2", "b"),
+    }

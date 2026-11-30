@@ -34,6 +34,7 @@ import base64
 import json
 import logging
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -350,11 +351,14 @@ def _blob_merge_put_state(
                 merged = _merge_state_text(name, local_text)
                 if not _blob_put_text(path, merged):
                     return False, "failed"
+                # Public-store downloads are CDN-served; give the edge a
+                # beat to observe the write before the verification read.
+                time.sleep(0.75)
                 remote_after = _blob_get_text(path)
                 if remote_after is None:
                     return True, "ok"
                 reconciled = _merge_state_text(name, merged, remote_after)
-                if reconciled == remote_after:
+                if _canonical_state(reconciled) == _canonical_state(remote_after):
                     return True, "ok"
                 # A concurrent writer's state is not yet folded into
                 # what the store holds; carry the union forward.
@@ -513,6 +517,7 @@ def _blob_merge_put_index(entries: list, retries: int = 4) -> bool:
                 body = json.dumps(merged, indent=2, default=str)
                 if not _blob_put_text(path, body):
                     return False
+                time.sleep(0.75)
                 remote_after = _blob_get_text(path)
                 if remote_after is None:
                     return True
@@ -520,7 +525,7 @@ def _blob_merge_put_index(entries: list, retries: int = 4) -> bool:
                 if not isinstance(parsed_after, list):
                     return True
                 reconciled = _merge_index_entries(merged, parsed_after)
-                if reconciled == parsed_after:
+                if _canonical_state(json.dumps(reconciled)) == _canonical_state(remote_after):
                     return True
                 entries_local = reconciled
             except Exception as e:
@@ -770,6 +775,27 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
         if not key.startswith("__terminal__:") and identity in terminal_identities:
             merged.pop(key, None)
     return merged
+
+
+def _canonical_state(text: str):
+    """Order-insensitive canonical form of a state payload.
+
+    The public-store reconcile loops judge convergence by this, not by
+    string equality: list-shaped merges emit entries in argument
+    order, so two payloads holding the same entries can differ as
+    strings on every round (live evidence 2026-11-30: the drift log
+    and scan index reported conflict_retry_exhausted while fully
+    converged as sets). Convergence is a property of the entry set.
+    """
+    try:
+        data = json.loads(text)
+    except Exception:
+        return text
+    if isinstance(data, list):
+        return sorted(
+            json.dumps(item, sort_keys=True, default=str) for item in data
+        )
+    return data
 
 
 def _merge_state_text(name: str, local_text: str, remote_text: Optional[str] = None) -> str:
