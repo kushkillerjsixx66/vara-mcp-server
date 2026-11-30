@@ -179,3 +179,19 @@ def test_veil_state_counts_only_active_held_entries(monkeypatch, tmp_path):
     assert result["held_count"] == 1
     assert len(result["held_entries"]) == 1
     assert result["lifecycle_counts"] == {"HELD": 1, "PROMOTED": 1, "EXPIRED": 0}
+
+
+def test_durable_merge_counts_distinct_trailing_missed_scan_events():
+    left = {"sig:veil-test": _entry("HELD", "life-1", "2026-11-29T00:01:00")}
+    left_entry = left["sig:veil-test"]
+    left_entry["missed_scans"] = 1
+    left_entry["observations"].append({
+        "scan_id": "scan-2", "timestamp": "2026-11-29T00:01:00", "event": "missed"
+    })
+    right_entry = _entry("HELD", "life-1", "2026-11-29T00:02:00")
+    right_entry["missed_scans"] = 1
+    right_entry["observations"].append({
+        "scan_id": "scan-3", "timestamp": "2026-11-29T00:02:00", "event": "missed"
+    })
+    merged = durable._merge_veil_hold(left, {"sig:veil-test": right_entry})
+    assert merged["sig:veil-test"]["missed_scans"] == 2
