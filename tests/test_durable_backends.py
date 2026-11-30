@@ -189,3 +189,108 @@ def test_warm_hydration_merges_all_existing_state_files(monkeypatch, tmp_path):
     }
     drift = json.loads(paths["vara_drift_log.json"].read_text())
     assert {entry["scan_id"] for entry in drift} == {"local-scan", "remote-scan"}
+
+
+
+def test_blob_state_cas_retries_and_merges_competing_create(monkeypatch):
+    """A losing first writer re-reads, merges, and conditionally commits."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    path = durable._state_path("vault_signals.json")
+    store: dict[str, str] = {}
+    etags: dict[str, str] = {}
+    writes = 0
+    reads = []
+
+    def fake_http(method, url, *, headers=None, params=None, json_body=None,
+                  content=None, timeout=60.0):
+        nonlocal writes
+        headers = headers or {}
+        assert headers.get("Authorization") == "Bearer test-token"
+        if method == "GET" and url.endswith("blob.vercel-storage.com/"):
+            prefix = (params or {}).get("prefix", "")
+            blobs = [
+                {
+                    "pathname": key,
+                    "etag": etags[key],
+                    "downloadUrl": f"https://store.example/{key}?download=1",
+                }
+                for key in store if key.startswith(prefix)
+            ]
+            return 200, json.dumps({"blobs": blobs, "hasMore": False}).encode()
+        if method == "GET" and url.startswith("https://store.example/"):
+            reads.append(url)
+            assert "cache=0" in url
+            key = url.split("store.example/", 1)[1].split("?", 1)[0]
+            return 200, store[key].encode()
+        if method == "PUT":
+            writes += 1
+            assert headers.get("x-vercel-blob-access") == "private"
+            if writes == 1:
+                # Simulate another instance winning the create-only race.
+                store[path] = json.dumps([{"vault_id": "remote-writer"}])
+                etags[path] = '"etag-remote"'
+                assert headers.get("x-allow-overwrite") == "0"
+                return 409, b""
+            if headers.get("x-if-match") != etags.get(path):
+                return 412, b""
+            store[path] = content.decode("utf-8")
+            etags[path] = '"etag-local"'
+            return 200, b"{}"
+        return 500, b""
+
+    monkeypatch.setattr(durable, "_http_request", fake_http)
+    local = json.dumps([{"vault_id": "local-writer"}])
+
+    ok, outcome = durable._blob_merge_put_state("vault_signals.json", local)
+
+    assert ok is True and outcome == "ok"
+    saved = json.loads(store[path])
+    assert {item["vault_id"] for item in saved} == {
+        "local-writer", "remote-writer"
+    }
+    assert writes == 2
+    assert reads and all("cache=0" in url for url in reads)
+
+
+def test_blob_state_cas_reports_exhausted_conflicts(monkeypatch):
+    """Repeated ETag conflicts fail honestly instead of claiming persistence."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    reads = []
+    writes = []
+
+    def fake_read(path):
+        reads.append(path)
+        return '[{"vault_id":"remote"}]', '"etag-stale"'
+
+    def fake_put(path, content, etag):
+        writes.append((path, content, etag))
+        return 412
+
+    monkeypatch.setattr(durable, "_blob_get_text_with_etag", fake_read)
+    monkeypatch.setattr(durable, "_blob_put_text_conditional", fake_put)
+
+    ok, outcome = durable._blob_merge_put_state(
+        "vault_signals.json", '[{"vault_id":"local"}]', retries=3,
+    )
+
+    assert ok is False
+    assert outcome == "conflict_retry_exhausted"
+    assert len(reads) == 3
+    assert len(writes) == 3
+
+
+
+def test_blob_state_cas_fails_closed_for_public_store(monkeypatch):
+    """Public Blob stores cannot provide the uncached state read CAS requires."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.setenv("VARA_BLOB_ACCESS", "public")
+
+    ok, outcome = durable._blob_merge_put_state(
+        "vault_signals.json", '[{"vault_id":"local"}]',
+    )
+
+    assert ok is False
+    assert outcome == "requires_private_blob_store"
