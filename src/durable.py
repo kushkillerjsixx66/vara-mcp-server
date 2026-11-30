@@ -324,7 +324,12 @@ def _blob_merge_put_state(
 ) -> tuple[bool, str]:
     """Merge and conditionally persist one state file with bounded retries."""
     path = _state_path(name)
-    for attempt in range(retries):
+    access = (os.environ.get("VARA_BLOB_ACCESS") or "private").strip().lower()
+    if access != "private":
+        # Public Blob stores are CDN-served and cannot provide the uncached
+        # origin read needed to pair the body with the current ETag safely.
+        return False, "requires_private_blob_store"
+    for _ in range(retries):
         try:
             remote_text, etag = _blob_get_text_with_etag(path)
             merged = _merge_state_text(name, local_text, remote_text)
