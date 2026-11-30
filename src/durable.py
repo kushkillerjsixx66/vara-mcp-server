@@ -196,21 +196,30 @@ def _blob_headers() -> dict:
     return {"Authorization": f"Bearer {_blob_token()}"}
 
 
+def _blob_access() -> str:
+    """The access mode the connected Blob store actually uses.
+
+    A store's access mode is fixed at creation, and a write demanding
+    the other mode is rejected (HTTP 400). Both stores connected to
+    this project are public; the M7 private-by-default posture
+    (audit 2026-11-27) therefore broke every production write from
+    2026-11-27 until the operator's Route 1 ruling (2026-11-30):
+    match the stores that exist. When a private store is connected,
+    set VARA_BLOB_ACCESS=private — writes demand private again and
+    the state path uses its ETag CAS branch.
+    """
+    access = (os.environ.get("VARA_BLOB_ACCESS") or "public").strip().lower()
+    return access if access in ("public", "private") else "public"
+
+
 def _blob_put_text(path: str, content: str) -> bool:
     headers = {
         **_blob_headers(),
         "x-add-random-suffix": "0",
         "x-allow-overwrite": "1",
         "Content-Type": "application/json",
+        "x-vercel-blob-access": _blob_access(),
     }
-    # Private by default (audit 2026-11-27, finding M7): scan reports are
-    # the product's evidence archive and blob pathnames are deterministic,
-    # so an unset access mode must not leave the archive world-readable at
-    # predictable URLs. Public requires an explicit operator choice via
-    # VARA_BLOB_ACCESS=public.
-    access = (os.environ.get("VARA_BLOB_ACCESS") or "private").strip().lower()
-    if access in ("public", "private"):
-        headers["x-vercel-blob-access"] = access
     try:
         status, _ = _http_request("PUT", f"{_BLOB_API}/{path}", headers=headers,
                                   content=content.encode("utf-8"), timeout=60.0)
@@ -322,13 +331,45 @@ def _blob_put_text_conditional(
 def _blob_merge_put_state(
     name: str, local_text: str, retries: int = 4,
 ) -> tuple[bool, str]:
-    """Merge and conditionally persist one state file with bounded retries."""
+    """Merge and persist one state file with bounded retries.
+
+    Private stores take the ETag CAS path: the body is paired with the
+    exact version read, and a conditional write commits only if that
+    version is still current. Public stores cannot provide the
+    uncached ETag-paired read CAS needs, so they take the reconcile
+    loop the non-Blob backends already trust (operator Route 1 ruling,
+    2026-11-30): merge against the current remote, write, re-read,
+    and fold in anything a concurrent writer landed in between.
+    Hydrate-side reconciliation on every read is the second half of
+    the convergence guarantee for the public path.
+    """
     path = _state_path(name)
-    access = (os.environ.get("VARA_BLOB_ACCESS") or "private").strip().lower()
-    if access != "private":
-        # Public Blob stores are CDN-served and cannot provide the uncached
-        # origin read needed to pair the body with the current ETag safely.
-        return False, "requires_private_blob_store"
+    if _blob_access() != "private":
+        for _ in range(retries):
+            try:
+                merged = _merge_state_text(name, local_text)
+                if not _blob_put_text(path, merged):
+                    return False, "failed"
+                remote_after = _blob_get_text(path)
+                if remote_after is None:
+                    return True, "ok"
+                reconciled = _merge_state_text(name, merged, remote_after)
+                if reconciled == remote_after:
+                    return True, "ok"
+                # A concurrent writer's state is not yet folded into
+                # what the store holds; carry the union forward.
+                local_text = reconciled
+            except Exception as e:
+                logger.warning(
+                    "durable blob state reconcile %s failed: %s",
+                    name, type(e).__name__,
+                )
+                return False, "failed"
+        logger.warning(
+            "durable blob state put %s exhausted %s reconcile retries",
+            name, retries,
+        )
+        return False, "conflict_retry_exhausted"
     for _ in range(retries):
         try:
             remote_text, etag = _blob_get_text_with_etag(path)
