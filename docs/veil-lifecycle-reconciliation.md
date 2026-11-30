@@ -36,4 +36,6 @@ The watch-list API returns only HELD records. Aggregate `lifecycle_counts` separ
 
 This is best-effort convergence, not strict linearizability. The current Blob and GitHub storage abstraction does not provide one shared atomic compare-and-swap or transaction primitive. A narrow race remains possible if two writers read the same snapshot and interleave their writes and repair passes. Strict cross-instance serialization requires backend conditional writes/transactions or an append-only event-log design.
 
+Terminal tombstones are retained without automatic expiry. Removing one safely requires a future compaction protocol with a durable high-watermark proving that no live or recoverable instance can still write an older copy of that lifecycle; this repository does not yet have that coordination primitive. Expect the tombstone set to grow over time.
+
 This module does not grant Vara Canonical Vault commit or canonization authority. Veil promotion remains an eligibility outcome; canonical mutation remains outside this runtime boundary.
