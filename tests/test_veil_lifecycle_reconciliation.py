@@ -298,3 +298,34 @@ def test_warm_hydration_preserves_unrelated_legacy_lifecycle(monkeypatch, tmp_pa
     assert hydrated["sig:active"]["status"] == "HELD"
     assert hydrated["sig:active"]["signal_id"] == "sig:active"
     assert "__terminal__:sig:terminal:legacy:scan-1" in hydrated
+
+
+def test_missed_scans_accrue_only_on_observed_planes(monkeypatch, tmp_path):
+    """Operator ruling 2026-11-30: a plane the scan never requested is
+    not evidence of absence. TTL accrues only on observed planes."""
+    state = tmp_path / "veil_hold.json"
+    monkeypatch.setattr(veil, "VEIL_HOLD_PATH", str(state))
+
+    veil.run_veil([_signal()], "scan-1")  # tech signal held
+    # Scans that never requested tech must not age the tech hold, no
+    # matter how many of them run (TTL is 3).
+    for i in range(2, 6):
+        veil.run_veil([], f"scan-{i}", observed_planes=["economic"])
+    entry = veil.load_veil_hold()["sig:veil-test"]
+    assert entry.status == "HELD"
+    assert entry.missed_scans == 0
+    # Scans that did observe tech and did not see it age the hold to
+    # expiry on the third miss.
+    veil.run_veil([], "scan-6", observed_planes=["tech"])
+    veil.run_veil([], "scan-7", observed_planes=["tech", "economic"])
+    report = veil.run_veil([], "scan-8", observed_planes=["tech"])
+    assert report.expired == 1
+
+
+def test_observed_planes_still_promotes_on_recurrence(monkeypatch, tmp_path):
+    state = tmp_path / "veil_hold.json"
+    monkeypatch.setattr(veil, "VEIL_HOLD_PATH", str(state))
+
+    veil.run_veil([_signal()], "scan-1", observed_planes=["tech"])
+    second = veil.run_veil([_signal()], "scan-2", observed_planes=["tech"])
+    assert second.promoted == 1
