@@ -392,8 +392,11 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
     events are unioned by (scan_id, event), making repeated reconciliation
     idempotent.
     """
-    terminal_ids = {
-        str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}")
+    terminal_identities = {
+        (
+            str(entry.get("signal_id") or ""),
+            str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}"),
+        )
         for key, entry in list(remote.items()) + list(local.items())
         if isinstance(entry, dict) and (
             str(key).startswith("__terminal__:") or
@@ -414,12 +417,14 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
             continue
         current_lifecycle = str(current.get("lifecycle_id") or
                                 f"legacy:{current.get('first_seen_scan', '')}")
-        if current_lifecycle != lifecycle:
-            # A tombstone for one lifecycle makes the competing active copy
-            # stale regardless of clock skew on the two instances.
-            if current_lifecycle in terminal_ids and lifecycle not in terminal_ids:
+        current_identity = (str(current.get("signal_id") or ""), current_lifecycle)
+        candidate_identity = (str(entry.get("signal_id") or ""), lifecycle)
+        if current_identity != candidate_identity:
+            # A tombstone suppresses only the same signal's same lifecycle,
+            # regardless of clock skew on the two instances.
+            if current_identity in terminal_identities and candidate_identity not in terminal_identities:
                 merged[key] = entry
-            elif lifecycle in terminal_ids and current_lifecycle not in terminal_ids:
+            elif candidate_identity in terminal_identities and current_identity not in terminal_identities:
                 pass
             else:
                 current_rank = (str(current.get("updated_at") or current.get("last_seen_scan") or ""),
@@ -512,13 +517,20 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
             merged.pop(key, None)
             merged[terminal_key] = entry
 
-    terminal_lifecycles = {
-        str(entry.get("lifecycle_id"))
+    terminal_identities = {
+        (
+            str(entry.get("signal_id") or ""),
+            str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}"),
+        )
         for key, entry in merged.items()
         if key.startswith("__terminal__:") or entry.get("status") in {"PROMOTED", "EXPIRED"}
     }
     for key, entry in list(merged.items()):
-        if not key.startswith("__terminal__:") and str(entry.get("lifecycle_id")) in terminal_lifecycles:
+        identity = (
+            str(entry.get("signal_id") or ""),
+            str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}"),
+        )
+        if not key.startswith("__terminal__:") and identity in terminal_identities:
             merged.pop(key, None)
     return merged
 
