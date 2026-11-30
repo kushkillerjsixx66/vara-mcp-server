@@ -189,6 +189,7 @@ def test_durable_merge_counts_distinct_trailing_missed_scan_events():
         "scan_id": "scan-2", "timestamp": "2026-11-29T00:01:00", "event": "missed"
     })
     right_entry = _entry("HELD", "life-1", "2026-11-29T00:02:00")
+    right_entry["observations"][0]["timestamp"] = "2026-11-29T00:00:00"
     right_entry["missed_scans"] = 1
     right_entry["observations"].append({
         "scan_id": "scan-3", "timestamp": "2026-11-29T00:02:00", "event": "missed"
