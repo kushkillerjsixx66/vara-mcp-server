@@ -55,3 +55,10 @@ def test_native_mcp_endpoint_is_mounted():
     inner = getattr(app, "app", app)
     routes = {getattr(route, "path", None) for route in inner.routes}
     assert "/api/mcp" in routes
+
+
+def test_run_scan_exposes_canonical_lineage_inputs():
+    tools = asyncio.run(mcp.list_tools())
+    run_scan = next(tool for tool in tools if tool.name == "vara_run_scan")
+    properties = run_scan.inputSchema["properties"]
+    assert {"identity", "runtime_state", "lineage"}.issubset(properties)
