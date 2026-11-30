@@ -651,7 +651,9 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         handoff_weak = sentinel_to_vault_handoff(sentinel_weak)
         passed = handoff_high["passed_signals"] + handoff_weak["passed_signals"]
         deferred = handoff_high["deferred_signals"] + handoff_weak["deferred_signals"]
-        veil_report = run_veil(deferred, scan_id)
+        veil_report = run_veil(
+            deferred, scan_id, unobserved_planes=acquisition.get("failed_planes", [])
+        )
         output_signals = passed + list(getattr(veil_report, "promoted_signals", []) or [])
         sentinel_summary = {
             "high": {"passed": sentinel_high.passed, "blocked": sentinel_high.blocked,
@@ -666,7 +668,10 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         sentinel_report = run_sentinel(clustered, scan_id)
         sentinel_reports = [sentinel_report]
         handoff = sentinel_to_vault_handoff(sentinel_report)
-        veil_report = run_veil(handoff["deferred_signals"], scan_id)
+        veil_report = run_veil(
+            handoff["deferred_signals"], scan_id,
+            unobserved_planes=acquisition.get("failed_planes", []),
+        )
         output_signals = handoff["passed_signals"] + list(getattr(veil_report, "promoted_signals", []) or [])
         sentinel_summary = {
             "sentinel_id": sentinel_report.sentinel_id,
