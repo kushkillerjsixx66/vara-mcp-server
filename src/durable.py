@@ -458,16 +458,28 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
         if terminal:
             # A terminal transition cannot be overwritten by a stale HELD copy.
             chosen["status"] = "PROMOTED" if "PROMOTED" in terminal else "EXPIRED"
-        chosen["recurrence_count"] = len({
+        observed_recurrence = len({
             str(event.get("scan_id")) for event in observations
             if event.get("event") in {"held", "sighting"} and event.get("scan_id")
         })
+        chosen["recurrence_count"] = max(
+            observed_recurrence,
+            int(current.get("recurrence_count") or 0),
+            int(entry.get("recurrence_count") or 0),
+        )
         trailing = 0
         for event in reversed(observations):
             if event.get("event") not in {"held", "sighting"}:
                 break
             trailing += 1
-        chosen["consecutive_scans"] = trailing
+        if any(event.get("event") == "missed" for event in observations):
+            chosen["consecutive_scans"] = trailing
+        else:
+            chosen["consecutive_scans"] = max(
+                trailing,
+                int(current.get("consecutive_scans") or 0),
+                int(entry.get("consecutive_scans") or 0),
+            )
         if observations:
             sightings = [event for event in observations
                          if event.get("event") in {"held", "sighting"}]
@@ -479,7 +491,15 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
                 if event.get("event") != "missed":
                     break
                 trailing_missed += 1
-            chosen["missed_scans"] = trailing_missed
+            if any(event.get("event") == "missed" for event in observations):
+                chosen["missed_scans"] = trailing_missed
+            else:
+                # Preserve counters from pre-tombstone legacy records that
+                # did not retain per-scan missed observations.
+                chosen["missed_scans"] = max(
+                    int(current.get("missed_scans") or 0),
+                    int(entry.get("missed_scans") or 0),
+                )
         merged[key] = chosen
 
     # Normalize any terminal record still using its legacy active key.
@@ -512,8 +532,9 @@ def _merge_state_text(name: str, local_text: str) -> str:
     updates. The merge preserves durable-only entries and lets local win
     per identity (the local copy holds this instance's newest writes):
 
-    - dict-shaped state (veil_hold by source_id, veil_trajectories by
-      trajectory key): key union, local wins per key.
+    - Veil hold state: lifecycle-aware event union; terminal tombstones
+      suppress stale copies of the same lifecycle, while a new lifecycle
+      remains eligible. Trajectory dictionaries retain the key-union merge.
     - list-shaped state (vault_signals by vault_id, drift log by
       scan/source/plane): identity union, local wins per identity;
       entries without a recognizable identity are kept unless an identical
