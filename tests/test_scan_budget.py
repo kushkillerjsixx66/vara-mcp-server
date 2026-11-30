@@ -228,3 +228,13 @@ def test_tool_gate_disabled_passes_through(budget_env, fake_vendor, monkeypatch)
     result = tools.vara_run_scan({"keywords": ["x"], "sweep_depth_hours": 100})
     assert _FakeConfig.last_kwargs["sweep_depth_hours"] == 100
     assert "scan_budget" not in result
+
+
+def test_firecrawl_is_included_in_plane_cap(budget_env):
+    sweep, planes, notices = budget.apply_caps(
+        "anonymous", 24,
+        ["tech", "scientific", "social", "economic", "geopolitical", "firecrawl"],
+    )
+    assert len(planes) == budget.config.ANON_MAX_PLANES
+    assert "firecrawl" not in planes
+    assert any("firecrawl" in notice for notice in notices)
