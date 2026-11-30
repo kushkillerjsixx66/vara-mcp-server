@@ -20,6 +20,8 @@ A later reappearance of the same signal can start a new active lifecycle with a 
 
 The `last_processed_scan` field makes repeated processing of the same scan ID idempotent for both sightings and missed-scan accounting. The ordered observation history records `held`, `sighting`, `missed`, and terminal transition events.
 
+A scan that reports an acquisition failure for a plane passes that plane as unobserved. Held signals originating on an unobserved plane do not accrue a missed scan or advance their TTL. Other successfully observed planes continue normal missed-scan accounting. This prevents provider outages from being misinterpreted as evidence that a signal disappeared.
+
 ## Durable reconciliation
 
 The durable backend merges Veil state by lifecycle identity:
