@@ -28,3 +28,7 @@ A focused adapter in the vendored Vara package calls Firecrawl's Search API over
 
 ## Acceptance
 A mocked Firecrawl response, passed through a scan configured with `use_firecrawl=True` and the `firecrawl` plane, yields normal Vara signals carrying original-source provenance. Disabling the feature causes no Firecrawl request and leaves existing harvesting unchanged.
+
+
+## Implementation refinement (2026-11-29)
+Repository inspection found an existing direct adapter at `vendor/vara/firecrawl_search_harvester.py`. The implementation will extend this module rather than add a parallel `vara_firecrawl.py`. The current module's hard-coded `raw_velocity` / `novelty_score` and `plane="tech"` are not acceptable provenance or score semantics and must be corrected. Existing `requests` is already a declared dependency; use an injectable request client for deterministic tests. The direct Firecrawl provider remains the only network integration.
