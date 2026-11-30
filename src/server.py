@@ -86,9 +86,10 @@ mcp = FastMCP(
         "tracked over time; vara_get_veil_state shows what is being held. "
         "Held signals are unverified by definition.\n\n"
         "Practical notes: vara_run_scan performs live network work and can "
-        "take a while; all other tools are fast reads. Scan history lives in "
-        "an archive local to the running server instance, so older scans may "
-        "be unavailable — keep the scan_id and any report you need. No "
+        "take a while; all other tools are fast reads. Scan history is kept "
+        "in the configured durable archive when storage is enabled, with an "
+        "instance-local hot cache; without durable storage it may not survive "
+        "instance recycling. Keep the scan_id and any report you need. No "
         "account or API key is required: anonymous scans run in a capped "
         "demo tier (24h sweep, up to 5 planes, a shared daily budget), and "
         "an operator-issued API key (Authorization: Bearer, or "
@@ -184,9 +185,10 @@ def vara_run_scan(
 @mcp.tool(
     title="List Vara scans",
     description=(
-        "List previous scans, newest first (metadata only). History is kept "
-        "in an archive local to the running server instance, so older scans "
-        "may no longer be listed."
+        "List previous scans, newest first (metadata only). History is "
+        "read from the configured durable archive when available, with a "
+        "local hot cache; without durable storage, older scans may be lost "
+        "when the server instance is recycled."
     ),
     annotations=ToolAnnotations(
         read_only_hint=True,
