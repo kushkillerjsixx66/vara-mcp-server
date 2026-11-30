@@ -644,7 +644,7 @@ app = FastAPI(
         "Vara MCP Server — governed weak-signal scanning for AI agents: "
         "live scans of public sources, per-signal provenance, Field Intel Reports."
     ),
-    version="1.1.0",
+    version="1.0.0",
     lifespan=lifespan,
     redirect_slashes=False,
 )
