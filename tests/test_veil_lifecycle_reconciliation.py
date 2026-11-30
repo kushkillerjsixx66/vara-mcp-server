@@ -222,3 +222,23 @@ def test_legacy_veil_counters_survive_merge_without_observation_history():
     assert entry["recurrence_count"] == 4
     assert entry["consecutive_scans"] == 3
     assert entry["missed_scans"] == 1
+
+
+def test_failed_acquisition_plane_does_not_advance_missed_scan_ttl(monkeypatch, tmp_path):
+    state = tmp_path / "veil_hold.json"
+    monkeypatch.setattr(veil, "VEIL_HOLD_PATH", str(state))
+    veil.run_veil([_signal()], "scan-1")
+    veil.run_veil([], "scan-2", unobserved_planes=["tech"])
+    active = veil.load_veil_hold()["sig:veil-test"]
+    assert active.missed_scans == 0
+    assert active.last_processed_scan == "scan-1"
+
+
+def test_other_observed_planes_still_advance_missed_scan_ttl(monkeypatch, tmp_path):
+    state = tmp_path / "veil_hold.json"
+    monkeypatch.setattr(veil, "VEIL_HOLD_PATH", str(state))
+    veil.run_veil([_signal()], "scan-1")
+    veil.run_veil([], "scan-2", unobserved_planes=["scientific"])
+    active = veil.load_veil_hold()["sig:veil-test"]
+    assert active.missed_scans == 1
+    assert active.last_processed_scan == "scan-2"
