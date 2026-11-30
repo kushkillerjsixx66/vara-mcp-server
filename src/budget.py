@@ -1,13 +1,19 @@
 """Scan budget for vara_run_scan (operator ruling 2026-11-27).
 
 The harvest is the expensive operation; reads of the existing archive are
-free and stay unlimited. Two tiers, dials in config.py:
+free and stay unlimited. Three tiers, dials in config.py:
 
   anonymous — sweep/planes capped, one shared daily pool plus a per-caller
               cap so a single agent loop cannot drain the pool.
   keyed     — an operator-issued key (VARA_API_KEYS) unlocks full depth
               (the pinned 168h FIR configuration) with a per-key daily
               allowance.
+  master    — the operator's own key (VARA_MASTER_KEY, a single value).
+              Unrestricted: no sweep/plane caps, no daily budget, and no
+              counter is spent. Exactly one master key exists by
+              construction — the env var names one key, never a list —
+              and no second master may ever be issued (operator ruling
+              2026-11-30).
 
 Counters live in a small JSON state kept in the local data root (hot copy)
 and mirrored to the durable store. Within a UTC day counters only grow,
@@ -99,6 +105,9 @@ def resolve_tier(api_key: Optional[str]) -> dict:
     """Map a presented key to a tier. Unknown keys fall back to anonymous —
     a wrong key must never become an error that leaks which keys exist."""
     if api_key:
+        master = config.master_key()
+        if master is not None and hmac.compare_digest(api_key, master):
+            return {"tier": "master", "key_id": key_id_for(api_key)}
         for known in config.api_keys():
             if hmac.compare_digest(api_key, known):
                 return {"tier": "keyed", "key_id": key_id_for(api_key)}
@@ -106,6 +115,12 @@ def resolve_tier(api_key: Optional[str]) -> dict:
 
 
 def tier_caps(tier: str) -> dict:
+    if tier == "master":
+        # Unrestricted (operator ruling 2026-11-30): None = no cap. The
+        # tool schema's own argument bounds (720h sweep) sit above every
+        # tier at the request layer and still apply.
+        return {"max_sweep_hours": None, "max_planes": None,
+                "daily_budget": None}
     if tier == "keyed":
         return {
             "max_sweep_hours": config.KEYED_MAX_SWEEP_HOURS,
@@ -124,13 +139,13 @@ def apply_caps(tier: str, sweep: int, planes: list) -> tuple[int, list, list]:
     notices) — clamping is always announced, never silent."""
     caps = tier_caps(tier)
     notices: list[str] = []
-    if sweep > caps["max_sweep_hours"]:
+    if caps["max_sweep_hours"] is not None and sweep > caps["max_sweep_hours"]:
         notices.append(
             f"sweep_depth_hours capped at {caps['max_sweep_hours']} for the "
             f"{tier} tier (requested {sweep})"
         )
         sweep = caps["max_sweep_hours"]
-    if len(planes) > caps["max_planes"]:
+    if caps["max_planes"] is not None and len(planes) > caps["max_planes"]:
         dropped = planes[caps["max_planes"]:]
         planes = planes[: caps["max_planes"]]
         notices.append(
@@ -162,6 +177,11 @@ def reserve(tier: str, key_id: Optional[str], caller_id: str) -> dict:
     Returns {"allowed": bool, "scope": <binding scope when denied>,
              "used": int, "limit": int, "date": day}.
     """
+    if tier == "master":
+        # The master key spends nothing and is never denied by the
+        # budget (operator ruling 2026-11-30). No counter is touched.
+        return {"allowed": True, "scope": None, "used": 0, "limit": None,
+                "date": _today()}
     state = load_state()
     usage = _counters_for(state, tier, key_id, caller_id)
     for scope, used, limit in usage["scope_limits"]:
@@ -185,6 +205,8 @@ def reserve(tier: str, key_id: Optional[str], caller_id: str) -> dict:
 
 def refund(tier: str, key_id: Optional[str], caller_id: str) -> None:
     """Give a reserved scan back (the scan itself raised before running)."""
+    if tier == "master":
+        return  # nothing was reserved
     state = load_state()
     if state.get("date") != _today():
         return
@@ -202,6 +224,17 @@ def refund(tier: str, key_id: Optional[str], caller_id: str) -> None:
 
 def status(tier: str, key_id: Optional[str], caller_id: str) -> dict:
     """Read-only budget snapshot for attaching to a scan result."""
+    if tier == "master":
+        day = _today()
+        return {
+            "tier": "master",
+            "date": day,
+            "used_today": None,
+            "daily_limit": None,
+            "remaining_today": None,
+            "binding_scope": "master",
+            "resets_at": f"{day}T24:00:00Z (next UTC midnight)",
+        }
     state = load_state()
     usage = _counters_for(state, tier, key_id, caller_id)
     binding_scope, binding_used, binding_limit = min(
