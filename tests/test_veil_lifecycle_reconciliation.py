@@ -242,3 +242,59 @@ def test_other_observed_planes_still_advance_missed_scan_ttl(monkeypatch, tmp_pa
     active = veil.load_veil_hold()["sig:veil-test"]
     assert active.missed_scans == 1
     assert active.last_processed_scan == "scan-2"
+
+
+def test_legacy_terminal_lifecycle_does_not_suppress_other_signal_from_same_scan():
+    terminal = _entry("PROMOTED", "legacy:scan-1")
+    terminal.pop("lifecycle_id")
+    terminal["signal_id"] = "sig:terminal"
+    terminal_key = "__terminal__:sig:terminal:legacy:scan-1"
+
+    active = _entry("HELD", "legacy:scan-1")
+    active.pop("lifecycle_id")
+    active["signal_id"] = "sig:active"
+
+    merged = durable._merge_veil_hold(
+        {"sig:active": active},
+        {terminal_key: terminal},
+    )
+
+    assert merged[terminal_key]["status"] == "PROMOTED"
+    assert merged["sig:active"]["status"] == "HELD"
+    assert merged["sig:active"]["signal_id"] == "sig:active"
+
+
+def test_warm_hydration_preserves_unrelated_legacy_lifecycle(monkeypatch, tmp_path):
+    data_root = tmp_path / "data"
+    data_root.mkdir()
+    local_path = data_root / "veil_hold.json"
+
+    active = _entry("HELD", "legacy:scan-1")
+    active.pop("lifecycle_id")
+    active["signal_id"] = "sig:active"
+    local_path.write_text(json.dumps({"sig:active": active}))
+
+    terminal = _entry("PROMOTED", "legacy:scan-1")
+    terminal.pop("lifecycle_id")
+    terminal["signal_id"] = "sig:terminal"
+    remote = {
+        "__terminal__:sig:terminal:legacy:scan-1": terminal,
+    }
+
+    monkeypatch.setattr(durable, "enabled", lambda: True)
+    monkeypatch.setattr(durable, "_backend", lambda: "test")
+    monkeypatch.setattr(
+        durable, "_store_get_text",
+        lambda path: json.dumps(remote) if path.endswith("/veil_hold.json") else None,
+    )
+    monkeypatch.setattr(durable.config, "VARA_DATA_ROOT", data_root)
+    monkeypatch.setattr(durable.config, "OUTPUT_DIR", data_root / "output")
+    monkeypatch.setattr(durable.config, "ensure_writable_data_root", lambda: None)
+    monkeypatch.setattr(durable, "load_index", lambda: [])
+
+    durable.hydrate_from_durable()
+    hydrated = json.loads(local_path.read_text())
+
+    assert hydrated["sig:active"]["status"] == "HELD"
+    assert hydrated["sig:active"]["signal_id"] == "sig:active"
+    assert "__terminal__:sig:terminal:legacy:scan-1" in hydrated
