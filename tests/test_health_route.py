@@ -6,8 +6,10 @@ from src.server import app
 
 
 def test_health_endpoint_is_registered_on_parent_app():
-    with TestClient(app) as client:
-        response = client.get("/health")
+    client = TestClient(app)
+    response = client.get("/health")
+    nested_response = client.get("/api/mcp/health")
+    client.close()
 
     assert response.status_code == 200
     payload = response.json()
@@ -19,10 +21,4 @@ def test_health_endpoint_is_registered_on_parent_app():
     assert payload["ssrf_guard"]["module"] == "src.ssrf_guard"
     assert "vara_list_scans" in payload["tools"]
     assert "vara://scans" in payload["resources"]
-
-
-def test_health_endpoint_is_not_nested_under_mcp_mount():
-    with TestClient(app) as client:
-        response = client.get("/api/mcp/health")
-
-    assert response.status_code == 404
+    assert nested_response.status_code == 404
