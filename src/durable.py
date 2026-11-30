@@ -251,6 +251,106 @@ def _blob_get_text(path: str):
         return None
 
 
+
+def _blob_get_text_with_etag(path: str) -> tuple[Optional[str], Optional[str]]:
+    """Read a Blob state object and the ETag for the exact version read.
+
+    State objects are private so cache=0 can bypass the CDN and keep the
+    downloaded body paired with the origin ETag returned by the list API.
+    """
+    status, body = _http_request(
+        "GET", _BLOB_API + "/", headers=_blob_headers(),
+        params={"prefix": path, "limit": "100"}, timeout=30.0,
+    )
+    if status != 200:
+        raise RuntimeError(f"blob list status {status}")
+    listing = json.loads(body.decode("utf-8"))
+    match = next(
+        (blob for blob in listing.get("blobs") or []
+         if blob.get("pathname") == path),
+        None,
+    )
+    if not match:
+        return None, None
+    etag = match.get("etag")
+    download = match.get("downloadUrl") or match.get("url")
+    if not etag or not download:
+        raise RuntimeError("blob metadata missing ETag or download URL")
+
+    # The SDK's useCache=False behavior is cache=0 for private blobs.
+    parts = urllib.parse.urlsplit(download)
+    query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    query.append(("cache", "0"))
+    fresh_url = urllib.parse.urlunsplit((
+        parts.scheme, parts.netloc, parts.path,
+        urllib.parse.urlencode(query), parts.fragment,
+    ))
+    status, body = _http_request(
+        "GET", fresh_url, headers=_blob_headers(), timeout=30.0,
+    )
+    if status != 200:
+        raise RuntimeError(f"blob download status {status}")
+    return body.decode("utf-8"), str(etag)
+
+
+def _blob_put_text_conditional(
+    path: str, content: str, etag: Optional[str],
+) -> int:
+    """Write a private Blob only if the version read by this writer is current.
+
+    An absent ETag means create-only: x-allow-overwrite=0 makes concurrent
+    first writers race safely, with the loser re-reading and merging.
+    """
+    headers = {
+        **_blob_headers(),
+        "x-add-random-suffix": "0",
+        "x-vercel-blob-access": "private",
+        "Content-Type": "application/json",
+    }
+    if etag:
+        headers["x-allow-overwrite"] = "1"
+        headers["x-if-match"] = etag
+    else:
+        headers["x-allow-overwrite"] = "0"
+    status, _ = _http_request(
+        "PUT", f"{_BLOB_API}/{path}", headers=headers,
+        content=content.encode("utf-8"), timeout=60.0,
+    )
+    return status
+
+
+def _blob_merge_put_state(
+    name: str, local_text: str, retries: int = 4,
+) -> tuple[bool, str]:
+    """Merge and conditionally persist one state file with bounded retries."""
+    path = _state_path(name)
+    for attempt in range(retries):
+        try:
+            remote_text, etag = _blob_get_text_with_etag(path)
+            merged = _merge_state_text(name, local_text, remote_text)
+            result = _blob_put_text_conditional(path, merged, etag)
+        except Exception as e:
+            logger.warning(
+                "durable blob state reconcile %s failed: %s",
+                name, type(e).__name__,
+            )
+            return False, "failed"
+        if result in (200, 201):
+            return True, "ok"
+        if result in (409, 412):
+            # Another writer won. Re-read its committed version, merge again,
+            # and retry against that version's ETag.
+            continue
+        logger.warning(
+            "durable blob state put %s -> status %s", name, result,
+        )
+        return False, "failed"
+    logger.warning(
+        "durable blob state put %s exhausted %s conditional retries",
+        name, retries,
+    )
+    return False, "conflict_retry_exhausted"
+
 def _local_put_text(path: str, content: str) -> bool:
     try:
         dest = _local_root() / path
@@ -619,12 +719,16 @@ def persist_state_files() -> dict:
         except OSError as e:
             status["files"][name] = f"read_error:{type(e).__name__}"
             continue
+        if _backend() == "blob":
+            ok, outcome = _blob_merge_put_state(name, text)
+            status["files"][name] = outcome
+            continue
+
         text = _merge_state_text(name, text)
         ok = _store_put_text(_state_path(name), text, f"archive: state {name}")
         if ok and name == "veil_hold.json":
-            # Bounded read/merge/write repair catches a concurrent writer
-            # that committed between our initial read and write. Backends
-            # without conditional writes cannot provide strict linearizability.
+            # Non-Blob backends retain the existing best-effort repair.
+            # GitHub/local backends do not expose this adapter's ETag CAS path.
             remote_after = _store_get_text(_state_path(name))
             if remote_after:
                 try:
