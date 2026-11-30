@@ -153,10 +153,16 @@ def vara_run_scan(
     extra_rss_feeds: Annotated[list[str], Field(max_length=50)] | None = None,
     extra_substacks: Annotated[list[str], Field(max_length=50)] | None = None,
     target_entities: Annotated[list[str], Field(max_length=50)] | None = None,
+    identity: dict[str, Any] | None = None,
+    runtime_state: dict[str, Any] | None = None,
+    lineage: list[dict[str, Any]] | None = None,
 ) -> Any:
     arguments = {
         "keywords": keywords,
         "target_entities": target_entities,
+        "identity": identity,
+        "runtime_state": runtime_state,
+        "lineage": lineage,
         "active_planes": active_planes,
         "sweep_depth_hours": sweep_depth_hours,
         "scan_label": scan_label,
