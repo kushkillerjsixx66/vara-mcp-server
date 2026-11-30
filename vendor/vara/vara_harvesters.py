@@ -481,6 +481,13 @@ def _harvest_dark(keywords, sweep_hours, **_) -> list:
     return _harvest_rss_plane("dark", keywords, sweep_hours)
 
 
+def _harvest_firecrawl(keywords, sweep_hours, **_) -> list:
+    """Firecrawl search provider; classification remains in Vara's pipeline."""
+    from firecrawl_search_harvester import harvest_firecrawl
+
+    return harvest_firecrawl(keywords=keywords, max_results=15)
+
+
 def _harvest_persons(keywords, sweep_hours, **_) -> list:
     """persons plane — notable individual mentions on HN."""
     hn_stories = _fetch_hn_top(50)
@@ -518,6 +525,7 @@ _PLANE_HARVESTERS = {
     "social":             _harvest_social,
     "dark":               _harvest_dark,
     "persons":            _harvest_persons,
+    "firecrawl":          _harvest_firecrawl,
 }
 
 
@@ -548,25 +556,30 @@ def harvest_plane(
             extra_feeds=[(u, u.split("//")[-1][:20], "main") for u in (extra_rss_feeds or [])],
             extra_substacks=extra_substacks or [],
         )
-        # Convert dataclasses → dicts for downstream consumers
-        return [
-            {
-                "source_id":     s.source_id,
-                "observation_id": s.observation_id,
-                "signal_id":      s.signal_id,
-                "plane":         s.plane,
-                "content":       s.content,
-                "title":         s.title,
-                "url":           s.url,
-                "raw_velocity":  s.raw_velocity,
-                "relevance_score": s.relevance_score,
-                "velocity_score": s.velocity_score,
-                "cluster_id":    s.cluster_id,
-                "feed_tier":     s.feed_tier,
-            }
-            for s in raw
-        ]
+        # Firecrawl already returns normalized dictionaries; RSS/API planes
+        # return HarvestedSignal dataclasses. Normalize both at this boundary.
+        normalized = []
+        for signal in raw:
+            if isinstance(signal, dict):
+                normalized.append(dict(signal))
+            else:
+                normalized.append({
+                    "source_id": signal.source_id,
+                    "observation_id": signal.observation_id,
+                    "signal_id": signal.signal_id,
+                    "plane": signal.plane,
+                    "content": signal.content,
+                    "title": signal.title,
+                    "url": signal.url,
+                    "raw_velocity": signal.raw_velocity,
+                    "relevance_score": signal.relevance_score,
+                    "velocity_score": signal.velocity_score,
+                    "cluster_id": signal.cluster_id,
+                    "feed_tier": signal.feed_tier,
+                })
+        return normalized
     except Exception as e:
-        # V·SIL: harvester failures are logged, not propagated
+        # Preserve the failure boundary so stage_intake can distinguish a
+        # failed acquisition from a successful empty result.
         logger.error("harvest_plane '%s' failed: %s", plane, e, exc_info=True)
-        return []
+        raise
