@@ -56,6 +56,9 @@ class VeilEntry:
     # this signal ({scan_id, timestamp, event}), so a promotion can be
     # replayed from the record instead of inferred from counters.
     observations:     list = field(default_factory=list)
+    lifecycle_id:     str = ""
+    updated_at:       str = ""
+    last_processed_scan: str = ""
 
 
 @dataclass
@@ -113,6 +116,12 @@ def load_veil_hold() -> dict:
             value.setdefault("observations", [])
             value.setdefault("consecutive_scans", 1 if value.get("recurrence_count", 1) else 0)
             entry = VeilEntry(**value)
+            if not entry.lifecycle_id:
+                entry.lifecycle_id = f"legacy:{entry.first_seen_scan}"
+            if not entry.updated_at:
+                entry.updated_at = entry.last_seen_scan or entry.first_seen_scan
+            if not entry.last_processed_scan:
+                entry.last_processed_scan = entry.last_seen_scan or entry.first_seen_scan
             # Legacy holds predate signal_id. Reconstruct a lexical signal
             # identity so recurrence can migrate away from URL/title identity.
             if not entry.signal_id:
@@ -123,117 +132,128 @@ def load_veil_hold() -> dict:
                 )
             if not entry.observation_id:
                 entry.observation_id = entry.signal.get("observation_id", "")
-            entries[entry.signal_id or k] = entry
+            if entry.status in {"PROMOTED", "EXPIRED"}:
+                terminal_key = k if str(k).startswith("__terminal__:") else _veil_tombstone_key(entry)
+                entries[terminal_key] = entry
+            else:
+                entries[entry.signal_id or k] = entry
         return entries
     except (json.JSONDecodeError, TypeError, KeyError):
         return {}
 
 
+def _veil_tombstone_key(entry: VeilEntry) -> str:
+    return f"__terminal__:{entry.signal_id}:{entry.lifecycle_id}"
+
+
 def save_veil_hold(hold: dict) -> None:
-    """Persist the current veil hold to disk."""
+    """Persist active holds and terminal lifecycle tombstones."""
     serializable = {k: asdict(v) for k, v in hold.items()}
     with open(VEIL_HOLD_PATH, "w") as f:
         json.dump(serializable, f, indent=2)
 
 
-def run_veil(deferred_signals: list, scan_id: str) -> VeilReport:
+def run_veil(
+    deferred_signals: list,
+    scan_id: str,
+    unobserved_planes: Optional[list[str]] = None,
+) -> VeilReport:
     """
     Process deferred signals through the Veil.
 
-    - Signals seen on VEIL_RECURRENCE_THRESHOLD consecutive scans are
-      PROMOTED to Vault.
-    - New signals are HELD for next cycle.
-    - Signals not seen in a scan increment missed_scans.
-    - HELD signals expire after VEIL_MISSED_SCAN_TTL consecutive missed scans.
-
-    Returns VeilReport with promoted_signals ready for Vault commit.
+    Active HELD records remain keyed by signal_id. PROMOTED and EXPIRED
+    lifecycle records move to durable tombstone keys. A later reappearance
+    starts a new lifecycle, while stale distributed copies of the old HELD
+    lifecycle can be rejected during durable reconciliation.
     """
-    hold     = load_veil_hold()
+    hold = load_veil_hold()
     timestamp = datetime.datetime.utcnow().isoformat()
-    promoted  = []
-    expired   = 0
+    promoted = []
+    expired = 0
+    # A failed acquisition plane is not evidence of signal absence. Do not
+    # advance missed-scan TTL for held signals originating on those planes.
+    unobserved = {str(plane) for plane in (unobserved_planes or [])}
 
-    # Track total recurrence, consecutive recurrence, and absence separately.
-    # Promotion requires consecutive evidence, not merely cumulative sightings.
-    #
-    # Recurrence is denominated in SCANS, not in list occurrences. The
-    # deferred list is first deduplicated by signal identity: in dual-track
-    # operation the same source can be presented by both tracks (or by two
-    # harvesters) inside a single cycle, and each presentation was
-    # previously counted as a fresh recurrence — two sightings under one
-    # scan_id could satisfy a threshold written for two scans. A sighting
-    # only counts when its scan_id differs from the entry's last_seen_scan.
     deduped: dict = {}
-    for s in deferred_signals:
-        sid = s.get("signal_id") or _compute_signal_id(
-            s.get("plane", ""), s.get("title", ""), s.get("content", "")
+    for signal in deferred_signals:
+        sid = signal.get("signal_id") or _compute_signal_id(
+            signal.get("plane", ""), signal.get("title", ""), signal.get("content", "")
         )
         if sid not in deduped:
-            deduped[sid] = s
-    current_ids = set(deduped)
-    for sid, entry in list(hold.items()):
-        if sid not in current_ids and entry.status == "HELD":
+            deduped[sid] = signal
+
+    for key, entry in list(hold.items()):
+        if key.startswith("__terminal__:") or entry.status != "HELD":
+            continue
+        signal_plane = str((entry.signal or {}).get("plane") or "")
+        if signal_plane in unobserved:
+            continue
+        if entry.signal_id not in deduped and scan_id != entry.last_processed_scan:
             entry.missed_scans += 1
             entry.consecutive_scans = 0
+            entry.last_processed_scan = scan_id
+            entry.updated_at = timestamp
+            entry.observations.append({
+                "scan_id": scan_id, "timestamp": timestamp, "event": "missed"
+            })
             if entry.missed_scans >= VEIL_MISSED_SCAN_TTL:
                 entry.status = "EXPIRED"
                 expired += 1
 
-    # Process incoming deferred signals (one per signal identity per scan)
-    for sid, sig in deduped.items():
-        if sid in hold:
-            entry = hold[sid]
-            if entry.status == "HELD" and scan_id != entry.last_seen_scan:
+    for sid, signal in deduped.items():
+        entry = hold.get(sid)
+        if entry is not None and entry.status == "HELD":
+            if scan_id != entry.last_processed_scan:
                 entry.recurrence_count += 1
                 entry.consecutive_scans += 1
-                entry.missed_scans      = 0
-                entry.last_seen_scan    = scan_id
-                entry.signal            = sig   # refresh with latest version
+                entry.missed_scans = 0
+                entry.last_seen_scan = scan_id
+                entry.last_processed_scan = scan_id
+                entry.updated_at = timestamp
+                entry.signal = signal
                 entry.observations.append({
-                    "scan_id": scan_id,
-                    "timestamp": timestamp,
-                    "event": "sighting",
+                    "scan_id": scan_id, "timestamp": timestamp, "event": "sighting"
                 })
-
                 if entry.consecutive_scans >= VEIL_RECURRENCE_THRESHOLD:
                     entry.status = "PROMOTED"
                     entry.observations.append({
-                        "scan_id": scan_id,
-                        "timestamp": timestamp,
-                        "event": "promoted",
+                        "scan_id": scan_id, "timestamp": timestamp, "event": "promoted"
                     })
-                    # Carry the ordered lineage onto the promoted signal so
-                    # the Vault commit records why it crossed, not just that
-                    # it crossed.
-                    sig["veil_observations"] = list(entry.observations)
-                    sig["veil_first_seen_scan"] = entry.first_seen_scan
-                    sig["veil_last_seen_scan"] = entry.last_seen_scan
-                    promoted.append(sig)
-        else:
-            hold[sid] = VeilEntry(
-                source_id=sig.get("source_id", ""),
-                signal=sig,
-                observation_id=sig.get("observation_id", ""),
-                signal_id=sid,
-                first_seen_scan=scan_id,
-                last_seen_scan=scan_id,
-                recurrence_count=1,
-                consecutive_scans=1,
-                missed_scans=0,
-                status="HELD",
-                observations=[{
-                    "scan_id": scan_id,
-                    "timestamp": timestamp,
-                    "event": "held",
-                }],
-            )
+                    signal["veil_observations"] = list(entry.observations)
+                    signal["veil_first_seen_scan"] = entry.first_seen_scan
+                    signal["veil_last_seen_scan"] = entry.last_seen_scan
+                    promoted.append(signal)
+            continue
 
-    # Promoted entries have crossed the Veil boundary and no longer belong
-    # in the deferred hold. Expired entries are likewise removed.
-    hold = {k: v for k, v in hold.items() if v.status not in {"EXPIRED", "PROMOTED"}}
+        # A previous terminal lifecycle remains under its tombstone key.
+        # Reappearance therefore starts a distinct lifecycle.
+        hold[sid] = VeilEntry(
+            source_id=signal.get("source_id", ""),
+            signal=signal,
+            observation_id=signal.get("observation_id", ""),
+            signal_id=sid,
+            first_seen_scan=scan_id,
+            last_seen_scan=scan_id,
+            recurrence_count=1,
+            consecutive_scans=1,
+            missed_scans=0,
+            status="HELD",
+            observations=[{"scan_id": scan_id, "timestamp": timestamp, "event": "held"}],
+            lifecycle_id=str(uuid.uuid4()),
+            updated_at=timestamp,
+            last_processed_scan=scan_id,
+        )
+
+    for key, entry in list(hold.items()):
+        if entry.status in {"PROMOTED", "EXPIRED"} and not key.startswith("__terminal__:"):
+            hold.pop(key, None)
+            hold[_veil_tombstone_key(entry)] = entry
+
     save_veil_hold(hold)
-
-    held_over = sum(1 for v in hold.values() if v.status == "HELD")
+    active_entries = [
+        asdict(entry) for key, entry in hold.items()
+        if not key.startswith("__terminal__:") and entry.status == "HELD"
+    ]
 
     return VeilReport(
         veil_id=str(uuid.uuid4()),
@@ -241,10 +261,10 @@ def run_veil(deferred_signals: list, scan_id: str) -> VeilReport:
         timestamp=timestamp,
         held_incoming=len(deferred_signals),
         promoted=len(promoted),
-        held_over=held_over,
+        held_over=len(active_entries),
         expired=expired,
         promoted_signals=promoted,
-        held_entries=[asdict(v) for v in hold.values() if v.status == "HELD"],
+        held_entries=active_entries,
     )
 
 

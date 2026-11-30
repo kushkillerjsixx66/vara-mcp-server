@@ -383,6 +383,146 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
     return status
 
 
+def _merge_veil_hold(local: dict, remote: dict) -> dict:
+    """Merge Veil lifecycle state without resurrecting terminal lifecycles.
+
+    Active and terminal records carry a lifecycle_id. A terminal tombstone
+    suppresses only the stale active copy of that same lifecycle; a later
+    recurrence has a new lifecycle_id and remains eligible. Observation
+    events are unioned by (scan_id, event), making repeated reconciliation
+    idempotent.
+    """
+    terminal_ids = {
+        str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}")
+        for key, entry in list(remote.items()) + list(local.items())
+        if isinstance(entry, dict) and (
+            str(key).startswith("__terminal__:") or
+            entry.get("status") in {"PROMOTED", "EXPIRED"}
+        )
+    }
+    merged: dict = {}
+    for key, candidate in list(remote.items()) + list(local.items()):
+        if not isinstance(candidate, dict) or not candidate.get("signal_id"):
+            continue
+        entry = dict(candidate)
+        lifecycle = str(entry.get("lifecycle_id") or
+                        f"legacy:{entry.get('first_seen_scan', '')}")
+        entry["lifecycle_id"] = lifecycle
+        current = merged.get(key)
+        if current is None:
+            merged[key] = entry
+            continue
+        current_lifecycle = str(current.get("lifecycle_id") or
+                                f"legacy:{current.get('first_seen_scan', '')}")
+        if current_lifecycle != lifecycle:
+            # A tombstone for one lifecycle makes the competing active copy
+            # stale regardless of clock skew on the two instances.
+            if current_lifecycle in terminal_ids and lifecycle not in terminal_ids:
+                merged[key] = entry
+            elif lifecycle in terminal_ids and current_lifecycle not in terminal_ids:
+                pass
+            else:
+                current_rank = (str(current.get("updated_at") or current.get("last_seen_scan") or ""),
+                                len(current.get("observations") or []))
+                candidate_rank = (str(entry.get("updated_at") or entry.get("last_seen_scan") or ""),
+                                  len(entry.get("observations") or []))
+                if candidate_rank > current_rank:
+                    merged[key] = entry
+            continue
+
+        events = {}
+        for event in (current.get("observations") or []) + (entry.get("observations") or []):
+            if not isinstance(event, dict):
+                continue
+            event_key = (str(event.get("scan_id") or ""), str(event.get("event") or ""))
+            previous = events.get(event_key)
+            if previous is None or str(event.get("timestamp") or "") > str(previous.get("timestamp") or ""):
+                events[event_key] = dict(event)
+        observations = sorted(events.values(), key=lambda item: (
+            str(item.get("timestamp") or ""), str(item.get("scan_id") or ""),
+            str(item.get("event") or "")
+        ))
+        chosen = dict(current)
+        rank_current = (str(current.get("updated_at") or current.get("last_seen_scan") or ""),
+                        len(current.get("observations") or []))
+        rank_entry = (str(entry.get("updated_at") or entry.get("last_seen_scan") or ""),
+                      len(entry.get("observations") or []))
+        if rank_entry > rank_current:
+            chosen.update(entry)
+        chosen["observations"] = observations
+        chosen["updated_at"] = max(
+            str(current.get("updated_at") or ""), str(entry.get("updated_at") or "")
+        )
+        statuses = {str(current.get("status") or "HELD"), str(entry.get("status") or "HELD")}
+        terminal = statuses.intersection({"PROMOTED", "EXPIRED"})
+        if terminal:
+            # A terminal transition cannot be overwritten by a stale HELD copy.
+            chosen["status"] = "PROMOTED" if "PROMOTED" in terminal else "EXPIRED"
+        observed_recurrence = len({
+            str(event.get("scan_id")) for event in observations
+            if event.get("event") in {"held", "sighting"} and event.get("scan_id")
+        })
+        chosen["recurrence_count"] = max(
+            observed_recurrence,
+            int(current.get("recurrence_count") or 0),
+            int(entry.get("recurrence_count") or 0),
+        )
+        trailing = 0
+        for event in reversed(observations):
+            if event.get("event") not in {"held", "sighting"}:
+                break
+            trailing += 1
+        if any(event.get("event") == "missed" for event in observations):
+            chosen["consecutive_scans"] = trailing
+        else:
+            chosen["consecutive_scans"] = max(
+                trailing,
+                int(current.get("consecutive_scans") or 0),
+                int(entry.get("consecutive_scans") or 0),
+            )
+        if observations:
+            sightings = [event for event in observations
+                         if event.get("event") in {"held", "sighting"}]
+            if sightings:
+                latest = sightings[-1]
+                chosen["last_seen_scan"] = latest.get("scan_id", chosen.get("last_seen_scan"))
+            trailing_missed = 0
+            for event in reversed(observations):
+                if event.get("event") != "missed":
+                    break
+                trailing_missed += 1
+            if any(event.get("event") == "missed" for event in observations):
+                chosen["missed_scans"] = trailing_missed
+            else:
+                # Preserve counters from pre-tombstone legacy records that
+                # did not retain per-scan missed observations.
+                chosen["missed_scans"] = max(
+                    int(current.get("missed_scans") or 0),
+                    int(entry.get("missed_scans") or 0),
+                )
+        merged[key] = chosen
+
+    # Normalize any terminal record still using its legacy active key.
+    for key, entry in list(merged.items()):
+        if entry.get("status") in {"PROMOTED", "EXPIRED"} and not key.startswith("__terminal__:"):
+            signal_id = str(entry.get("signal_id") or key)
+            lifecycle = str(entry.get("lifecycle_id") or
+                            f"legacy:{entry.get('first_seen_scan', '')}")
+            terminal_key = f"__terminal__:{signal_id}:{lifecycle}"
+            merged.pop(key, None)
+            merged[terminal_key] = entry
+
+    terminal_lifecycles = {
+        str(entry.get("lifecycle_id"))
+        for key, entry in merged.items()
+        if key.startswith("__terminal__:") or entry.get("status") in {"PROMOTED", "EXPIRED"}
+    }
+    for key, entry in list(merged.items()):
+        if not key.startswith("__terminal__:") and str(entry.get("lifecycle_id")) in terminal_lifecycles:
+            merged.pop(key, None)
+    return merged
+
+
 def _merge_state_text(name: str, local_text: str) -> str:
     """Union-merge local state with the durable copy before persisting.
 
@@ -392,8 +532,9 @@ def _merge_state_text(name: str, local_text: str) -> str:
     updates. The merge preserves durable-only entries and lets local win
     per identity (the local copy holds this instance's newest writes):
 
-    - dict-shaped state (veil_hold by source_id, veil_trajectories by
-      trajectory key): key union, local wins per key.
+    - Veil hold state: lifecycle-aware event union; terminal tombstones
+      suppress stale copies of the same lifecycle, while a new lifecycle
+      remains eligible. Trajectory dictionaries retain the key-union merge.
     - list-shaped state (vault_signals by vault_id, drift log by
       scan/source/plane): identity union, local wins per identity;
       entries without a recognizable identity are kept unless an identical
@@ -411,8 +552,11 @@ def _merge_state_text(name: str, local_text: str) -> str:
     except Exception:
         return local_text
     if isinstance(local, dict) and isinstance(remote, dict):
-        merged = dict(remote)
-        merged.update(local)
+        if name == "veil_hold.json":
+            merged = _merge_veil_hold(local, remote)
+        else:
+            merged = dict(remote)
+            merged.update(local)
         return json.dumps(merged, indent=2, default=str)
     if isinstance(local, list) and isinstance(remote, list):
         def _identity(item):
@@ -464,6 +608,24 @@ def persist_state_files() -> dict:
             continue
         text = _merge_state_text(name, text)
         ok = _store_put_text(_state_path(name), text, f"archive: state {name}")
+        if ok and name == "veil_hold.json":
+            # Bounded read/merge/write repair catches a concurrent writer
+            # that committed between our initial read and write. Backends
+            # without conditional writes cannot provide strict linearizability.
+            remote_after = _store_get_text(_state_path(name))
+            if remote_after:
+                try:
+                    reconciled = _merge_veil_hold(
+                        json.loads(text), json.loads(remote_after)
+                    )
+                    repaired = json.dumps(reconciled, indent=2, default=str)
+                    if repaired != remote_after:
+                        ok = _store_put_text(
+                            _state_path(name), repaired,
+                            "archive: reconcile Veil lifecycle state"
+                        )
+                except Exception:
+                    ok = False
         status["files"][name] = "ok" if ok else "failed"
     return status
 
@@ -484,13 +646,26 @@ def hydrate_from_durable() -> dict:
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json"):
         dest = config.VARA_DATA_ROOT / name
-        if dest.exists():
-            continue
-        text = _store_get_text(_state_path(name))
-        if text is None:
+        remote_text = _store_get_text(_state_path(name))
+        if remote_text is None:
             continue
         try:
-            dest.write_text(text, encoding="utf-8")
+            if dest.exists():
+                if name == "veil_hold.json":
+                    local_text = dest.read_text(encoding="utf-8")
+                    try:
+                        merged = _merge_veil_hold(
+                            json.loads(local_text), json.loads(remote_text)
+                        )
+                        reconciled = json.dumps(merged, indent=2, default=str)
+                        if reconciled != local_text:
+                            dest.write_text(reconciled, encoding="utf-8")
+                            result["hydrated_state"] += 1
+                    except Exception:
+                        # Keep the existing local file if either side is malformed.
+                        pass
+                continue
+            dest.write_text(remote_text, encoding="utf-8")
             result["hydrated_state"] += 1
         except OSError:
             pass

@@ -85,6 +85,7 @@ class VaraConfig:
                 "embedding_backend": self.embedding_backend,
                 "embedding_dimensions": self.embedding_dimensions,
                 "enable_incremental_lineage": self.enable_incremental_lineage,
+                "use_firecrawl": self.use_firecrawl,
             },
             sort_keys=True,
         )
@@ -116,15 +117,12 @@ class VaraScanReport:
     # disposition — including blocked/pruned/deferred/veil-held signals,
     # which are absent from `signals` (output only). Marked, not dropped.
     all_signals: Optional[list] = None
+    acquisition: Optional[dict] = None
 
 
 def harvest_plane(plane: str, keywords: list, sweep_hours: int, **kwargs) -> list:
-    try:
-        from vara_harvesters import harvest_plane as _hp
-        return _hp(plane=plane, keywords=keywords, sweep_hours=sweep_hours, **kwargs)
-    except Exception as e:
-        logger.warning("harvest_plane %s failed: %s", plane, e)
-        return []
+    from vara_harvesters import harvest_plane as _hp
+    return _hp(plane=plane, keywords=keywords, sweep_hours=sweep_hours, **kwargs)
 
 
 def stage_intake(config: VaraConfig) -> tuple:
@@ -133,12 +131,15 @@ def stage_intake(config: VaraConfig) -> tuple:
         errors.append("keywords empty")
     if config.sweep_depth_hours <= 0:
         errors.append("sweep_depth_hours must be > 0")
-    if not config.active_planes:
-        errors.append("active_planes empty")
+    if not config.active_planes and not config.use_firecrawl:
+        errors.append("active_planes empty and Firecrawl not enabled")
     if errors:
         return [], errors
     all_signals = []
-    for plane in config.active_planes:
+    requested_planes = list(config.active_planes or [])
+    if config.use_firecrawl and "firecrawl" not in requested_planes:
+        requested_planes.append("firecrawl")
+    for plane in requested_planes:
         try:
             plane_sigs = harvest_plane(
                 plane=plane,
@@ -187,6 +188,8 @@ def stage_intake(config: VaraConfig) -> tuple:
             all_signals.extend(plane_sigs)
             logger.info("Intake plane=%s signals=%d", plane, len(plane_sigs))
         except Exception as e:
+            message = f"{plane}: {type(e).__name__}: {e}"
+            errors.append(message)
             logger.error("Intake plane=%s failed: %s", plane, e)
     return all_signals, errors
 
@@ -433,7 +436,8 @@ def stage_cluster(signals: list, config: VaraConfig) -> tuple:
 
 def _empty_plane_entry() -> dict:
     return {
-        "harvested": 0, "kept": 0, "bound": 0,
+        "harvested": 0, "kept": 0, "sentinel_passed": 0,
+        "veil_promoted": 0, "vault_committed": 0, "canonized": 0,
         "pruned": 0, "blocked": 0, "veil_held": 0,
         "plane_bind_floor": 0,
     }
@@ -450,9 +454,10 @@ def _build_instrument(
     Counts are derived from the disposition-stamped harvested set:
     ``harvested`` = signals the plane produced that reached the track
     split; ``kept`` = signals that entered a track (high or weak —
-    including any admitted by the plane bind floor); ``bound`` =
-    disposition vault_bound or promoted; ``pruned`` / ``blocked`` /
-    ``veil_held`` by disposition.
+    including any admitted by the plane bind floor); ``sentinel_passed``
+    and ``veil_promoted`` remain scan-output eligibility states. Vault
+    commitment and canonization remain zero because this runtime does not
+    execute those authority-bearing transitions.
 
     Live-pipeline stage mapping (transplant note): live main runs the
     strict entity-filter stage (98d130c) BETWEEN harvest and the track
@@ -487,8 +492,10 @@ def _build_instrument(
         if sig.get("plane_bind_floor"):
             entry["plane_bind_floor"] += 1
         disp = sig.get("disposition", "harvested")
-        if disp in ("vault_bound", "promoted"):
-            entry["bound"] += 1
+        if disp == "sentinel_passed":
+            entry["sentinel_passed"] += 1
+        elif disp == "promoted":
+            entry["veil_promoted"] += 1
         elif disp == "pruned":
             entry["pruned"] += 1
         elif disp == "blocked":
@@ -512,7 +519,10 @@ def _build_instrument(
         combined: set = set()
         per_plane_effective: dict = {}
         domain_counts: dict = {}
-        for plane in config.active_planes or []:
+        vocabulary_planes = list(config.active_planes or [])
+        if config.use_firecrawl and "firecrawl" not in vocabulary_planes:
+            vocabulary_planes.append("firecrawl")
+        for plane in vocabulary_planes:
             domain = DOMAIN_KEYWORDS.get(plane)
             domain_counts[plane] = len(domain) if domain else 0
             effective = caller_set | {
@@ -547,20 +557,31 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
 
     config.scan_id = scan_id
     raw_signals, intake_errors = stage_intake(config)
-    if intake_errors:
-        return VaraScanReport(
-            scan_id=scan_id, scan_label=config.scan_label, timestamp=timestamp,
-            config_hash=config.config_hash, keywords=config.keywords,
-            active_planes=config.active_planes, signals=[], clusters=[],
-            drift_log=[], null_result=True, error="; ".join(intake_errors),
-        )
+    requested_planes = list(config.active_planes or [])
+    if config.use_firecrawl and "firecrawl" not in requested_planes:
+        requested_planes.append("firecrawl")
+    acquisition_status = (
+        "PARTIAL_FAILURE" if intake_errors and raw_signals
+        else "ACQUISITION_FAILURE" if intake_errors
+        else "OBSERVED_SIGNALS" if raw_signals
+        else "OBSERVED_NULL"
+    )
+    acquisition = {
+        "status": acquisition_status,
+        "requested_planes": requested_planes,
+        "failed_planes": [error.split(":", 1)[0] for error in intake_errors],
+        "errors": intake_errors,
+        "signals_acquired": len(raw_signals),
+    }
 
     if not raw_signals:
         return VaraScanReport(
             scan_id=scan_id, scan_label=config.scan_label, timestamp=timestamp,
             config_hash=config.config_hash, keywords=config.keywords,
-            active_planes=config.active_planes, signals=[], clusters=[],
+            active_planes=requested_planes, signals=[], clusters=[],
             drift_log=[], null_result=True,
+            error="; ".join(intake_errors) if intake_errors else None,
+            acquisition=acquisition,
         )
 
     normalized = []
@@ -613,6 +634,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
                     [], config, entity_filter_stats, pre_filter_plane_counts
                 ),
                 all_signals=[],
+                acquisition=acquisition,
             )
 
     below_floor: list = []
@@ -629,7 +651,9 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         handoff_weak = sentinel_to_vault_handoff(sentinel_weak)
         passed = handoff_high["passed_signals"] + handoff_weak["passed_signals"]
         deferred = handoff_high["deferred_signals"] + handoff_weak["deferred_signals"]
-        veil_report = run_veil(deferred, scan_id)
+        veil_report = run_veil(
+            deferred, scan_id, unobserved_planes=acquisition.get("failed_planes", [])
+        )
         output_signals = passed + list(getattr(veil_report, "promoted_signals", []) or [])
         sentinel_summary = {
             "high": {"passed": sentinel_high.passed, "blocked": sentinel_high.blocked,
@@ -644,7 +668,10 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         sentinel_report = run_sentinel(clustered, scan_id)
         sentinel_reports = [sentinel_report]
         handoff = sentinel_to_vault_handoff(sentinel_report)
-        veil_report = run_veil(handoff["deferred_signals"], scan_id)
+        veil_report = run_veil(
+            handoff["deferred_signals"], scan_id,
+            unobserved_planes=acquisition.get("failed_planes", []),
+        )
         output_signals = handoff["passed_signals"] + list(getattr(veil_report, "promoted_signals", []) or [])
         sentinel_summary = {
             "sentinel_id": sentinel_report.sentinel_id,
@@ -681,7 +708,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         if id(sig) in promoted_ids:
             sig["disposition"] = "promoted"
         elif id(sig) in passed_ids:
-            sig["disposition"] = "vault_bound"
+            sig["disposition"] = "sentinel_passed"
         elif id(sig) in deferred_ids:
             sig["disposition"] = "veil_held"
         elif id(sig) in blocked_ids:
@@ -728,7 +755,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         timestamp=timestamp,
         config_hash=config.config_hash,
         keywords=config.keywords,
-        active_planes=config.active_planes,
+        active_planes=requested_planes,
         signals=output_signals,
         clusters=clusters,
         drift_log=drift_entries,
@@ -736,7 +763,14 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         sentinel=sentinel_summary,
         routing={
             "harvested": len(all_harvested),
-            "vault_bound": len(output_signals),
+            # Sentinel passage and Veil promotion are output eligibility, not
+            # a Vault write. This vendored runtime deliberately withholds the
+            # canonical commit functions.
+            "vault_bound": 0,  # Deprecated compatibility field; always zero.
+            "sentinel_passed": len(passed) if config.enable_dual_track else sentinel_report.passed,
+            "vault_committed": 0,
+            "canonized": 0,
+            "scan_output": len(output_signals),
             "veil_held": len(getattr(veil_report, "held_entries", []) or []),
             "veil_promoted": getattr(veil_report, "promoted", 0),
             "states": disposition_counts,
@@ -746,6 +780,8 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         instrument=instrument,
         weak_signals=weak_out if config.enable_dual_track else None,
         all_signals=all_harvested,
+        acquisition=acquisition,
+        error="; ".join(intake_errors) if intake_errors else None,
     )
 
     out_path = os.path.join(OUTPUT_DIR, f"scan_{scan_id[:8]}.json")

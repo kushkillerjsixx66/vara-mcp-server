@@ -195,11 +195,19 @@ def vara_run_scan(arguments: dict) -> dict:
     if config.SCAN_BUDGET_ENABLED:
         resolved = budget_mod.resolve_tier(request_context.current_api_key())
         caller_id = budget_mod.caller_id_for(request_context.current_caller_ip())
+        budget_planes = list(planes)
+        if cfg_kwargs.get("use_firecrawl") and "firecrawl" not in budget_planes:
+            budget_planes.append("firecrawl")
         sweep, planes, budget_notices = budget_mod.apply_caps(
-            resolved["tier"], sweep, planes
+            resolved["tier"], sweep, budget_planes
         )
         cfg_kwargs["sweep_depth_hours"] = sweep
         cfg_kwargs["active_planes"] = planes
+        # Firecrawl is an acquisition plane for budget accounting too. If
+        # the tier cap drops it, do not let the separate toggle append it
+        # again downstream and bypass the plane limit.
+        if cfg_kwargs.get("use_firecrawl"):
+            cfg_kwargs["use_firecrawl"] = "firecrawl" in planes
         decision = budget_mod.reserve(resolved["tier"], resolved["key_id"], caller_id)
         if not decision["allowed"]:
             return _budget_exhausted_payload(resolved["tier"], decision)
@@ -514,15 +522,22 @@ def vara_get_veil_state(arguments: dict) -> dict:
     plane = arguments.get("plane")
     signal_id = arguments.get("signal_id")
 
-    entries = list(hold.values()) if isinstance(hold, dict) else []
+    all_entries = list(hold.values()) if isinstance(hold, dict) else []
+    lifecycle_counts = {
+        "HELD": sum(1 for entry in all_entries if entry.get("status", "HELD") == "HELD"),
+        "PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "PROMOTED"),
+        "EXPIRED": sum(1 for entry in all_entries if entry.get("status") == "EXPIRED"),
+    }
+    entries = [entry for entry in all_entries if entry.get("status", "HELD") == "HELD"]
     if plane:
-        entries = [e for e in entries if (e.get("signal") or {}).get("plane") == plane]
+        entries = [entry for entry in entries if (entry.get("signal") or {}).get("plane") == plane]
     if signal_id:
-        entries = [e for e in entries if e.get("signal_id") == signal_id or e.get("source_id") == signal_id]
+        entries = [entry for entry in entries if entry.get("signal_id") == signal_id or entry.get("source_id") == signal_id]
 
     result = {
         "held_count": len(entries),
         "held_entries": entries[:100],
+        "lifecycle_counts": lifecycle_counts,
     }
     if arguments.get("include_trajectories", True):
         result["trajectories"] = trajectories

@@ -21,6 +21,10 @@ claude mcp add --transport http vara-mcp-server https://vara-mcp-server.vercel.a
 The working flow:
 
 1. **Scan** — `vara_run_scan` with keywords for your topic (optionally `target_entities`, specific `active_planes`, or a wider `sweep_depth_hours`). It searches live sources and returns a report with a `scan_id`.
+
+Optional Firecrawl acquisition can be enabled with `use_firecrawl: true` or by including `firecrawl` in `active_planes`. Set `FIRECRAWL_API_KEY` on the server. Firecrawl results retain the `firecrawl` acquisition plane and pass through the existing Vara pipeline; the adapter does not invent publication freshness. Provider failures are surfaced in the report's `acquisition` object rather than being reported as an observed-empty search. Firecrawl counts toward the scan tier's plane cap.
+
+Scan output eligibility is distinct from Vault commitment: `sentinel_passed` and `veil_promoted` describe pipeline outcomes, while `vault_committed` and `canonized` remain zero unless an authorized Vault integration performs those transitions.
 2. **Read** — `vara_get_scan` re-reads a report; `vara_query_signals` searches the signals from past scans by category, novelty, entity, or date.
 3. **Report** — `vara_generate_fir` turns a scan into a Field Intel Report.
 4. **Watch** — signals too weak to pass are held in the Veil instead of discarded. `vara_get_veil_state` shows the watch list and whether held signals are strengthening or fading.

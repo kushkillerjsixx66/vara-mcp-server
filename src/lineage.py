@@ -39,13 +39,13 @@ from typing import Any, Iterable, Optional
 # Routing states (vendor ``routing.state_lineage``) -> record disposition.
 _STATE_TO_DISPOSITION = {
     "HARVESTED": "harvested",
-    "PASSED": "passed",
+    "PASSED": "sentinel_passed",
     "BLOCKED": "blocked",
     "PRUNED": "pruned",
     "DEFERRED": "deferred",
     "PROMOTED": "promoted",
     "HELD": "veil_held",
-    "VAULT_BOUND": "vault_bound",
+    "VAULT_BOUND": "vault_committed",
     "VEIL_HELD": "veil_held",
     "VEIL_PROMOTED": "promoted",
     "BELOW_FLOOR": "pruned",
@@ -132,7 +132,7 @@ def enrich_report(report: dict[str, Any]) -> dict[str, Any]:
     retrieved_at = str(report.get("timestamp") or "")
     dispositions = _disposition_map(report)
 
-    def disposition_for(sig: dict[str, Any], default: str = "vault_bound") -> str:
+    def disposition_for(sig: dict[str, Any], default: str = "scan_output") -> str:
         if sig.get("disposition"):
             return str(sig["disposition"])
         for key in (sig.get("signal_id"), sig.get("source_id")):
