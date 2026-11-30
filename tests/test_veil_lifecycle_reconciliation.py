@@ -209,3 +209,16 @@ def test_tombstoned_stale_lifecycle_cannot_beat_new_lifecycle_on_clock_skew():
     merged = durable._merge_veil_hold({"sig:veil-test": fresh}, remote)
     assert merged["sig:veil-test"]["lifecycle_id"] == "life-2"
     assert "__terminal__:sig:veil-test:life-1" in merged
+
+
+def test_legacy_veil_counters_survive_merge_without_observation_history():
+    legacy = _entry("HELD", "legacy:scan-1")
+    legacy["observations"] = []
+    legacy["recurrence_count"] = 4
+    legacy["consecutive_scans"] = 3
+    legacy["missed_scans"] = 1
+    merged = durable._merge_veil_hold({"sig:veil-test": legacy}, {})
+    entry = merged["sig:veil-test"]
+    assert entry["recurrence_count"] == 4
+    assert entry["consecutive_scans"] == 3
+    assert entry["missed_scans"] == 1
