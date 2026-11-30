@@ -526,7 +526,7 @@ def veil_state_resource() -> str:
     return _json.dumps(_tools_data.vara_get_veil_state({}), default=str)
 
 
-async def health(request):
+async def health(request: Request):
     """Return a lightweight health document from the parent FastAPI app."""
     from . import durable as _durable
     from . import ssrf_guard as _ssrf
