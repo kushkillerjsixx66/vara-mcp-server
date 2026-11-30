@@ -101,6 +101,20 @@ def api_keys() -> list[str]:
     raw = os.environ.get("VARA_API_KEYS") or ""
     return [k.strip() for k in raw.split(",") if k.strip()]
 
+
+def master_key() -> str | None:
+    """THE master key (operator ruling 2026-11-30): one key, held by the
+    operator personally, with unrestricted access to vara_run_scan.
+
+    Read from VARA_MASTER_KEY as a SINGLE value — deliberately not a
+    list. There is no mechanism to issue a second master key, and none
+    may be added: rotation replaces this value, it never extends it.
+    Like issued keys it is never logged, stored, or returned — budget
+    state records only a truncated hash.
+    """
+    raw = (os.environ.get("VARA_MASTER_KEY") or "").strip()
+    return raw or None
+
 # Seed filenames that may need to be copied from the package into the
 # writable data root on first use (cold start / empty /tmp).
 _SEED_FILES = (

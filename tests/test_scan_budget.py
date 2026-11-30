@@ -238,3 +238,67 @@ def test_firecrawl_is_included_in_plane_cap(budget_env):
     assert len(planes) == budget.config.ANON_MAX_PLANES
     assert "firecrawl" not in planes
     assert any("firecrawl" in notice for notice in notices)
+
+
+# ─── Master tier (operator ruling 2026-11-30) ────────────────────────────────
+# One master key, the operator's own, unrestricted. VARA_MASTER_KEY is a
+# single value by construction — there is no list form and no mechanism
+# to issue a second master.
+
+def test_resolve_tier_master(budget_env, monkeypatch):
+    monkeypatch.setenv("VARA_MASTER_KEY", "the-master-key")
+    monkeypatch.setenv("VARA_API_KEYS", "alpha-key")
+    resolved = budget.resolve_tier("the-master-key")
+    assert resolved["tier"] == "master"
+    assert resolved["key_id"] == hashlib.sha256(b"the-master-key").hexdigest()[:12]
+
+
+def test_master_takes_precedence_over_keyed_list(budget_env, monkeypatch):
+    # Even if the same string somehow sat in the issued list, master wins.
+    monkeypatch.setenv("VARA_MASTER_KEY", "dual-listed")
+    monkeypatch.setenv("VARA_API_KEYS", "dual-listed")
+    assert budget.resolve_tier("dual-listed")["tier"] == "master"
+
+
+def test_no_master_when_env_unset(budget_env, monkeypatch):
+    monkeypatch.delenv("VARA_MASTER_KEY", raising=False)
+    monkeypatch.setenv("VARA_API_KEYS", "alpha-key")
+    assert budget.resolve_tier("alpha-key")["tier"] == "keyed"
+    assert budget.resolve_tier("the-master-key")["tier"] == "anonymous"
+
+
+def test_master_near_miss_is_not_master(budget_env, monkeypatch):
+    monkeypatch.setenv("VARA_MASTER_KEY", "the-master-key")
+    assert budget.resolve_tier("the-master-key2")["tier"] == "anonymous"
+    assert budget.resolve_tier("the-master-ke")["tier"] == "anonymous"
+
+
+def test_master_caps_are_unrestricted(budget_env, monkeypatch):
+    monkeypatch.setenv("VARA_MASTER_KEY", "the-master-key")
+    sweep, planes, notices = budget.apply_caps(
+        "master", 720, ["a", "b", "c", "d", "e", "f", "g", "h"]
+    )
+    assert sweep == 720
+    assert len(planes) == 8
+    assert notices == []
+
+
+def test_master_reserve_never_denied_and_spends_nothing(budget_env, monkeypatch):
+    monkeypatch.setenv("VARA_MASTER_KEY", "the-master-key")
+    for _ in range(12):  # beyond every other tier's daily budget
+        decision = budget.reserve("master", "anyid", "anycaller")
+        assert decision["allowed"] is True
+        assert decision["limit"] is None
+    state = budget.load_state()
+    assert state["anon_global"] == 0
+    assert state["keyed"] == {}
+    assert state["anon_callers"] == {}
+
+
+def test_master_status_reports_no_limits(budget_env, monkeypatch):
+    monkeypatch.setenv("VARA_MASTER_KEY", "the-master-key")
+    snap = budget.status("master", "anyid", "anycaller")
+    assert snap["tier"] == "master"
+    assert snap["daily_limit"] is None
+    assert snap["remaining_today"] is None
+    assert snap["binding_scope"] == "master"
