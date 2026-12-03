@@ -81,14 +81,27 @@ def load_state() -> dict:
     return _merge(_read_local(), durable.load_budget_state(), day)
 
 
-def _save_state(state: dict) -> None:
+def _save_state(state: dict) -> bool:
+    """Persist budget counters. Returns True only when the counters are
+    reliably recorded (audit 2026-12-03: save failures were swallowed and
+    the request was still allowed, so usage accounting failed open).
+
+    When the durable store is enabled it is the shared record across
+    instances, so its confirmation is required; the local file alone is
+    per-instance scratch on serverless and does not count as recording.
+    When durable is disabled (self-hosted), the local file is the record.
+    """
+    local_ok = False
     try:
         path = _local_path()
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        local_ok = True
     except OSError:
-        pass
-    durable.save_budget_state(state)
+        local_ok = False
+    if durable.enabled():
+        return bool(durable.save_budget_state(state))
+    return local_ok
 
 
 def key_id_for(api_key: str) -> str:
@@ -198,7 +211,12 @@ def reserve(tier: str, key_id: Optional[str], caller_id: str) -> dict:
         callers = state.setdefault("anon_callers", {})
         callers[caller_id] = int(callers.get(caller_id, 0)) + 1
         used, limit = state["anon_global"], config.ANON_DAILY_BUDGET
-    _save_state(state)
+    if not _save_state(state):
+        # Fail closed: a reservation that cannot be recorded is a denial,
+        # never a silent grant (audit 2026-12-03). The in-memory increment
+        # is discarded with `state` — counters are reloaded per call.
+        return {"allowed": False, "scope": "budget_state_unavailable",
+                "used": used, "limit": limit, "date": state["date"]}
     return {"allowed": True, "scope": None, "used": used, "limit": limit,
             "date": state["date"]}
 

@@ -33,6 +33,7 @@ caller-supplied canonical lineage in ``canonical_vara``.
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 from typing import Any, Iterable, Optional
 
@@ -71,15 +72,27 @@ def enrich_signal(
     *,
     retrieved_at: str,
     disposition: Optional[str] = None,
+    retrieved_at_basis: str = "scan_timestamp",
 ) -> dict[str, Any]:
-    """Stamp provenance fields on one signal (in place, idempotent)."""
+    """Stamp provenance fields on one signal (in place, idempotent).
+
+    Provenance guarantee (audit 2026-12-03): every emitted signal carries
+    source + retrieved_at + disposition, explicitly. A value that was
+    never recorded is marked, never fabricated and never left empty:
+    source becomes "unknown" with source_basis="not_recorded", and a
+    fallback timestamp carries its basis so it is never passed off as a
+    per-feed retrieval time.
+    """
     if not signal.get("source"):
         source = signal_source(signal)
         if source:
             signal["source"] = source
+        else:
+            signal["source"] = "unknown"
+            signal.setdefault("source_basis", "not_recorded")
     if not signal.get("retrieved_at"):
         signal["retrieved_at"] = retrieved_at
-        signal.setdefault("retrieved_at_basis", "scan_timestamp")
+        signal.setdefault("retrieved_at_basis", retrieved_at_basis)
     if not signal.get("content_hash") and signal.get("body_recorded") is not False:
         signal["content_hash"] = content_hash_for(signal)
     if disposition and not signal.get("disposition"):
@@ -130,6 +143,13 @@ def enrich_report(report: dict[str, Any]) -> dict[str, Any]:
     """
     scan_id = str(report.get("scan_id") or "")
     retrieved_at = str(report.get("timestamp") or "")
+    retrieved_at_basis = "scan_timestamp"
+    if not retrieved_at:
+        # No scan timestamp recorded: stamp the enrichment time and mark
+        # its basis (audit 2026-12-03 — an empty retrieved_at is a
+        # provenance hole; a marked fallback is provenance).
+        retrieved_at = datetime.datetime.utcnow().isoformat()
+        retrieved_at_basis = "enrichment_timestamp"
     dispositions = _disposition_map(report)
 
     def disposition_for(sig: dict[str, Any], default: str = "scan_output") -> str:
@@ -153,7 +173,7 @@ def enrich_report(report: dict[str, Any]) -> dict[str, Any]:
     for sig in report.get("signals") or []:
         if not isinstance(sig, dict):
             continue
-        enrich_signal(sig, retrieved_at=retrieved_at, disposition=disposition_for(sig))
+        enrich_signal(sig, retrieved_at=retrieved_at, disposition=disposition_for(sig), retrieved_at_basis=retrieved_at_basis)
         output.append(sig)
         seen.add(_key(sig))
 
@@ -164,9 +184,9 @@ def enrich_report(report: dict[str, Any]) -> dict[str, Any]:
         if _key(sig) in seen:
             # Same dict may already be enriched above; ensure disposition.
             if not sig.get("disposition"):
-                enrich_signal(sig, retrieved_at=retrieved_at, disposition=disposition_for(sig, "harvested"))
+                enrich_signal(sig, retrieved_at=retrieved_at, disposition=disposition_for(sig, "harvested"), retrieved_at_basis=retrieved_at_basis)
             continue
-        enrich_signal(sig, retrieved_at=retrieved_at, disposition=disposition_for(sig, "harvested"))
+        enrich_signal(sig, retrieved_at=retrieved_at, disposition=disposition_for(sig, "harvested"), retrieved_at_basis=retrieved_at_basis)
         all_signals.append(sig)
         seen.add(_key(sig))
 
@@ -190,10 +210,11 @@ def enrich_report(report: dict[str, Any]) -> dict[str, Any]:
         record = {
             "signal_id": entry.get("signal_id"),
             "source_id": entry.get("source_id"),
-            "source": entry.get("source_id") or "",
+            "source": entry.get("source_id") or "unknown",
+            "source_basis": "source_id" if entry.get("source_id") else "not_recorded",
             "observation_id": entry.get("observation_id"),
             "retrieved_at": retrieved_at,
-            "retrieved_at_basis": "scan_timestamp",
+            "retrieved_at_basis": retrieved_at_basis,
             "disposition": _STATE_TO_DISPOSITION.get(state, "harvested"),
             "content_hash": None,
             "body_recorded": False,

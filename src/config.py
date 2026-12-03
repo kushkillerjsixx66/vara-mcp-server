@@ -58,7 +58,9 @@ MAX_SIGNALS_RETURN = 200
 #   keyed     — a key from VARA_API_KEYS (operator-issued). Full depth up
 #               to the pinned FIR configuration, per-key daily allowance.
 # Every dial is an environment variable so the operator can retune without
-# a code change. VARA_SCAN_BUDGET_ENABLED=0 turns the gate off entirely.
+# a code change. VARA_SCAN_BUDGET_ENABLED=0 turns the gate off entirely;
+# every scan run with the gate off announces that in its result
+# (scan_budget.enabled=false), so the bypass is never silent.
 
 def _env_int(name: str, default: int) -> int:
     try:

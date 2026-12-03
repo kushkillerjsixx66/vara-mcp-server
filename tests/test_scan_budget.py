@@ -227,7 +227,10 @@ def test_tool_gate_disabled_passes_through(budget_env, fake_vendor, monkeypatch)
     monkeypatch.setattr(config, "SCAN_BUDGET_ENABLED", False)
     result = tools.vara_run_scan({"keywords": ["x"], "sweep_depth_hours": 100})
     assert _FakeConfig.last_kwargs["sweep_depth_hours"] == 100
-    assert "scan_budget" not in result
+    # The scan passes through ungated, but never silently (audit
+    # 2026-12-03): the result announces the disabled gate.
+    assert result["scan_budget"]["enabled"] is False
+    assert any("DISABLED" in n for n in result["scan_budget"]["notices"])
 
 
 def test_firecrawl_is_included_in_plane_cap(budget_env):
