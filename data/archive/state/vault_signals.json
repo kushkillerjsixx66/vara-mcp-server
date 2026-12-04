@@ -7,13 +7,13 @@
     "signal": {
       "source_id": "src:19d3e928299fde77",
       "plane": "tech",
-      "content": "<a href=\"https://news.ycombinator.com/item?id=49290768\">Comments</a>",
+      "content": "How Organizations Use AI: Evidence from ChatGPT [pdf]",
       "title": "How Organizations Use AI: Evidence from ChatGPT [pdf]",
       "url": "https://cdn.openai.com/pdf/how-organizations-use-chatgpt.pdf",
-      "raw_velocity": 0.9259,
-      "novelty_score": 0.1724,
-      "velocity_score": 0.9259,
-      "cluster_id": "c:1cf8b51b",
+      "raw_velocity": 0.9,
+      "novelty_score": 0.8333,
+      "velocity_score": 0.9,
+      "cluster_id": "c:fb6cb216",
       "feed_tier": "main",
       "velocity_spike": false
     },
@@ -29,13 +29,13 @@
     "signal": {
       "source_id": "src:59821ea901715481",
       "plane": "tech",
-      "content": "<a href=\"https://news.ycombinator.com/item?id=49288293\">Comments</a>",
+      "content": "AI At Home Part 1: A Box Of Scraps",
       "title": "AI At Home Part 1: A Box Of Scraps",
       "url": "https://jdagostino.github.io/ai-pt1-box-o-scraps/index.html",
-      "raw_velocity": 0.6709,
-      "novelty_score": 0.1724,
-      "velocity_score": 0.6709,
-      "cluster_id": "c:1cf8b51b",
+      "raw_velocity": 0.9,
+      "novelty_score": 0.8333,
+      "velocity_score": 0.9,
+      "cluster_id": "c:fb6cb216",
       "feed_tier": "main",
       "velocity_spike": false
     },
@@ -51,13 +51,13 @@
     "signal": {
       "source_id": "src:9b05cfffa762fe1d",
       "plane": "tech",
-      "content": "<a href=\"https://news.ycombinator.com/item?id=49285327\">Comments</a>",
+      "content": "Choosing an AI model: one prompt, 11 models, different results",
       "title": "Choosing an AI model: one prompt, 11 models, different results",
       "url": "https://www.netlify.com/blog/one-prompt-11-models-very-different-results/",
-      "raw_velocity": 0.3979,
-      "novelty_score": 0.1724,
-      "velocity_score": 0.3979,
-      "cluster_id": "c:1cf8b51b",
+      "raw_velocity": 0.9,
+      "novelty_score": 0.8333,
+      "velocity_score": 0.9,
+      "cluster_id": "c:fb6cb216",
       "feed_tier": "main",
       "velocity_spike": false
     },
@@ -73,13 +73,13 @@
     "signal": {
       "source_id": "src:afe2430d6042614a",
       "plane": "tech",
-      "content": "<a href=\"https://news.ycombinator.com/item?id=49285718\">Comments</a>",
+      "content": "I built a 500k-domain search engine for makers in a weekend for $10",
       "title": "I built a 500k-domain search engine for makers in a weekend for $10",
       "url": "https://alexmorleyfinch.github.io/marlin/history/v1/article/the_birth.html",
-      "raw_velocity": 0.4407,
-      "novelty_score": 0.1724,
-      "velocity_score": 0.4407,
-      "cluster_id": "c:1cf8b51b",
+      "raw_velocity": 0.9,
+      "novelty_score": 0.8333,
+      "velocity_score": 0.9,
+      "cluster_id": "c:fb6cb216",
       "feed_tier": "main",
       "velocity_spike": false
     },
@@ -1078,94 +1078,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "16b42c3b3fb01d9cca3ecf5c",
-    "source_id": "src:19d3e928299fde77",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.878317",
-    "signal": {
-      "source_id": "src:19d3e928299fde77",
-      "plane": "tech",
-      "content": "How Organizations Use AI: Evidence from ChatGPT [pdf]",
-      "title": "How Organizations Use AI: Evidence from ChatGPT [pdf]",
-      "url": "https://cdn.openai.com/pdf/how-organizations-use-chatgpt.pdf",
-      "raw_velocity": 0.9,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.9,
-      "cluster_id": "c:fb6cb216",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "passed",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "33255fc09d206194f19b3eca",
-    "source_id": "src:59821ea901715481",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.878317",
-    "signal": {
-      "source_id": "src:59821ea901715481",
-      "plane": "tech",
-      "content": "AI At Home Part 1: A Box Of Scraps",
-      "title": "AI At Home Part 1: A Box Of Scraps",
-      "url": "https://jdagostino.github.io/ai-pt1-box-o-scraps/index.html",
-      "raw_velocity": 0.9,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.9,
-      "cluster_id": "c:fb6cb216",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "passed",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "dc2632bbc4a8b36797534f10",
-    "source_id": "src:9b05cfffa762fe1d",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.878317",
-    "signal": {
-      "source_id": "src:9b05cfffa762fe1d",
-      "plane": "tech",
-      "content": "Choosing an AI model: one prompt, 11 models, different results",
-      "title": "Choosing an AI model: one prompt, 11 models, different results",
-      "url": "https://www.netlify.com/blog/one-prompt-11-models-very-different-results/",
-      "raw_velocity": 0.9,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.9,
-      "cluster_id": "c:fb6cb216",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "passed",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "5c953423972987c850a24153",
-    "source_id": "src:afe2430d6042614a",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.878317",
-    "signal": {
-      "source_id": "src:afe2430d6042614a",
-      "plane": "tech",
-      "content": "I built a 500k-domain search engine for makers in a weekend for $10",
-      "title": "I built a 500k-domain search engine for makers in a weekend for $10",
-      "url": "https://alexmorleyfinch.github.io/marlin/history/v1/article/the_birth.html",
-      "raw_velocity": 0.9,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.9,
-      "cluster_id": "c:fb6cb216",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "passed",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "20454a89a63e2f064e637765",
     "source_id": "src:58aa225ba6288820",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -2053,7 +1965,7 @@
     "signal": {
       "source_id": "src:c95cc25ea3f708a5",
       "plane": "scientific",
-      "content": "arXiv:2608.11669v1 Announce Type: new \nAbstract: Reinforcement learning against rubrics, lists of criteria graded by an LLM judge, has become a standard way to post-train language models on tasks with no deterministic answer. The rubric, however, is a fixed proxy for quality, never a complete description of it, and a policy trained against it long enough will learn to exploit the difference. We measure this directly. Training Qwen3-8B with Group Relative Policy Optimization (GRPO) on medical and",
+      "content": "arXiv:2608.11669v1 Announce Type: cross \nAbstract: Reinforcement learning against rubrics, lists of criteria graded by an LLM judge, has become a standard way to post-train language models on tasks with no deterministic answer. The rubric, however, is a fixed proxy for quality, never a complete description of it, and a policy trained against it long enough will learn to exploit the difference. We measure this directly. Training Qwen3-8B with Group Relative Policy Optimization (GRPO) on medical a",
       "title": "Rubric Dropout: A Simple Way to Mitigate Reward Hacking in Rubric-as-Reward RL",
       "url": "https://arxiv.org/abs/2608.11669",
       "raw_velocity": 0.0,
@@ -2163,7 +2075,7 @@
     "signal": {
       "source_id": "src:a9f35e9203a92c3d",
       "plane": "scientific",
-      "content": "arXiv:2608.12307v1 Announce Type: new \nAbstract: Recent work on distillation transfers the capabilities of large models to smaller ones often by updating the latter's parameters, through teacher forcing, on-policy distillation, and related training-time methods. In this paper, we ask whether such transfer can instead occur at test time. We study strong-to-weak scaffolding: whether a stronger builder model can construct inference-time harnesses that help a weaker target model solve tasks more rel",
+      "content": "arXiv:2608.12307v1 Announce Type: cross \nAbstract: Recent work on distillation transfers the capabilities of large models to smaller ones often by updating the latter's parameters, through teacher forcing, on-policy distillation, and related training-time methods. In this paper, we ask whether such transfer can instead occur at test time. We study strong-to-weak scaffolding: whether a stronger builder model can construct inference-time harnesses that help a weaker target model solve tasks more r",
       "title": "AI4AI at Test-Time: Strong-to-Weak Capability Transfer via Harnesses",
       "url": "https://arxiv.org/abs/2608.12307",
       "raw_velocity": 0.0,
@@ -2273,7 +2185,7 @@
     "signal": {
       "source_id": "src:29e19aa59e45bb02",
       "plane": "scientific",
-      "content": "arXiv:2608.11233v1 Announce Type: cross \nAbstract: A dense, pretrained language model can be retrofitted with recurrent depth and learn an iterative latent transition that persists after outcome-only annealing. Qwen2.5-0.5B-Instruct is split into a Prelude, a weight-tied Recurrent Block, and a Coda, with an identity-preserving one-loop path and a re-entry bridge on later loops. At loop 1 the retrofit remains non-inferior to its base on a preregistered ARC battery. Three findings. First, the mech",
+      "content": "arXiv:2608.11233v1 Announce Type: new \nAbstract: A dense, pretrained language model can be retrofitted with recurrent depth and learn an iterative latent transition that persists after outcome-only annealing. Qwen2.5-0.5B-Instruct is split into a Prelude, a weight-tied Recurrent Block, and a Coda, with an identity-preserving one-loop path and a re-entry bridge on later loops. At loop 1 the retrofit remains non-inferior to its base on a preregistered ARC battery. Three findings. First, the mechan",
       "title": "Retrofitting Recurrent Depth into a Pretrained Language Model: Installation, Extrapolation, Transfer, and Retention at Two Parameter Budgets",
       "url": "https://arxiv.org/abs/2608.11233",
       "raw_velocity": 0.0,
@@ -2295,7 +2207,7 @@
     "signal": {
       "source_id": "src:aa02375945d70832",
       "plane": "scientific",
-      "content": "arXiv:2608.11249v1 Announce Type: cross \nAbstract: We study the problem of lossless text compression, motivated by the rapid growth in the collection and storage of digital textual data - including plain text, source code, and structured formats such as XML - and by recent advances in neural language model-based compression. In particular, recent LLM-based approaches, whether built on symbol-ranking pipelines or paired with a statistical compressor, have demonstrated compression ratios significa",
+      "content": "arXiv:2608.11249v1 Announce Type: new \nAbstract: We study the problem of lossless text compression, motivated by the rapid growth in the collection and storage of digital textual data - including plain text, source code, and structured formats such as XML - and by recent advances in neural language model-based compression. In particular, recent LLM-based approaches, whether built on symbol-ranking pipelines or paired with a statistical compressor, have demonstrated compression ratios significant",
       "title": "Diffuse to Compress: Leveraging Diffusion LMs for Lossless Compression",
       "url": "https://arxiv.org/abs/2608.11249",
       "raw_velocity": 0.0,
@@ -2493,7 +2405,7 @@
     "signal": {
       "source_id": "src:ce357b5c8c3c9792",
       "plane": "scientific",
-      "content": "arXiv:2608.11552v1 Announce Type: cross \nAbstract: Uncertainty quantification (UQ) methods for language models are typically evaluated on single-turn outputs, where uncertainty is attached to one generated answer. For LLM agents, however, the unit of observation is an interactive trajectory, where the model can ask clarifying questions, call tools, update state, and make intermediate decisions whose errors propagate to the final outcome. We study whether three common families of single-turn UQ m",
+      "content": "arXiv:2608.11552v1 Announce Type: new \nAbstract: Uncertainty quantification (UQ) methods for language models are typically evaluated on single-turn outputs, where uncertainty is attached to one generated answer. For LLM agents, however, the unit of observation is an interactive trajectory, where the model can ask clarifying questions, call tools, update state, and make intermediate decisions whose errors propagate to the final outcome. We study whether three common families of single-turn UQ met",
       "title": "Beyond Single-Turn Confidence: Trajectory-Adapted Uncertainty Quantification for LLM Agents",
       "url": "https://arxiv.org/abs/2608.11552",
       "raw_velocity": 0.0,
@@ -2537,7 +2449,7 @@
     "signal": {
       "source_id": "src:ce7e2191d8c79cf7",
       "plane": "scientific",
-      "content": "arXiv:2608.11660v1 Announce Type: cross \nAbstract: Large language models (LLMs) achieve remarkable performance across natural language tasks, yet they are trained on static corpora and their knowledge quickly becomes outdated in a fast-changing world. This motivates knowledge editing (KE), which updates specific knowledge in an LLM without changing unrelated others. Recent works move from structured knowledge triples toward unstructured KE (UKE), where the edit is a free-form passage that may st",
+      "content": "arXiv:2608.11660v1 Announce Type: new \nAbstract: Large language models (LLMs) achieve remarkable performance across natural language tasks, yet they are trained on static corpora and their knowledge quickly becomes outdated in a fast-changing world. This motivates knowledge editing (KE), which updates specific knowledge in an LLM without changing unrelated others. Recent works move from structured knowledge triples toward unstructured KE (UKE), where the edit is a free-form passage that may stat",
       "title": "Hybrid-Policy Self-Editing for Composable Unstructured Knowledge Editing",
       "url": "https://arxiv.org/abs/2608.11660",
       "raw_velocity": 0.0,
@@ -2581,7 +2493,7 @@
     "signal": {
       "source_id": "src:8ce23862a18e70f2",
       "plane": "scientific",
-      "content": "arXiv:2608.11735v1 Announce Type: cross \nAbstract: Large language models (LLMs) often shift their outputs in response to implicit demographic cues even when users never state a demographic identity. Previous work has documented this behavior, but the connection between these behavioral changes and the model's internal activations remains unclear. Using matched cued and neutral conversations across five LLMs, we establish that a localized internal activation signal tracks changes in recommendatio",
+      "content": "arXiv:2608.11735v1 Announce Type: new \nAbstract: Large language models (LLMs) often shift their outputs in response to implicit demographic cues even when users never state a demographic identity. Previous work has documented this behavior, but the connection between these behavioral changes and the model's internal activations remains unclear. Using matched cued and neutral conversations across five LLMs, we establish that a localized internal activation signal tracks changes in recommendations",
       "title": "Locating and Controlling Implicit Personalization in Large Language Models",
       "url": "https://arxiv.org/abs/2608.11735",
       "raw_velocity": 0.0,
@@ -2603,7 +2515,7 @@
     "signal": {
       "source_id": "src:101ee8baad9576f6",
       "plane": "scientific",
-      "content": "arXiv:2608.11787v1 Announce Type: cross \nAbstract: Generating actionable financial advice from business records demands that models integrate numerical reasoning, domain knowledge, and sound judgment, while avoiding recommendations that could harm the business. Direct supervision is difficult: historical decisions are not necessarily optimal, and high-quality free-form labels are expensive to obtain. We formulate financial advice generation as a reinforcement learning problem and fine-tune an op",
+      "content": "arXiv:2608.11787v1 Announce Type: new \nAbstract: Generating actionable financial advice from business records demands that models integrate numerical reasoning, domain knowledge, and sound judgment, while avoiding recommendations that could harm the business. Direct supervision is difficult: historical decisions are not necessarily optimal, and high-quality free-form labels are expensive to obtain. We formulate financial advice generation as a reinforcement learning problem and fine-tune an open",
       "title": "GRPO for Financial Advice Generation: Outperforming Commercial LLMs under CATE Evaluation",
       "url": "https://arxiv.org/abs/2608.11787",
       "raw_velocity": 0.0,
@@ -2669,7 +2581,7 @@
     "signal": {
       "source_id": "src:e7718ee878aeafe7",
       "plane": "scientific",
-      "content": "arXiv:2608.12138v1 Announce Type: cross \nAbstract: General-purpose large language models (LLMs) have recently been reported to match or exceed specialized clinical AI tools on medical benchmarks, but such comparisons draw on a narrow set of systems and on benchmarks developed largely in high-income settings. We evaluate VITA, a retrieval-augmented generation (RAG) system purpose-built for contextual knowledge retrieval in India and other low- and middle-income (LMIC) settings. VITA retrieves fro",
+      "content": "arXiv:2608.12138v1 Announce Type: new \nAbstract: General-purpose large language models (LLMs) have recently been reported to match or exceed specialized clinical AI tools on medical benchmarks, but such comparisons draw on a narrow set of systems and on benchmarks developed largely in high-income settings. We evaluate VITA, a retrieval-augmented generation (RAG) system purpose-built for contextual knowledge retrieval in India and other low- and middle-income (LMIC) settings. VITA retrieves from ",
       "title": "A corpus-specific clinical RAG system matches or outperforms newer frontier LLMs on HealthBench",
       "url": "https://arxiv.org/abs/2608.12138",
       "raw_velocity": 0.0,
@@ -2691,7 +2603,7 @@
     "signal": {
       "source_id": "src:1262fec726969097",
       "plane": "scientific",
-      "content": "arXiv:2608.12253v1 Announce Type: cross \nAbstract: Multi-agent reinforcement learning for human-AI interaction typically relies on a single large language model to simulate user behavior. We show that this approach systematically fails to generalize, and trace the failure to simulator collapse: because the simulator LLM is mode-collapsed, an LLM policy trained against it overfits to narrow strategies that exploit the simulator's dominant mode, and such a policy transfers poorly to unseen simulat",
+      "content": "arXiv:2608.12253v1 Announce Type: new \nAbstract: Multi-agent reinforcement learning for human-AI interaction typically relies on a single large language model to simulate user behavior. We show that this approach systematically fails to generalize, and trace the failure to simulator collapse: because the simulator LLM is mode-collapsed, an LLM policy trained against it overfits to narrow strategies that exploit the simulator's dominant mode, and such a policy transfers poorly to unseen simulator",
       "title": "One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL",
       "url": "https://arxiv.org/abs/2608.12253",
       "raw_velocity": 0.0,
@@ -2801,7 +2713,7 @@
     "signal": {
       "source_id": "src:db561017e0a85439",
       "plane": "scientific",
-      "content": "arXiv:2606.04923v2 Announce Type: replace \nAbstract: Rubric-based reinforcement learning (RL) uses an LLM-as-a-Judge (LaaJ) to score model outputs according to rubrics as rewards. However, policy models may exploit latent biases in the judge, leading to reward hacking and ineffective or unsafe training outcomes. In real-world rubric-based RL, such hacking behaviors are often subtle and entangled with multiple judge biases, making them difficult to analyze, detect, and mitigate. In this paper, we",
+      "content": "arXiv:2606.04923v2 Announce Type: replace-cross \nAbstract: Rubric-based reinforcement learning (RL) uses an LLM-as-a-Judge (LaaJ) to score model outputs according to rubrics as rewards. However, policy models may exploit latent biases in the judge, leading to reward hacking and ineffective or unsafe training outcomes. In real-world rubric-based RL, such hacking behaviors are often subtle and entangled with multiple judge biases, making them difficult to analyze, detect, and mitigate. In this pap",
       "title": "Reproducing, Analyzing, and Detecting Reward Hacking in Rubric-Based Reinforcement Learning",
       "url": "https://arxiv.org/abs/2606.04923",
       "raw_velocity": 0.0,
@@ -2889,7 +2801,7 @@
     "signal": {
       "source_id": "src:def33dd440bd8f55",
       "plane": "scientific",
-      "content": "arXiv:2608.10694v2 Announce Type: replace \nAbstract: Evolutionary optimization of LLM prompts and agentic programs (e.g., GEPA) is dominated by fitness evaluation: scoring each candidate runs an answering LLM over a validation set, so the evaluator's price tier dictates total search cost. We restructure that search by decoupling the three roles an LLM plays, running the high-volume answering role on the cheapest tier, reserving a strong model for the rare reflection/variation operator, then expl",
+      "content": "arXiv:2608.10694v2 Announce Type: replace-cross \nAbstract: Evolutionary optimization of LLM prompts and agentic programs (e.g., GEPA) is dominated by fitness evaluation: scoring each candidate runs an answering LLM over a validation set, so the evaluator's price tier dictates total search cost. We restructure that search by decoupling the three roles an LLM plays, running the high-volume answering role on the cheapest tier, reserving a strong model for the rare reflection/variation operator, the",
       "title": "Optimize Cheap, Deploy Strong: Cost-Aware Cross-Tier Transfer for Evolutionary Optimization",
       "url": "https://arxiv.org/abs/2608.10694",
       "raw_velocity": 0.0,
@@ -3058,28 +2970,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "76fc6263828c81361bd3128d",
-    "source_id": "src:29e19aa59e45bb02",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:29e19aa59e45bb02",
-      "plane": "scientific",
-      "content": "arXiv:2608.11233v1 Announce Type: new \nAbstract: A dense, pretrained language model can be retrofitted with recurrent depth and learn an iterative latent transition that persists after outcome-only annealing. Qwen2.5-0.5B-Instruct is split into a Prelude, a weight-tied Recurrent Block, and a Coda, with an identity-preserving one-loop path and a re-entry bridge on later loops. At loop 1 the retrofit remains non-inferior to its base on a preregistered ARC battery. Three findings. First, the mechan",
-      "title": "Retrofitting Recurrent Depth into a Pretrained Language Model: Installation, Extrapolation, Transfer, and Retention at Two Parameter Budgets",
-      "url": "https://arxiv.org/abs/2608.11233",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "e7a1787dadfa252c6925a316",
     "source_id": "src:c40dd401290c2fcc",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -3102,28 +2992,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "454c58f6c58924600d3fe65a",
-    "source_id": "src:aa02375945d70832",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:aa02375945d70832",
-      "plane": "scientific",
-      "content": "arXiv:2608.11249v1 Announce Type: new \nAbstract: We study the problem of lossless text compression, motivated by the rapid growth in the collection and storage of digital textual data - including plain text, source code, and structured formats such as XML - and by recent advances in neural language model-based compression. In particular, recent LLM-based approaches, whether built on symbol-ranking pipelines or paired with a statistical compressor, have demonstrated compression ratios significant",
-      "title": "Diffuse to Compress: Leveraging Diffusion LMs for Lossless Compression",
-      "url": "https://arxiv.org/abs/2608.11249",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "7056e2f325d9075b60026a43",
     "source_id": "src:33f4cda3db556abb",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -3134,28 +3002,6 @@
       "content": "arXiv:2608.11338v1 Announce Type: new \nAbstract: Recently, the practice of augmenting LLM agent capability with skills has gained prevalence. We explore the cost effective adaptation of agents to novel domains by means of learning skills. Existing works focus on performance gain over cost effectiveness. As a result, little is known about what skill learning strategies save cost. We argue that among all the different skill learning methods, those that view skills as programs can achieve the best ",
       "title": "Better, Faster, Stronger: Programmatic Skill Learning Best Reduces Agent Cost",
       "url": "https://arxiv.org/abs/2608.11338",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "9b0002d8fb8669373ef2ad1c",
-    "source_id": "src:ce357b5c8c3c9792",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:ce357b5c8c3c9792",
-      "plane": "scientific",
-      "content": "arXiv:2608.11552v1 Announce Type: new \nAbstract: Uncertainty quantification (UQ) methods for language models are typically evaluated on single-turn outputs, where uncertainty is attached to one generated answer. For LLM agents, however, the unit of observation is an interactive trajectory, where the model can ask clarifying questions, call tools, update state, and make intermediate decisions whose errors propagate to the final outcome. We study whether three common families of single-turn UQ met",
-      "title": "Beyond Single-Turn Confidence: Trajectory-Adapted Uncertainty Quantification for LLM Agents",
-      "url": "https://arxiv.org/abs/2608.11552",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -3234,28 +3080,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "534a0bb6d74e96480aa8ccf3",
-    "source_id": "src:ce7e2191d8c79cf7",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:ce7e2191d8c79cf7",
-      "plane": "scientific",
-      "content": "arXiv:2608.11660v1 Announce Type: new \nAbstract: Large language models (LLMs) achieve remarkable performance across natural language tasks, yet they are trained on static corpora and their knowledge quickly becomes outdated in a fast-changing world. This motivates knowledge editing (KE), which updates specific knowledge in an LLM without changing unrelated others. Recent works move from structured knowledge triples toward unstructured KE (UKE), where the edit is a free-form passage that may stat",
-      "title": "Hybrid-Policy Self-Editing for Composable Unstructured Knowledge Editing",
-      "url": "https://arxiv.org/abs/2608.11660",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "0c4612a8f6bab3920533a50e",
     "source_id": "src:c22976a22ab39054",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -3288,50 +3112,6 @@
       "content": "arXiv:2608.11715v1 Announce Type: new \nAbstract: The reliability of Large Language Models (LLMs) for API calling degrades in multilingual settings. A common failure occurs when a model selects the correct tool but generates argument values in an inconsistent language, which we term Argument Language Mismatch (ALM). Although semantically correct, such outputs are operationally invalid and not captured by standard API-calling metrics. We revisit post-training strategies for mitigating ALM and find",
       "title": "When the API Speaks the Wrong Language: Revisiting Post-Training for Multilingual Tool Use",
       "url": "https://arxiv.org/abs/2608.11715",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "a86552421d75de88a3918cb2",
-    "source_id": "src:8ce23862a18e70f2",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:8ce23862a18e70f2",
-      "plane": "scientific",
-      "content": "arXiv:2608.11735v1 Announce Type: new \nAbstract: Large language models (LLMs) often shift their outputs in response to implicit demographic cues even when users never state a demographic identity. Previous work has documented this behavior, but the connection between these behavioral changes and the model's internal activations remains unclear. Using matched cued and neutral conversations across five LLMs, we establish that a localized internal activation signal tracks changes in recommendations",
-      "title": "Locating and Controlling Implicit Personalization in Large Language Models",
-      "url": "https://arxiv.org/abs/2608.11735",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "381cbb8ca77490d66205bb6d",
-    "source_id": "src:101ee8baad9576f6",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:101ee8baad9576f6",
-      "plane": "scientific",
-      "content": "arXiv:2608.11787v1 Announce Type: new \nAbstract: Generating actionable financial advice from business records demands that models integrate numerical reasoning, domain knowledge, and sound judgment, while avoiding recommendations that could harm the business. Direct supervision is difficult: historical decisions are not necessarily optimal, and high-quality free-form labels are expensive to obtain. We formulate financial advice generation as a reinforcement learning problem and fine-tune an open",
-      "title": "GRPO for Financial Advice Generation: Outperforming Commercial LLMs under CATE Evaluation",
-      "url": "https://arxiv.org/abs/2608.11787",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -3432,28 +3212,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "2ad61ab2bd7140b66dadff66",
-    "source_id": "src:e7718ee878aeafe7",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:e7718ee878aeafe7",
-      "plane": "scientific",
-      "content": "arXiv:2608.12138v1 Announce Type: new \nAbstract: General-purpose large language models (LLMs) have recently been reported to match or exceed specialized clinical AI tools on medical benchmarks, but such comparisons draw on a narrow set of systems and on benchmarks developed largely in high-income settings. We evaluate VITA, a retrieval-augmented generation (RAG) system purpose-built for contextual knowledge retrieval in India and other low- and middle-income (LMIC) settings. VITA retrieves from ",
-      "title": "A corpus-specific clinical RAG system matches or outperforms newer frontier LLMs on HealthBench",
-      "url": "https://arxiv.org/abs/2608.12138",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "64a89ba91d1be8ccb16b97bc",
     "source_id": "src:61d063c3ac60487c",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -3476,28 +3234,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "c582124140fa3753b3bd7efd",
-    "source_id": "src:1262fec726969097",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:1262fec726969097",
-      "plane": "scientific",
-      "content": "arXiv:2608.12253v1 Announce Type: new \nAbstract: Multi-agent reinforcement learning for human-AI interaction typically relies on a single large language model to simulate user behavior. We show that this approach systematically fails to generalize, and trace the failure to simulator collapse: because the simulator LLM is mode-collapsed, an LLM policy trained against it overfits to narrow strategies that exploit the simulator's dominant mode, and such a policy transfers poorly to unseen simulator",
-      "title": "One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL",
-      "url": "https://arxiv.org/abs/2608.12253",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "4aec66473661510c9d1ebb95",
     "source_id": "src:c6d0d7a03975a68b",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -3508,72 +3244,6 @@
       "content": "arXiv:2608.08514v1 Announce Type: cross \nAbstract: We independently reproduce two recent methods for making large language model (LLM) reasoning more reliable, and stress-test them across domains and models (RPC across four new task domains with Qwen3-8B, LCF across four 7-8B models). The first, RPC, aggregates token probabilities and self-consistency at inference; the second, LCF, trains projectors that split hidden states into \"content\" and \"logic\" and edits the logic part toward a valid regio",
       "title": "Reproducing and Stress-Testing Two Approaches to LLM Reasoning Reliability: Test-Time Probability Aggregation and Logic-Representation Editing",
       "url": "https://arxiv.org/abs/2608.08514",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "cd55bd95c976e3a84dc50b4a",
-    "source_id": "src:151c09e35c935eae",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:151c09e35c935eae",
-      "plane": "scientific",
-      "content": "arXiv:2608.11212v1 Announce Type: cross \nAbstract: Top-k Mixture-of-Experts (MoE) routing is discontinuous, so a deployment-motivated numerical disturbance -- simulated 4-bit KV-cache quantization read by a protected BF16 gate -- pushes tokens across decision boundaries and flips which experts fire. This paper proposes no new mitigation; it supplies a causal apparatus, empirical findings, and a detection-limit result. A four-run apparatus prices the route-mediated fraction (RMF) of quantization ",
-      "title": "Detecting a Route Flip Is Easier Than Knowing Whether to Fix It: Causal Route-Mediated Damage in Quantized Mixture-of-Experts",
-      "url": "https://arxiv.org/abs/2608.11212",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "542314a1f9230155d5d8f54e",
-    "source_id": "src:93991f3da0c907b3",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:93991f3da0c907b3",
-      "plane": "scientific",
-      "content": "arXiv:2608.11215v1 Announce Type: cross \nAbstract: Simulating societies of many large language model (LLM) agents is expensive, yet the questions asked of such simulations are usually macroscopic: phase behaviour, stylised facts, and scaling with the number of agents $N$, not the cognition of any single agent. We turn a statistical-physics observation into a method: replace each LLM agent by a low-parameter model fitted from a few hundred to a few thousand cheap queries, then run the society at ",
-      "title": "Poor Man's Agentic Modeling: Simulating Large LLM-Agent Societies on a Laptop",
-      "url": "https://arxiv.org/abs/2608.11215",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "b712a72d7abbba75ca22b081",
-    "source_id": "src:41ee3f5073e18e3e",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:41ee3f5073e18e3e",
-      "plane": "scientific",
-      "content": "arXiv:2608.11219v1 Announce Type: cross \nAbstract: Automatic Prompt Optimization (APO) often rewrites prompts monolithically, which can improve one behavior while degrading others. We present SAPO, a segment-level APO method that decomposes prompts into role, context, tasks, and output format, then applies targeted improvements based on top-5 and bottom-5 examples. The optimization loop uses one LLM with static meta-prompts and structured outputs for segmentation, weakness analysis, and candidat",
-      "title": "From Monolithic to Modular: Segment-level Automatic Prompt Optimization",
-      "url": "https://arxiv.org/abs/2608.11219",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -3640,28 +3310,6 @@
       "content": "arXiv:2608.11361v1 Announce Type: cross \nAbstract: Tokenizer vocabulary size is a foundational design choice in large language model (LLM) infrastructure, yet it is typically fixed at training time based on convention rather than deployment analysis. We show that the cost-optimal vocabulary is not a constant but a function of the serving regime. We formalize total deployment cost as $C_{lifecycle}(V) = C_{train}(V) + \\lambda \\cdot C_{infer}(V, B)$, where $\\lambda$ is inference volume and $B$ is ",
       "title": "Lifecycle-Optimal Tokenization: Vocabulary Size as a Deployment-Regime-Dependent Infrastructure Parameter",
       "url": "https://arxiv.org/abs/2608.11361",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "1ac811b8e5b260f718ffb6ca",
-    "source_id": "src:b32dfa89bb506ba8",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:b32dfa89bb506ba8",
-      "plane": "scientific",
-      "content": "arXiv:2608.11403v1 Announce Type: cross \nAbstract: Self-consistency (SC) via majority vote is a widely used way to spend inference-time compute: sample N chains of thought, return the plurality answer. On the full GPQA Diamond benchmark (198 graduate-level science questions), majority voting reduces per-problem accuracy on a majority of problems for two instruction-tuned models from different families: 56.6% of problems for Qwen2.5-7B and 65.7% for Llama-3-8B, with Qwen the primary demonstration",
-      "title": "When Self-Consistency Backfires: Majority Vote Hurts the Majority of Hard Science Problems for Small LLMs",
-      "url": "https://arxiv.org/abs/2608.11403",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -3762,28 +3410,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "70165aa0445173e6bc215d59",
-    "source_id": "src:c95cc25ea3f708a5",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:c95cc25ea3f708a5",
-      "plane": "scientific",
-      "content": "arXiv:2608.11669v1 Announce Type: cross \nAbstract: Reinforcement learning against rubrics, lists of criteria graded by an LLM judge, has become a standard way to post-train language models on tasks with no deterministic answer. The rubric, however, is a fixed proxy for quality, never a complete description of it, and a policy trained against it long enough will learn to exploit the difference. We measure this directly. Training Qwen3-8B with Group Relative Policy Optimization (GRPO) on medical a",
-      "title": "Rubric Dropout: A Simple Way to Mitigate Reward Hacking in Rubric-as-Reward RL",
-      "url": "https://arxiv.org/abs/2608.11669",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "5929e0e83877651600d86250",
     "source_id": "src:ffeeaad5693dd189",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -3857,7 +3483,7 @@
     "signal": {
       "source_id": "src:b44927e88dafbec4",
       "plane": "scientific",
-      "content": "arXiv:2608.11816v1 Announce Type: cross \nAbstract: State-aligned distortion has been documented in China-origin text-based large language models (LLMs), but whether, and in what form, it arises in multimodal systems has not been systematically examined. We construct a balanced benchmark of 200 core entries spanning ten politically sensitive topics, plus a seven-variant visual-abstraction probe, and run nine vision-language models (VLMs), seven China-origin and two non-China, across four elicitat",
+      "content": "arXiv:2608.11816v1 Announce Type: new \nAbstract: State-aligned distortion has been documented in China-origin text-based large language models (LLMs), but whether, and in what form, it arises in multimodal systems has not been systematically examined. We construct a balanced benchmark of 200 core entries spanning ten politically sensitive topics, plus a seven-variant visual-abstraction probe, and run nine vision-language models (VLMs), seven China-origin and two non-China, across four elicitatio",
       "title": "How China-Origin Vision-Language Models Move from Refusal to Reframing in State Alignment",
       "url": "https://arxiv.org/abs/2608.11816",
       "raw_velocity": 0.0,
@@ -4011,31 +3637,9 @@
     "signal": {
       "source_id": "src:c0e642272d375b8b",
       "plane": "scientific",
-      "content": "arXiv:2608.12246v1 Announce Type: cross \nAbstract: Evaluating security vulnerability detection tools requires benchmark datasets with vulnerability-inducing commits (VICs) - the commits that first introduce vulnerabilities into codebases. VICs are essential for determining the full range of vulnerable software versions. Existing vulnerability datasets suffer from limited programming language coverage, restricted patch complexity, and narrow project scope. Through our dual annotation by human exp",
+      "content": "arXiv:2608.12246v1 Announce Type: new \nAbstract: Evaluating security vulnerability detection tools requires benchmark datasets with vulnerability-inducing commits (VICs) - the commits that first introduce vulnerabilities into codebases. VICs are essential for determining the full range of vulnerable software versions. Existing vulnerability datasets suffer from limited programming language coverage, restricted patch complexity, and narrow project scope. Through our dual annotation by human exper",
       "title": "VICBench: A Multi-Language Benchmark for Code Vulnerability Detection",
       "url": "https://arxiv.org/abs/2608.12246",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "6455360b7e96380ceaab4401",
-    "source_id": "src:a9f35e9203a92c3d",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:a9f35e9203a92c3d",
-      "plane": "scientific",
-      "content": "arXiv:2608.12307v1 Announce Type: cross \nAbstract: Recent work on distillation transfers the capabilities of large models to smaller ones often by updating the latter's parameters, through teacher forcing, on-policy distillation, and related training-time methods. In this paper, we ask whether such transfer can instead occur at test time. We study strong-to-weak scaffolding: whether a stronger builder model can construct inference-time harnesses that help a weaker target model solve tasks more r",
-      "title": "AI4AI at Test-Time: Strong-to-Weak Capability Transfer via Harnesses",
-      "url": "https://arxiv.org/abs/2608.12307",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -4400,28 +4004,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "1b8df9b656b7cae113fc94f4",
-    "source_id": "src:c93242ca6ad251e3",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:c93242ca6ad251e3",
-      "plane": "scientific",
-      "content": "arXiv:2509.13450v3 Announce Type: replace-cross \nAbstract: We introduce SteeringSafety, a benchmark for evaluating representation steering methods across nine safety perspectives spanning 18 datasets. While prior work highlights the general capabilities of representation steering, we focus on safety perspectives including refusal, bias, hallucination, social behaviors, reasoning, epistemic integrity, and normative judgment. SteeringSafety provides modularized building blocks for state-of-the-art",
-      "title": "SteeringSafety: Benchmarking Representation Steering in LLMs Across Safety Perspectives",
-      "url": "https://arxiv.org/abs/2509.13450",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "32679c787a773326a31207a8",
     "source_id": "src:52eb6cfe06155e8d",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -4432,94 +4014,6 @@
       "content": "arXiv:2605.16409v3 Announce Type: replace-cross \nAbstract: Optical character recognition (OCR) and multilingual scene-text understanding remain challenging for multimodal large language models (MLLMs), particularly in real-world images containing small or degraded text, cluttered layouts, occlusion, handwriting, and complex typography. We present an OCR-aware multilingual post-training framework that improves visual-text grounding in a general-purpose MLLM without requiring an external OCR engin",
       "title": "Multilingual OCR-Aware Fine-Tuning and Prompt-Guided Chain-of-Thought Reasoning for Multimodal Large Language Models",
       "url": "https://arxiv.org/abs/2605.16409",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "1f9a9c399eee3d189806bf99",
-    "source_id": "src:b48cdd1f48037c1f",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:b48cdd1f48037c1f",
-      "plane": "scientific",
-      "content": "arXiv:2606.00671v3 Announce Type: replace-cross \nAbstract: We present Moxia (formerly AXIOM), a trust-first neuro-symbolic architecture for self-explaining mathematical reasoning over natural-language input. Its language model is strictly a canonicalizer: it rewrites informal problem text into a narrow schema consumed by a deterministic Computer-Algebra-System (CAS) pipeline, which derives and verifies the answer or abstains as a first-class output. Routing follows a 1:1:1 alignment of problem-s",
-      "title": "Moxia: A Trust-First Neuro-Symbolic Execution Architecture for Self-Explaining Mathematical Reasoning",
-      "url": "https://arxiv.org/abs/2606.00671",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "6481137d44a6fd49124bf1cb",
-    "source_id": "src:db561017e0a85439",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:db561017e0a85439",
-      "plane": "scientific",
-      "content": "arXiv:2606.04923v2 Announce Type: replace-cross \nAbstract: Rubric-based reinforcement learning (RL) uses an LLM-as-a-Judge (LaaJ) to score model outputs according to rubrics as rewards. However, policy models may exploit latent biases in the judge, leading to reward hacking and ineffective or unsafe training outcomes. In real-world rubric-based RL, such hacking behaviors are often subtle and entangled with multiple judge biases, making them difficult to analyze, detect, and mitigate. In this pap",
-      "title": "Reproducing, Analyzing, and Detecting Reward Hacking in Rubric-Based Reinforcement Learning",
-      "url": "https://arxiv.org/abs/2606.04923",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "ef4125d87689aae350b1fcab",
-    "source_id": "src:303fb22fe4daea3f",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:303fb22fe4daea3f",
-      "plane": "scientific",
-      "content": "arXiv:2606.06027v2 Announce Type: replace-cross \nAbstract: Community-conditioned language model adaptation needs choices about data collection, community definition, and evaluation that are currently made independently in each study, making it hard to compare assumptions or reuse artifacts. We present RedditPersona, a modular framework that standardizes these choices: it collects Reddit posts and comments, profiles active users, partitions them under five grouping strategies (subreddit-based, gr",
-      "title": "RedditPersona: A Modular Framework for Community-Conditioned LLM Adaptation from Reddit",
-      "url": "https://arxiv.org/abs/2606.06027",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "3326ae3167ae789bc15087d4",
-    "source_id": "src:def33dd440bd8f55",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:def33dd440bd8f55",
-      "plane": "scientific",
-      "content": "arXiv:2608.10694v2 Announce Type: replace-cross \nAbstract: Evolutionary optimization of LLM prompts and agentic programs (e.g., GEPA) is dominated by fitness evaluation: scoring each candidate runs an answering LLM over a validation set, so the evaluator's price tier dictates total search cost. We restructure that search by decoupling the three roles an LLM plays, running the high-volume answering role on the cheapest tier, reserving a strong model for the rare reflection/variation operator, the",
-      "title": "Optimize Cheap, Deploy Strong: Cost-Aware Cross-Tier Transfer for Evolutionary Optimization",
-      "url": "https://arxiv.org/abs/2608.10694",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -4620,28 +4114,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "cfaf00434908f3c8fcc27b7a",
-    "source_id": "src:b44927e88dafbec4",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:b44927e88dafbec4",
-      "plane": "scientific",
-      "content": "arXiv:2608.11816v1 Announce Type: new \nAbstract: State-aligned distortion has been documented in China-origin text-based large language models (LLMs), but whether, and in what form, it arises in multimodal systems has not been systematically examined. We construct a balanced benchmark of 200 core entries spanning ten politically sensitive topics, plus a seven-variant visual-abstraction probe, and run nine vision-language models (VLMs), seven China-origin and two non-China, across four elicitatio",
-      "title": "How China-Origin Vision-Language Models Move from Refusal to Reframing in State Alignment",
-      "url": "https://arxiv.org/abs/2608.11816",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "bba698c6091609ea4cbda1ef",
     "source_id": "src:8bd44a2c3c8b54e1",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -4652,28 +4124,6 @@
       "content": "arXiv:2608.11878v1 Announce Type: new \nAbstract: Large language model (LLM) agents integrated with external tools are vulnerable to indirect prompt injections embedded in environmental states. However, existing studies largely rely on manually implemented or reused environments, stochastic LLM-based tool simulation, and predefined injection locations, limiting scalable security research across broader domains. To bridge this gap, we propose **ToolHazard**, a scalable adversarial environment synt",
       "title": "ToolHazard: Scaling Adversarial Environments for Security Evaluation and Alignment of LLM-based Agents",
       "url": "https://arxiv.org/abs/2608.11878",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "f2f0704205c8203e5aa2f9b0",
-    "source_id": "src:c0e642272d375b8b",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:c0e642272d375b8b",
-      "plane": "scientific",
-      "content": "arXiv:2608.12246v1 Announce Type: new \nAbstract: Evaluating security vulnerability detection tools requires benchmark datasets with vulnerability-inducing commits (VICs) - the commits that first introduce vulnerabilities into codebases. VICs are essential for determining the full range of vulnerable software versions. Existing vulnerability datasets suffer from limited programming language coverage, restricted patch complexity, and narrow project scope. Through our dual annotation by human exper",
-      "title": "VICBench: A Multi-Language Benchmark for Code Vulnerability Detection",
-      "url": "https://arxiv.org/abs/2608.12246",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -4740,28 +4190,6 @@
       "content": "arXiv:2604.27143v2 Announce Type: replace \nAbstract: Cloud-based Large Language Models (LLMs) can perform autonomous penetration-testing sub-tasks such as Linux privilege escalation, but raise security, privacy, and sovereignty concerns. Locally hosted open-weight models avoid these issues, yet prior work reports that small open-weight models succeed on only 8-16% of standardized privilege-escalation tasks, far below frontier cloud models. This paper is an empirical study of why small models fai",
       "title": "Enhancing Linux Privilege Escalation Attack Capabilities of Local LLM Agents",
       "url": "https://arxiv.org/abs/2604.27143",
-      "raw_velocity": 0.0,
-      "novelty_score": 1.0,
-      "velocity_score": 0.0,
-      "cluster_id": "c:e0976dc4",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "18c95d8cd755a8a8942b995c",
-    "source_id": "src:b6457a067fd2efe0",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:b6457a067fd2efe0",
-      "plane": "scientific",
-      "content": "arXiv:2608.10300v2 Announce Type: replace-cross \nAbstract: Electronic health-record interoperability is a boundary problem: legacy systems, generative models, terminology services, identity systems, and human reviewers may each expose rich internal states, while operational exchange requires a narrow shared interface of typed claims, bounded uncertainty, provenance, and explicit admission or abstention. This paper details a mathematical and engineering architecture for that interface. The organi",
-      "title": "Logit-Boundary Geometric Belief Interfaces and Sparse Sheaf-Enclave Protocols: A Self-Contained Substrate for Secure Network Electronic Health Record (EHR) Interoperability",
-      "url": "https://arxiv.org/abs/2608.10300",
       "raw_velocity": 0.0,
       "novelty_score": 1.0,
       "velocity_score": 0.0,
@@ -5617,7 +5045,7 @@
     "signal": {
       "source_id": "src:090ae0ee2392b50d",
       "plane": "scientific",
-      "content": "arXiv:2511.20597v2 Announce Type: replace \nAbstract: The integration of artificial intelligence (AI) agents into web browsers introduces security challenges that go beyond traditional web application threat models. Prior work has identified prompt injection as a new attack vector for web agents, yet the resulting impact within real-world environments remains insufficiently understood.\n  In this work, we examine the landscape of prompt injection attacks and synthesize a benchmark of attacks embed",
+      "content": "arXiv:2511.20597v2 Announce Type: replace-cross \nAbstract: The integration of artificial intelligence (AI) agents into web browsers introduces security challenges that go beyond traditional web application threat models. Prior work has identified prompt injection as a new attack vector for web agents, yet the resulting impact within real-world environments remains insufficiently understood.\n  In this work, we examine the landscape of prompt injection attacks and synthesize a benchmark of attacks",
       "title": "BrowseSafe: Understanding and Preventing Prompt Injection Within AI Browser Agents",
       "url": "https://arxiv.org/abs/2511.20597",
       "raw_velocity": 0.0,
@@ -5639,7 +5067,7 @@
     "signal": {
       "source_id": "src:f29a3f900e96bd01",
       "plane": "scientific",
-      "content": "arXiv:2602.04718v5 Announce Type: replace \nAbstract: A central premise in mechanistic interpretability is that meaningful concepts in language models are represented by linear features in activation space. For such features to support reliable interventions, manipulating one feature should not substantially alter the effects of others. In practice, however, feature entanglement leads to interference such that localized interventions can have unintended downstream effects. Motivated by the _Indep",
+      "content": "arXiv:2602.04718v5 Announce Type: replace-cross \nAbstract: A central premise in mechanistic interpretability is that meaningful concepts in language models are represented by linear features in activation space. For such features to support reliable interventions, manipulating one feature should not substantially alter the effects of others. In practice, however, feature entanglement leads to interference such that localized interventions can have unintended downstream effects. Motivated by the ",
       "title": "Superposition Without Interference? Towards Isolated Interventions via Almost Orthogonal Features in Language Models",
       "url": "https://arxiv.org/abs/2602.04718",
       "raw_velocity": 0.0,
@@ -5984,28 +5412,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "2afeea943bd6254de3766949",
-    "source_id": "src:223701f3cb957b73",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:223701f3cb957b73",
-      "plane": "scientific",
-      "content": "arXiv:2608.12036v1 Announce Type: cross \nAbstract: AI models have achieved remarkable success across diverse domains, yet the mechanisms underlying their capabilities and the risks they may pose remain poorly understood. As AI development becomes faster and increasingly automated, mechanistic exploration remains largely manual, widening the gap between what models can do and our ability to understand and control them. To bridge this gap, we introduce Mechanist, an agentic system that uses AI as ",
-      "title": "Mechanist: AI as a Scientific Instrument for Discovering the Mechanisms of Intelligence",
-      "url": "https://arxiv.org/abs/2608.12036",
-      "raw_velocity": 0.0,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.0,
-      "cluster_id": "c:c5eedd0c",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "a4a5dca05dcc0ea4667ef468",
     "source_id": "src:bb6b9b17448ad85e",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -6148,28 +5554,6 @@
       "content": "arXiv:2411.15122v2 Announce Type: replace-cross \nAbstract: AI-driven models have demonstrated significant potential in automating radiology report generation for chest X-rays. However, there is no standardized benchmark for objectively evaluating their performance. To address this, we present ReXrank, https://rexrank.ai, a public leaderboard and challenge for assessing AI-powered radiology report generation. Our framework incorporates ReXGradient, the largest test dataset consisting of 10,000 st",
       "title": "ReXrank: A Public Leaderboard for AI-Powered Radiology Report Generation",
       "url": "https://arxiv.org/abs/2411.15122",
-      "raw_velocity": 0.0,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.0,
-      "cluster_id": "c:c5eedd0c",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "0f3584cf57f95c9dd0f2a370",
-    "source_id": "src:f29a3f900e96bd01",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:f29a3f900e96bd01",
-      "plane": "scientific",
-      "content": "arXiv:2602.04718v5 Announce Type: replace-cross \nAbstract: A central premise in mechanistic interpretability is that meaningful concepts in language models are represented by linear features in activation space. For such features to support reliable interventions, manipulating one feature should not substantially alter the effects of others. In practice, however, feature entanglement leads to interference such that localized interventions can have unintended downstream effects. Motivated by the ",
-      "title": "Superposition Without Interference? Towards Isolated Interventions via Almost Orthogonal Features in Language Models",
-      "url": "https://arxiv.org/abs/2602.04718",
       "raw_velocity": 0.0,
       "novelty_score": 0.8333,
       "velocity_score": 0.0,
@@ -6358,28 +5742,6 @@
     "canonized_at": null
   },
   {
-    "vault_id": "2a10490f2106532dc32658bb",
-    "source_id": "src:feb3f145ce912af9",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:feb3f145ce912af9",
-      "plane": "scientific",
-      "content": "arXiv:2608.11285v1 Announce Type: cross \nAbstract: Despite the practical relevance of sparse decision-based black-box threats, they have received limited attention in semantic segmentation. To bridge this gap, we adapt the most representative decision-based black-box sparse attacks from the classification domain to serve as baselines, establishing a rigorous benchmark for this underexplored setting. In this context, we demonstrate that one of the existing methods suffers from severe query ineffi",
-      "title": "SegPAR: Class-Centric Decision-Based Sparse Attack for Semantic Segmentation",
-      "url": "https://arxiv.org/abs/2608.11285",
-      "raw_velocity": 0.0,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.0,
-      "cluster_id": "c:c5eedd0c",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
     "vault_id": "dfadcc47ad46302e83935e11",
     "source_id": "src:08adf88a8596805f",
     "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
@@ -6478,28 +5840,6 @@
       "content": "arXiv:2607.21325v2 Announce Type: replace \nAbstract: Autonomous AI agents increasingly execute actions, invoke tools, and operate on protected resources with limited human oversight. Existing authentication and authorization mechanisms establish identity and delegate authority, but do not inherently provide cryptographic evidence that a concrete request issued by a specific agent satisfies the applicable policy in a specific execution context. This paper hypothesizes that agent authorization can",
       "title": "Cryptographically verifiable authorization for autonomous AI agents: A falsifiable hypothesis and proof-of-concept",
       "url": "https://arxiv.org/abs/2607.21325",
-      "raw_velocity": 0.0,
-      "novelty_score": 0.8333,
-      "velocity_score": 0.0,
-      "cluster_id": "c:c5eedd0c",
-      "feed_tier": "main",
-      "velocity_spike": false
-    },
-    "origin": "veil_promoted",
-    "canonized": false,
-    "canonized_at": null
-  },
-  {
-    "vault_id": "3bcc3fcfd47bdc0a505225f8",
-    "source_id": "src:090ae0ee2392b50d",
-    "scan_id": "e1def489-b10c-4a9b-8df8-6b30ccf97e36",
-    "committed_at": "2026-08-13T20:19:22.971556",
-    "signal": {
-      "source_id": "src:090ae0ee2392b50d",
-      "plane": "scientific",
-      "content": "arXiv:2511.20597v2 Announce Type: replace-cross \nAbstract: The integration of artificial intelligence (AI) agents into web browsers introduces security challenges that go beyond traditional web application threat models. Prior work has identified prompt injection as a new attack vector for web agents, yet the resulting impact within real-world environments remains insufficiently understood.\n  In this work, we examine the landscape of prompt injection attacks and synthesize a benchmark of attacks",
-      "title": "BrowseSafe: Understanding and Preventing Prompt Injection Within AI Browser Agents",
-      "url": "https://arxiv.org/abs/2511.20597",
       "raw_velocity": 0.0,
       "novelty_score": 0.8333,
       "velocity_score": 0.0,
