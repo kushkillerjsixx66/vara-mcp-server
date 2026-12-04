@@ -9,6 +9,7 @@ Operator: JRM-01 @liminaljermo
 
 from __future__ import annotations
 import hashlib
+import json
 import logging
 from typing import List, Optional
 from dataclasses import dataclass
@@ -37,11 +38,14 @@ def harvest_arxiv(keywords: list, max_results: int = 30) -> list:
     cats = ["cs.AI", "cs.LG", "cs.CL", "cs.CR"]
     for cat in cats:
         try:
-            url = f"http://export.arxiv.org/api/query?search_query=cat:{cat}&start=0&max_results={max_results // len(cats)}&sortBy=submittedDate&sortOrder=descending"
-            r = requests.get(url, timeout=15)
-            r.raise_for_status()
+            # Guarded fetch over HTTPS (audit 2026-12-03: was plain HTTP
+            # via requests.get, redirects unvalidated).
+            from ssrf_guard import fetch_text
+
+            url = f"https://export.arxiv.org/api/query?search_query=cat:{cat}&start=0&max_results={max_results // len(cats)}&sortBy=submittedDate&sortOrder=descending"
             # Minimal parse without feedparser dependency for API XML
-            text = r.text
+            text = fetch_text(url, timeout=15.0,
+                              headers={"User-Agent": "VaraPriority/1.0"})
             entries = text.split("<entry>")[1:]
             for ent in entries[:8]:
                 title = ""
@@ -80,17 +84,24 @@ def harvest_github_agent_topics(keywords: list, max_results: int = 20) -> list:
         return []
     signals = []
     try:
-        # Public search — may rate-limit without token
+        # Public search — may rate-limit without token.
+        # Guarded fetch (audit 2026-12-03: was requests.get, redirects
+        # unvalidated).
+        from ssrf_guard import fetch_bytes
+        from urllib.parse import urlencode
+
         q = "MCP OR agentic OR \"model context protocol\" in:name,description"
-        r = requests.get(
-            "https://api.github.com/search/repositories",
-            params={"q": q, "sort": "updated", "per_page": min(max_results, 15)},
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "VaraPriority/1.0"},
-            timeout=12,
+        url = "https://api.github.com/search/repositories?" + urlencode(
+            {"q": q, "sort": "updated", "per_page": min(max_results, 15)})
+        status, _headers, body, _final = fetch_bytes(
+            url,
+            timeout=12.0,
+            headers={"Accept": "application/vnd.github+json",
+                     "User-Agent": "VaraPriority/1.0"},
         )
-        if r.status_code != 200:
+        if status != 200:
             return []
-        for item in r.json().get("items", []):
+        for item in json.loads(body.decode("utf-8", errors="replace")).get("items", []):
             title = item.get("full_name", "")
             desc = (item.get("description") or "")[:300]
             url = item.get("html_url", "")
