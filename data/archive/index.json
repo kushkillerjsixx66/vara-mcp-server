@@ -1,5 +1,18 @@
 [
   {
+    "scan_id": "92b7b131-cc5b-4591-9ab2-4d2e167866bf",
+    "scan_label": "durability-probe3-2",
+    "timestamp": "2026-12-04T13:26:51.958512",
+    "config_hash": "c4fff96cd714b78d",
+    "active_planes": [
+      "tech"
+    ],
+    "signal_count": 0,
+    "all_signal_count": 30,
+    "null_result": true,
+    "file": "scan_92b7b131.json"
+  },
+  {
     "scan_id": "a6d4c576-90f8-4b70-9cdc-e00f4104af8b",
     "scan_label": "durability-probe3-1",
     "timestamp": "2026-12-04T13:26:32.177171",
