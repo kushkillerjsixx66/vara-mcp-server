@@ -31,6 +31,7 @@ status code or exception class only.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -596,6 +597,19 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
     if not ok:
         status["reason"] = "failed to write scan file"
         return status
+    # Archive attestation (audit 2026-12-04, finding V2-04 / D-16): the index
+    # entry carries a content hash of the exact bytes written, so a later
+    # reader can verify retrievability and integrity instead of trusting the
+    # writer's persisted flag. Entries written before this change have no
+    # attestation and must report "no_attestation" — never an assumed pass.
+    attestation = {
+        "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+        "size_bytes": len(body.encode("utf-8")),
+        "backend": _backend(),
+        "pathname": _scan_path(filename),
+        "persisted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    status["attestation"] = attestation
     meta = {
         "scan_id": report.get("scan_id"),
         "scan_label": report.get("scan_label"),
@@ -606,6 +620,7 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
         "all_signal_count": len(report.get("all_signals") or report.get("signals") or []),
         "null_result": report.get("null_result"),
         "file": filename,
+        "attestation": attestation,
     }
     index = [e for e in load_index() if e.get("scan_id") != meta["scan_id"]]
     index.insert(0, meta)
@@ -622,7 +637,56 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
             index_ok = save_index(merged[:500])
     status["persisted"] = True
     status["index_updated"] = index_ok
+    # The attestation is anchored only when the index entry carrying its
+    # hash was itself saved; otherwise it exists solely in this result.
+    status["attested"] = bool(index_ok)
     return status
+
+
+def verify_durable_scan(scan_id: str) -> dict:
+    """Verify an archived scan against its index attestation (V2-04 / D-16).
+
+    Returns a dict with ``verification`` one of:
+    ``verified`` (file retrieved; sha256 matches the attested hash),
+    ``hash_mismatch`` (file retrieved; hash differs),
+    ``no_attestation`` (index entry predates attestation; nothing to check
+    against — reported as-is, never upgraded to a pass),
+    ``file_unavailable`` (attested entry exists but the file cannot be
+    retrieved now), or ``not_found`` (no attested-or-otherwise index entry
+    resolves to this ID)."""
+    result: dict = {"scan_id": scan_id, "verification": "not_found"}
+    if not enabled() or not scan_id:
+        return result
+    sid = scan_id.strip()
+    entries = load_index()
+    entry = None
+    for e in entries:
+        if str(e.get("scan_id") or "") == sid:
+            entry = e
+            break
+    if entry is None:
+        matches = [e for e in entries
+                   if str(e.get("scan_id") or "").startswith(sid)]
+        if len(matches) == 1:
+            entry = matches[0]
+    if entry is None:
+        return result
+    result["scan_id"] = entry.get("scan_id")
+    attestation = entry.get("attestation")
+    if not attestation or not attestation.get("sha256"):
+        result["verification"] = "no_attestation"
+        return result
+    result["attestation"] = attestation
+    text = _store_get_text(_scan_path(str(entry.get("file") or "")))
+    if text is None:
+        result["verification"] = "file_unavailable"
+        return result
+    actual = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    result["actual_sha256"] = actual
+    result["verification"] = (
+        "verified" if actual == attestation["sha256"] else "hash_mismatch"
+    )
+    return result
 
 
 def _merge_veil_hold(local: dict, remote: dict) -> dict:

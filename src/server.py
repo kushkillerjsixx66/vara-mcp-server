@@ -15,6 +15,7 @@ from mcp.types import ToolAnnotations
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 try:
+    from . import __version__ as _PKG_VERSION
     from . import config
     from . import request_context
     from . import tools as _tools_data
@@ -28,6 +29,7 @@ except ImportError:
     from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from src import __version__ as _PKG_VERSION
     from src import config
     from src import request_context
     from src import tools as _tools_data
@@ -644,7 +646,7 @@ app = FastAPI(
         "Vara MCP Server — governed weak-signal scanning for AI agents: "
         "live scans of public sources, per-signal provenance, Field Intel Reports."
     ),
-    version="1.0.0",
+    version=_PKG_VERSION,
     lifespan=lifespan,
     redirect_slashes=False,
 )

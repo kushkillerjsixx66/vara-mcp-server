@@ -489,6 +489,17 @@ def vara_get_scan(arguments: dict) -> dict:
             "durable_enabled": durable.enabled(),
         }
 
+    # Archive attestation check (audit 2026-12-04, V2-04 / D-16): when the
+    # durable index holds this scan, report whether the archived file still
+    # verifies against its attested hash. Absence from the index (a purely
+    # local scan) adds nothing.
+    try:
+        verification = durable.verify_durable_scan(str(data.get("scan_id") or scan_id))
+        if verification.get("verification") != "not_found":
+            data["archive_verification"] = verification
+    except Exception:
+        pass
+
     if not include_signals:
         data = {k: v for k, v in data.items() if k != "signals"}
         data["signals_omitted"] = True

@@ -6,7 +6,7 @@ Vara is a **weak-signal scanner** that any MCP-compatible AI client can call. It
 
 ## Status
 
-**v1.0.0 — production** (designated 2026-11-30). The full loop — scan, tiered scan budget, durable archive, the Veil watch list, Field Intel Reports — is verified end to end against the live deployment, including durable-write convergence across server instances.
+**v1.30.0 — production** (v1 line designated 2026-11-30; version of record is `server.json`, the MCP registry manifest reported by the live server — audit 2026-12-04, V2-08). The full loop — scan, tiered scan budget, durable archive, the Veil watch list, Field Intel Reports — is verified end to end against the live deployment, including durable-write convergence across server instances.
 
 Known limits of the v1 line:
 
