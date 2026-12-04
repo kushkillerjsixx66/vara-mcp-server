@@ -326,6 +326,16 @@ def vara_run_scan(arguments: dict) -> dict:
             ),
             "notices": budget_notices,
         }
+    elif not config.SCAN_BUDGET_ENABLED:
+        # The gate can be disabled by configuration, but never silently
+        # (audit 2026-12-03): every ungated scan result says so.
+        result["scan_budget"] = {
+            "enabled": False,
+            "notices": [
+                "scan budget gate DISABLED by configuration "
+                "(VARA_SCAN_BUDGET_ENABLED=0); this scan was not budget-gated"
+            ],
+        }
 
     if arguments.get("generate_fir"):
         # A scan run inside the free tier reports back as an FFIR — the
@@ -420,25 +430,43 @@ def vara_get_scan(arguments: dict) -> dict:
         return {"error": "scan_id is required"}
 
     include_signals = arguments.get("include_signals", True)
-    prefix = scan_id[:8]
 
-    candidates = list(config.OUTPUT_DIR.glob(f"scan_{prefix}*.json")) if config.OUTPUT_DIR.exists() else []
-    if not candidates and config.OUTPUT_DIR.exists():
-        for path in config.OUTPUT_DIR.glob("scan_*.json"):
+    # Verified resolution (audit 2026-12-03): a prefix is a search key,
+    # never a proof of identity. Every candidate's own scan_id is checked
+    # against the requested ID; an exact match wins; a unique prefix match
+    # resolves; multiple matches are an ambiguity error, never a silent
+    # first-hit return.
+    def _verified_local_matches() -> list[dict]:
+        matches: list[dict] = []
+        if not config.OUTPUT_DIR.exists():
+            return matches
+        prefix = scan_id[:8]
+        paths = list(config.OUTPUT_DIR.glob(f"scan_{prefix}*.json"))
+        if not paths:
+            paths = list(config.OUTPUT_DIR.glob("scan_*.json"))
+        for path in paths:
             try:
                 with open(path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                if data.get("scan_id", "").startswith(scan_id) or data.get("scan_id") == scan_id:
-                    candidates = [path]
-                    break
+                    loaded = json.load(f)
             except Exception:
                 continue
+            rid = str(loaded.get("scan_id") or "")
+            if rid == scan_id:
+                return [loaded]
+            if rid.startswith(scan_id):
+                matches.append(loaded)
+        return matches
 
-    data = None
-    if candidates:
-        with open(candidates[0], "r", encoding="utf-8") as f:
-            data = json.load(f)
-    else:
+    local_matches = _verified_local_matches()
+    if len(local_matches) > 1:
+        return {
+            "error": f"Ambiguous scan_id '{scan_id}': matches "
+                     f"{len(local_matches)} scans; supply the full ID",
+            "candidates": [str(m.get("scan_id")) for m in local_matches],
+        }
+
+    data = local_matches[0] if local_matches else None
+    if data is None:
         data = durable.fetch_durable_scan(scan_id)
         if data and data.get("scan_id"):
             # Cache into /tmp for subsequent local reads
@@ -449,6 +477,13 @@ def vara_get_scan(arguments: dict) -> dict:
                 pass
 
     if not data:
+        durable_ids = durable.find_durable_scan_ids(scan_id)
+        if len(durable_ids) > 1:
+            return {
+                "error": f"Ambiguous scan_id '{scan_id}': matches "
+                         f"{len(durable_ids)} archived scans; supply the full ID",
+                "candidates": durable_ids,
+            }
         return {
             "error": f"No scan found matching '{scan_id}'",
             "durable_enabled": durable.enabled(),

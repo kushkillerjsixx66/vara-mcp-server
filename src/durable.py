@@ -997,26 +997,55 @@ def list_durable_scans(limit: int = 20) -> list:
     return load_index()[:limit]
 
 
+def find_durable_scan_ids(scan_id: str) -> list:
+    """All archived scan IDs that the given (possibly partial) ID matches,
+    by the archived reports' own scan_id fields — index metadata is a
+    search key, never proof of identity."""
+    if not enabled() or not scan_id:
+        return []
+    sid = scan_id.strip()
+    out = []
+    for entry in load_index():
+        eid = str(entry.get("scan_id") or "")
+        if eid == sid or eid.startswith(sid):
+            out.append(eid)
+    return out
+
+
 def fetch_durable_scan(scan_id: str):
+    """Verified lookup (audit 2026-12-03): an exact ID match wins; a
+    prefix resolves only when exactly one archived report's own scan_id
+    carries it. Ambiguity returns None — callers distinguish it via
+    find_durable_scan_ids — never a silent first-prefix-match return."""
     if not enabled() or not scan_id:
         return None
     sid = scan_id.strip()
-    for entry in load_index():
-        eid = str(entry.get("scan_id") or "")
-        fname = str(entry.get("file") or "")
-        if eid == sid or eid.startswith(sid) or fname.startswith(f"scan_{sid[:8]}"):
-            text = _store_get_text(_scan_path(fname))
-            if text is None:
-                continue
-            try:
-                return json.loads(text)
-            except Exception:
-                return None
-    short = sid.replace("-", "")[:8]
-    text = _store_get_text(_scan_path(f"scan_{short}.json"))
-    if text is not None:
+
+    def _load(fname: str):
+        text = _store_get_text(_scan_path(fname))
+        if text is None:
+            return None
         try:
             return json.loads(text)
         except Exception:
             return None
+
+    entries = load_index()
+    # Exact match first.
+    for entry in entries:
+        if str(entry.get("scan_id") or "") == sid:
+            report = _load(str(entry.get("file") or ""))
+            if report is not None and str(report.get("scan_id") or "") == sid:
+                return report
+    # Unique verified prefix match.
+    matches = []
+    for entry in entries:
+        eid = str(entry.get("scan_id") or "")
+        fname = str(entry.get("file") or "")
+        if eid.startswith(sid) or fname.startswith(f"scan_{sid[:8]}"):
+            report = _load(fname)
+            if report is not None and str(report.get("scan_id") or "").startswith(sid):
+                matches.append(report)
+    if len(matches) == 1:
+        return matches[0]
     return None

@@ -54,11 +54,24 @@ def check_url_change(url: str, feed_id: str, plane: str = "tech", state: Optiona
     if state is None:
         state = load_state()
     try:
-        import requests
-        r = requests.get(url, timeout=12, headers={"User-Agent": "VaraDifferential/1.0"})
-        r.raise_for_status()
-        body = r.text[:50000]
-        etag = r.headers.get("ETag", "")
+        # Watched URLs are configured input, not compile-time constants, so
+        # the fetch goes through the SSRF guard (audit 2026-12-03: this
+        # path previously used requests.get directly and followed redirects
+        # to any address). caller_supplied=True applies the feed-host
+        # allowlist when the operator configures one.
+        from ssrf_guard import fetch_bytes
+
+        status, headers, raw, _final_url = fetch_bytes(
+            url,
+            timeout=12.0,
+            caller_supplied=True,
+            headers={"User-Agent": "VaraDifferential/1.0"},
+        )
+        if status < 200 or status >= 300:
+            logger.warning("differential check failed %s: HTTP %s", url, status)
+            return None
+        body = raw.decode("utf-8", errors="replace")[:50000]
+        etag = headers.get("etag", "")
         h = _hash_content(body)
         prev = state.get(feed_id, {})
         if prev.get("hash") == h and (not etag or prev.get("etag") == etag):

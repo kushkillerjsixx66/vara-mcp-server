@@ -470,3 +470,45 @@ def test_blob_state_public_reconcile_converges_despite_entry_order(monkeypatch):
     assert {(e["scan_id"], e["source_id"]) for e in saved} == {
         ("s1", "a"), ("s2", "b"),
     }
+
+
+# ─── Audit 2026-12-03: verified scan lookup ────────────────────────────────
+# A prefix is a search key, never proof of identity. These tests pin the
+# get_scan contract: exact wins, unique prefix resolves, ambiguity and
+# unverifiable candidates never silently return the first match.
+
+def _mk_report(scan_id):
+    return {"scan_id": scan_id, "signals": [], "timestamp": "2026-12-03T00:00:00"}
+
+
+def test_get_scan_ambiguous_prefix_is_an_error(tmp_path, monkeypatch):
+    import json as _json
+    from src import config, tools
+    monkeypatch.setattr(config, "OUTPUT_DIR", tmp_path)
+    for sid in ("abcd1234-aaaa", "abcd1234-bbbb"):
+        (tmp_path / f"scan_{sid}.json").write_text(
+            _json.dumps(_mk_report(sid)))
+    result = tools.vara_get_scan({"scan_id": "abcd1234"})
+    assert "error" in result and "Ambiguous" in result["error"]
+    assert sorted(result["candidates"]) == ["abcd1234-aaaa", "abcd1234-bbbb"]
+
+
+def test_get_scan_unique_prefix_resolves(tmp_path, monkeypatch):
+    import json as _json
+    from src import config, tools
+    monkeypatch.setattr(config, "OUTPUT_DIR", tmp_path)
+    (tmp_path / "scan_abcd1234.json").write_text(
+        _json.dumps(_mk_report("abcd1234-aaaa")))
+    result = tools.vara_get_scan({"scan_id": "abcd1234"})
+    assert result.get("scan_id") == "abcd1234-aaaa"
+
+
+def test_get_scan_exact_match_wins_over_prefix_sibling(tmp_path, monkeypatch):
+    import json as _json
+    from src import config, tools
+    monkeypatch.setattr(config, "OUTPUT_DIR", tmp_path)
+    for sid in ("abcd1234-aaaa", "abcd1234"):
+        (tmp_path / f"scan_{sid}.json").write_text(
+            _json.dumps(_mk_report(sid)))
+    result = tools.vara_get_scan({"scan_id": "abcd1234"})
+    assert result.get("scan_id") == "abcd1234"

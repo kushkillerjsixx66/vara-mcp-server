@@ -24,6 +24,7 @@ import feedparser
 import requests
 import datetime
 import hashlib
+import json
 import time
 import logging
 import re
@@ -344,23 +345,30 @@ def _fetch_rss(url: str, timeout: int = 10) -> list:
 
 
 def _fetch_hn_top(n: int = 30) -> list:
-    """Fetch top HackerNews stories via the official Firebase API."""
+    """Fetch top HackerNews stories via the official Firebase API.
+
+    Fetches go through the SSRF guard (audit 2026-12-03): the host is a
+    compile-time constant, but requests.get followed redirects with no
+    revalidation; the guard revalidates every hop.
+    """
     try:
-        r = requests.get(
+        from ssrf_guard import fetch_bytes
+
+        _status, _headers, body, _final = fetch_bytes(
             "https://hacker-news.firebaseio.com/v0/topstories.json",
-            timeout=10
+            timeout=10.0,
+            headers={"User-Agent": "VaraHarvester/1.0"},
         )
-        r.raise_for_status()
-        ids = r.json()[:n]
+        ids = json.loads(body.decode("utf-8", errors="replace"))[:n]
         stories = []
         for sid in ids:
             try:
-                sr = requests.get(
+                _s2, _h2, ibody, _f2 = fetch_bytes(
                     f"https://hacker-news.firebaseio.com/v0/item/{sid}.json",
-                    timeout=5,
+                    timeout=5.0,
+                    headers={"User-Agent": "VaraHarvester/1.0"},
                 )
-                sr.raise_for_status()
-                item = sr.json()
+                item = json.loads(ibody.decode("utf-8", errors="replace"))
                 if item and item.get("title"):
                     stories.append(item)
                 time.sleep(0.05)   # polite rate limiting
