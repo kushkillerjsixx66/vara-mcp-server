@@ -1,5 +1,25 @@
 [
   {
+    "scan_id": "91cb5fdb-3b50-4873-8007-1be31627bb65",
+    "scan_label": "apart-ti-salt-typhoon-2026-12-06",
+    "timestamp": "2026-12-06T18:06:52.095941",
+    "config_hash": "2653dd1bd65467d9",
+    "active_planes": [
+      "social",
+      "scientific",
+      "tech",
+      "adjacent_possible",
+      "economic",
+      "dark",
+      "geopolitical",
+      "persons"
+    ],
+    "signal_count": 63,
+    "all_signal_count": 635,
+    "null_result": false,
+    "file": "scan_91cb5fdb.json"
+  },
+  {
     "scan_id": "97eb91d8-157b-416a-8769-2d16186406a1",
     "scan_label": "mcp_20261205_1415",
     "timestamp": "2026-12-05T14:15:17.645008",
