@@ -51,10 +51,10 @@ def _call(name: str, arguments: dict[str, Any]) -> Any:
         "multi-timescale pipeline. This tool changes Vara runtime state."
     ),
     annotations=ToolAnnotations(
-        read_only_hint=False,
-        destructive_hint=False,
-        idempotent_hint=False,
-        open_world_hint=True,
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=False,
+        openWorldHint=True,
     ),
 )
 def vara_run_scan(
@@ -111,10 +111,10 @@ def vara_run_scan(
     title="List Vara scans",
     description="List historical Vara scan metadata from the local archive.",
     annotations=ToolAnnotations(
-        read_only_hint=True,
-        destructive_hint=False,
-        idempotent_hint=True,
-        open_world_hint=False,
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
     ),
 )
 def vara_list_scans(
@@ -130,10 +130,10 @@ def vara_list_scans(
     title="Get Vara scan",
     description="Retrieve a complete historical VaraScanReport by scan_id or short prefix.",
     annotations=ToolAnnotations(
-        read_only_hint=True,
-        destructive_hint=False,
-        idempotent_hint=True,
-        open_world_hint=False,
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
     ),
 )
 def vara_get_scan(
@@ -150,10 +150,10 @@ def vara_get_scan(
     title="Query Vara signals",
     description="Query the committed Vault corpus and optionally the current Veil hold.",
     annotations=ToolAnnotations(
-        read_only_hint=True,
-        destructive_hint=False,
-        idempotent_hint=True,
-        open_world_hint=False,
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
     ),
 )
 def vara_query_signals(
@@ -185,10 +185,10 @@ def vara_query_signals(
     title="Get Veil state",
     description="Inspect current Veil hold entries and trajectories.",
     annotations=ToolAnnotations(
-        read_only_hint=True,
-        destructive_hint=False,
-        idempotent_hint=True,
-        open_world_hint=False,
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
     ),
 )
 def vara_get_veil_state(
@@ -208,10 +208,10 @@ def vara_get_veil_state(
     title="Generate FIR",
     description="Generate an Operator-Tier or lightweight Field Intel Report from a scan_id.",
     annotations=ToolAnnotations(
-        read_only_hint=True,
-        destructive_hint=False,
-        idempotent_hint=True,
-        open_world_hint=False,
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
     ),
 )
 def vara_generate_fir(
