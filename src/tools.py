@@ -589,6 +589,14 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
     planes = ", ".join(report.get("active_planes") or [])
     signals = report.get("signals") or []
     null = report.get("null_result", False)
+    conformance = report.get("canonical_conformance") or {}
+    lineage_verified = conformance.get("lineage_verified") is True
+    promotion_eligible = (
+        conformance.get("promotion_allowed") is True and lineage_verified
+    )
+    promotion_status = (
+        "ELIGIBLE (NOT EXECUTED)" if promotion_eligible else "BLOCKED"
+    )
 
     lines = [
         f"FIELD INTEL REPORT  ·  SERIES {series}  ·  VARA:SCAN INTELLIGENCE LAYER",
@@ -604,6 +612,8 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         f"  Active planes: {planes}",
         f"  Signals returned: {len(signals)}  |  Null result: {null}",
         f"  Config hash: {report.get('config_hash')}",
+        f"  Caller-supplied lineage: {'VERIFIED' if lineage_verified else ('PRESENT / UNVERIFIED' if conformance.get('lineage_present') else 'MISSING')}",
+        f"  Promotion eligibility: {promotion_status}",
         "",
         "SECTION 02 — TARGET NODE DELTA REGISTRY",
         "  (Populate from high-novelty / entity signals in full implementation)",
