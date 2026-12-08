@@ -128,35 +128,38 @@ def _call(name: str, arguments: dict[str, Any]) -> Any:
     ),
 )
 def vara_run_scan(
-    keywords: Annotated[list[str], Field(max_length=100)] | None = None,
-    active_planes: list[
-        Literal[
-            "social",
-            "scientific",
-            "tech",
-            "adjacent_possible",
-            "economic",
-            "dark",
-            "geopolitical",
-            "persons",
-            "firecrawl",
+    keywords: Annotated[list[str], Field(max_length=100, description="Search keywords for the scan.")] | None = None,
+    active_planes: Annotated[
+        list[
+            Literal[
+                "social",
+                "scientific",
+                "tech",
+                "adjacent_possible",
+                "economic",
+                "dark",
+                "geopolitical",
+                "persons",
+                "firecrawl",
+            ]
         ]
-    ]
-    | None = None,
-    sweep_depth_hours: Annotated[int, Field(ge=1, le=720)] = 24,
-    scan_label: Annotated[str, Field(max_length=200)] | None = None,
-    enable_dual_track: bool = True,
-    high_novelty_floor: Annotated[float, Field(ge=0.0, le=1.0)] = 0.15,
-    weak_novelty_floor: Annotated[float, Field(ge=0.0, le=1.0)] = 0.05,
-    enable_multi_timescale: bool = True,
-    use_firecrawl: bool = False,
-    generate_fir: bool = False,
-    extra_rss_feeds: Annotated[list[str], Field(max_length=50)] | None = None,
-    extra_substacks: Annotated[list[str], Field(max_length=50)] | None = None,
-    target_entities: Annotated[list[str], Field(max_length=50)] | None = None,
-    identity: dict[str, Any] | None = None,
-    runtime_state: dict[str, Any] | None = None,
-    lineage: list[dict[str, Any]] | None = None,
+        | None,
+        Field(description="Planes (source categories) to search; omit to use the default set."),
+    ] = None,
+    sweep_depth_hours: Annotated[int, Field(ge=1, le=720, description="How far back to search, in hours (1-720).")] = 24,
+    scan_label: Annotated[str, Field(max_length=200, description="Short label for this scan, shown in scan listings.")] | None = None,
+    enable_dual_track: Annotated[bool, Field(description="Track weak and strong signals on separate tracks.")] = True,
+    high_novelty_floor: Annotated[float, Field(ge=0.0, le=1.0, description="Novelty score at or above which a signal passes as strong.")] = 0.15,
+    weak_novelty_floor: Annotated[float, Field(ge=0.0, le=1.0, description="Novelty score at or above which a signal is held in the Veil instead of discarded.")] = 0.05,
+    enable_multi_timescale: Annotated[bool, Field(description="Re-check signals across multiple timescales.")] = True,
+    use_firecrawl: Annotated[bool, Field(description="Use Firecrawl to fetch pages that need rendering.")] = False,
+    generate_fir: Annotated[bool, Field(description="Also generate a Field Intel Report from the scan.")] = False,
+    extra_rss_feeds: Annotated[list[str], Field(max_length=50, description="Extra RSS feed URLs to include in the scan (SSRF-guarded).")] | None = None,
+    extra_substacks: Annotated[list[str], Field(max_length=50, description="Extra Substack publications to include in the scan.")] | None = None,
+    target_entities: Annotated[list[str], Field(max_length=50, description="Named entities (people, organisations, projects) to track in the scan.")] | None = None,
+    identity: Annotated[dict[str, Any] | None, Field(description="Caller identity record, kept with the scan for lineage.")] = None,
+    runtime_state: Annotated[dict[str, Any] | None, Field(description="Runtime state to record with the scan.")] = None,
+    lineage: Annotated[list[dict[str, Any]] | None, Field(description="Prior lineage records to attach to the scan.")] = None,
 ) -> Any:
     arguments = {
         "keywords": keywords,
@@ -198,9 +201,9 @@ def vara_run_scan(
     ),
 )
 def vara_list_scans(
-    limit: Annotated[int, Field(ge=1, le=100)] = 20,
-    since: str | None = None,
-    label_contains: str | None = None,
+    limit: Annotated[int, Field(ge=1, le=100, description="Maximum number of scans to list.")] = 20,
+    since: Annotated[str | None, Field(description="Only scans from this date and time onward (ISO 8601).")] = None,
+    label_contains: Annotated[str | None, Field(description="Only scans whose label contains this text.")] = None,
 ) -> Any:
     arguments = {"limit": limit, "since": since, "label_contains": label_contains}
     return _call("vara_list_scans", {k: v for k, v in arguments.items() if v is not None})
@@ -220,8 +223,8 @@ def vara_list_scans(
     ),
 )
 def vara_get_scan(
-    scan_id: str,
-    include_signals: bool = True,
+    scan_id: Annotated[str, Field(description="Scan ID to retrieve; a unique prefix works too.")],
+    include_signals: Annotated[bool, Field(description="Include the signal bodies in the report.")] = True,
 ) -> Any:
     return _call(
         "vara_get_scan",
@@ -245,15 +248,15 @@ def vara_get_scan(
     ),
 )
 def vara_query_signals(
-    plane: str | None = None,
-    min_novelty: Annotated[float, Field(ge=0.0, le=1.0)] | None = None,
-    entity: str | None = None,
-    since: str | None = None,
-    until: str | None = None,
-    origin: Literal["passed", "veil_promoted", "any"] = "any",
-    canonized_only: bool = False,
-    include_veil_hold: bool = False,
-    limit: Annotated[int, Field(ge=1, le=200)] = 50,
+    plane: Annotated[str | None, Field(description="Only signals from this plane (source category).")] = None,
+    min_novelty: Annotated[float, Field(ge=0.0, le=1.0, description="Minimum novelty score a signal must have.")] | None = None,
+    entity: Annotated[str | None, Field(description="Only signals mentioning this entity.")] = None,
+    since: Annotated[str | None, Field(description="Only signals retrieved from this date and time onward (ISO 8601).")] = None,
+    until: Annotated[str | None, Field(description="Only signals retrieved up to this date and time (ISO 8601).")] = None,
+    origin: Annotated[Literal["passed", "veil_promoted", "any"], Field(description="Only signals with this origin: passed the gate, promoted from the Veil, or any.")] = "any",
+    canonized_only: Annotated[bool, Field(description="Only signals bound into the canonical vault.")] = False,
+    include_veil_hold: Annotated[bool, Field(description="Also include signals currently held in the Veil.")] = False,
+    limit: Annotated[int, Field(ge=1, le=200, description="Maximum number of signals to return.")] = 50,
 ) -> Any:
     arguments = {
         "plane": plane,
@@ -285,9 +288,9 @@ def vara_query_signals(
     ),
 )
 def vara_get_veil_state(
-    plane: str | None = None,
-    signal_id: str | None = None,
-    include_trajectories: bool = True,
+    plane: Annotated[str | None, Field(description="Only held signals from this plane (source category).")] = None,
+    signal_id: Annotated[str | None, Field(description="One held signal to show, by signal ID.")] = None,
+    include_trajectories: Annotated[bool, Field(description="Include each held signal's strengthening-or-fading trajectory.")] = True,
 ) -> Any:
     arguments = {
         "plane": plane,
@@ -315,11 +318,11 @@ def vara_get_veil_state(
     ),
 )
 def vara_generate_fir(
-    scan_id: str,
-    series: str | None = None,
-    baseline: str | None = None,
-    format: Literal["operator_tier", "lightweight", "free"] = "operator_tier",
-    next_cycle_hint: str | None = None,
+    scan_id: Annotated[str, Field(description="Scan ID to turn into a report.")],
+    series: Annotated[str | None, Field(description="Report series name (for example FIR-029).")] = None,
+    baseline: Annotated[str | None, Field(description="Baseline scan or report to compare against.")] = None,
+    format: Annotated[Literal["operator_tier", "lightweight", "free"], Field(description="Report format: full operator-tier report, short lightweight brief, or free observed-signals-only report.")] = "operator_tier",
+    next_cycle_hint: Annotated[str | None, Field(description="Hint for what the next scan cycle should watch.")] = None,
 ) -> Any:
     arguments = {
         "scan_id": scan_id,
@@ -528,6 +531,23 @@ def veil_state_resource() -> str:
     return _json.dumps(_tools_data.vara_get_veil_state({}), default=str)
 
 
+
+async def owners(request: Request):
+    """VerifyMCP ownership document, served at /.well-known/owners.json.
+
+    Per https://verifymcp.io/docs/build/owners-json — lists the account
+    addresses that own the servers on this host. Served as-is (plain JSON,
+    no auth) because a claim rests on evidence anyone can check.
+    """
+    return {
+        "$schema": "https://verifymcp.io/schemas/owners.json",
+        "owners": [
+            "kushkillerjsixx66@gmail.com",
+            "lattice.liminaljermo@gmail.com",
+        ],
+    }
+
+
 async def health(request: Request):
     """Return a lightweight health document from the parent FastAPI app."""
     from . import durable as _durable
@@ -660,6 +680,7 @@ app.add_middleware(
 # Health belongs to the parent app, not the mounted MCP sub-application.
 # This keeps the documented probe stable at /health, outside /api/mcp/.
 app.add_api_route("/health", health, methods=["GET"], include_in_schema=False)
+app.add_api_route("/.well-known/owners.json", owners, methods=["GET"], include_in_schema=False)
 
 # Mount at the slash form that the Streamable HTTP app matches as path "/".
 app.mount("/api/mcp/", mcp_http_app)
