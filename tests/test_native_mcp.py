@@ -23,10 +23,10 @@ def test_run_scan_is_not_read_only():
     run_scan = next(tool for tool in tools if tool.name == "vara_run_scan")
 
     assert run_scan.annotations is not None
-    assert run_scan.annotations.read_only_hint is False
-    assert run_scan.annotations.destructive_hint is False
-    assert run_scan.annotations.idempotent_hint is False
-    assert run_scan.annotations.open_world_hint is True
+    assert run_scan.annotations.readOnlyHint is False
+    assert run_scan.annotations.destructiveHint is False
+    assert run_scan.annotations.idempotentHint is False
+    assert run_scan.annotations.openWorldHint is True
 
 
 def test_read_tools_are_read_only():
@@ -41,10 +41,10 @@ def test_read_tools_are_read_only():
     }:
         tool = next(item for item in tools if item.name == name)
         assert tool.annotations is not None
-        assert tool.annotations.read_only_hint is True
-        assert tool.annotations.destructive_hint is False
-        assert tool.annotations.idempotent_hint is True
-        assert tool.annotations.open_world_hint is False
+        assert tool.annotations.readOnlyHint is True
+        assert tool.annotations.destructiveHint is False
+        assert tool.annotations.idempotentHint is True
+        assert tool.annotations.openWorldHint is False
 
 
 def test_native_mcp_endpoint_is_mounted():
