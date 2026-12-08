@@ -382,7 +382,13 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
     else:
         lineage_status = "PRESENT / UNVERIFIED"
     integrity_status = "VALID" if conformance.get("integrity_valid") else "INVALID"
-    promotion_status = "ELIGIBLE (NOT EXECUTED)" if conformance.get("promotion_allowed") else "BLOCKED"
+    # Legacy archived reports may predate lineage_verified. Missing verification is not proof.
+    promotion_status = (
+        "ELIGIBLE (NOT EXECUTED)"
+        if conformance.get("promotion_allowed") is True
+        and conformance.get("lineage_verified") is True
+        else "BLOCKED"
+    )
 
     lines = [
         f"FIELD INTEL REPORT  ·  SERIES {series}  ·  VARA:SCAN INTELLIGENCE LAYER",
