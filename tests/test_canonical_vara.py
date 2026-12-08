@@ -316,3 +316,48 @@ def test_malformed_lineage_entry_fails_closed_without_exception():
     assert valid is False
     assert errors == ["lineage[0] must be an object"]
     assert CanonicalVaraPromoter().should_promote(scan) is False
+
+
+
+def test_legacy_archived_report_cannot_claim_promotion_without_verification():
+    from src.tools import _render_fir_from_report
+
+    fir = _render_fir_from_report({
+        "scan_id": "legacy-12345678",
+        "canonical_conformance": {
+            "lineage_present": True,
+            "integrity_valid": True,
+            "promotion_allowed": True,
+            # Historical reports may omit lineage_verified entirely.
+        },
+    }, {})
+
+    assert "Caller-supplied lineage: PRESENT / UNVERIFIED" in fir
+    assert "Promotion eligibility: BLOCKED" in fir
+    assert "ELIGIBLE (NOT EXECUTED)" not in fir
+
+
+def test_fir_eligibility_requires_explicit_verified_lineage():
+    from src.tools import _render_fir_from_report
+
+    verified = _render_fir_from_report({
+        "scan_id": "verified-12345678",
+        "canonical_conformance": {
+            "lineage_present": True,
+            "lineage_verified": True,
+            "integrity_valid": True,
+            "promotion_allowed": True,
+        },
+    }, {})
+    unverified = _render_fir_from_report({
+        "scan_id": "unverified-12345678",
+        "canonical_conformance": {
+            "lineage_present": True,
+            "lineage_verified": False,
+            "integrity_valid": True,
+            "promotion_allowed": True,
+        },
+    }, {})
+
+    assert "Promotion eligibility: ELIGIBLE (NOT EXECUTED)" in verified
+    assert "Promotion eligibility: BLOCKED" in unverified
