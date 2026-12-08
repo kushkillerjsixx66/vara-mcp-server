@@ -26,7 +26,9 @@ def test_valid_lineage_allows_deterministic_promotion():
 
     assert valid is True
     assert errors == []
-    assert CanonicalVaraPromoter().should_promote(result) is True
+    # Structural validity is not trusted authority provenance.
+    assert result.lineage_verified is False
+    assert CanonicalVaraPromoter().should_promote(result) is False
 
 
 def test_lineage_is_preserved_exactly():
@@ -246,3 +248,64 @@ def test_public_mcp_never_claims_vault_promotion_execution():
     assert handoff["execution"]["executed"] is False
     assert handoff["execution"]["committed"] is False
     assert "promoted" not in handoff["status"]
+
+
+
+def test_operational_lineage_is_never_marked_verified_without_trusted_provider():
+    from src.canonical_vara import govern_operational_report
+
+    result = govern_operational_report(
+        {"signals": [{"signal_id": "s1", "content": "x"}]},
+        [{"seq": "001", "operator_id": "JRM-01", "role": "operator", "altitude": "A2"}],
+    )
+
+    conformance = result["canonical_conformance"]
+    assert conformance["lineage_present"] is True
+    assert conformance["lineage_verified"] is False
+    assert conformance["promotion_allowed"] is False
+    assert any("trusted canonical lineage verifier" in item for item in conformance["promotion_blockers"])
+    assert "promotion_handoff" not in conformance
+
+
+def test_promoter_requires_explicit_verified_lineage_flag():
+    from src.canonical_vara import CanonicalVaraScanResult
+
+    unverified = CanonicalVaraScanResult(
+        weak_signals=[{"key": "s1", "description": "signal", "evidence": "source"}],
+        trends=[],
+        anomalies=[],
+        unspecified=[],
+        lineage=[{"seq": "001", "operator_id": "JRM-01", "role": "operator", "altitude": "A2"}],
+    )
+    verified = CanonicalVaraScanResult(
+        weak_signals=[{"key": "s1", "description": "signal", "evidence": "source"}],
+        trends=[],
+        anomalies=[],
+        unspecified=[],
+        lineage=[{"seq": "001", "operator_id": "JRM-01", "role": "operator", "altitude": "A2"}],
+        lineage_verified=True,
+    )
+
+    assert CanonicalVaraPromoter().should_promote(unverified) is False
+    assert CanonicalVaraPromoter().should_promote(verified) is True
+
+
+def test_legacy_fir_without_lineage_verification_cannot_claim_eligibility():
+    from src.tools import _render_fir_from_report
+
+    fir = _render_fir_from_report(
+        {
+            "scan_id": "legacy-12345678",
+            "signals": [],
+            "canonical_conformance": {
+                "lineage_present": True,
+                "integrity_valid": True,
+                "promotion_allowed": True,
+                # Historical reports may omit lineage_verified.
+            },
+        },
+        {},
+    )
+
+    assert "Promotion eligibility: BLOCKED" in fir
+    assert "ELIGIBLE (NOT EXECUTED)" not in fir
