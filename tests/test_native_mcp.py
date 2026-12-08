@@ -48,7 +48,9 @@ def test_read_tools_are_read_only():
 
 
 def test_native_mcp_endpoint_is_mounted():
-    routes = {getattr(route, "path", None) for route in app.routes}
+    # The ASGI path-normalization wrapper delegates to the inner FastAPI app.
+    fastapi_app = getattr(app, "app", app)
+    routes = {getattr(route, "path", None) for route in fastapi_app.routes}
     assert "/api/mcp" in routes
 
 def test_tool_annotations_serialize_with_mcp_wire_field_names():
@@ -62,7 +64,7 @@ def test_tool_annotations_serialize_with_mcp_wire_field_names():
     }
 
     for tool in tools:
-        wire_tool = tool.model_dump(by_alias=True, exclude_none=True)
+        wire_tool = tool.model_dump(by_alias=True, mode="json", exclude_none=True)
         annotations = wire_tool.get("annotations")
 
         assert annotations is not None, f"{tool.name} has no wire annotations"
