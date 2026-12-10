@@ -14,6 +14,7 @@ from typing import Any, Optional
 from . import budget as budget_mod
 from . import config
 from . import durable
+from . import governance as governance_mod
 from . import lineage as lineage_mod
 from . import request_context
 from . import ssrf_guard
@@ -195,11 +196,19 @@ def vara_run_scan(arguments: dict) -> dict:
     if config.SCAN_BUDGET_ENABLED:
         resolved = budget_mod.resolve_tier(request_context.current_api_key())
         caller_id = budget_mod.caller_id_for(request_context.current_caller_ip())
+        budget_planes = list(planes)
+        if cfg_kwargs.get("use_firecrawl") and "firecrawl" not in budget_planes:
+            budget_planes.append("firecrawl")
         sweep, planes, budget_notices = budget_mod.apply_caps(
-            resolved["tier"], sweep, planes
+            resolved["tier"], sweep, budget_planes
         )
         cfg_kwargs["sweep_depth_hours"] = sweep
         cfg_kwargs["active_planes"] = planes
+        # Firecrawl is an acquisition plane for budget accounting too. If
+        # the tier cap drops it, do not let the separate toggle append it
+        # again downstream and bypass the plane limit.
+        if cfg_kwargs.get("use_firecrawl"):
+            cfg_kwargs["use_firecrawl"] = "firecrawl" in planes
         decision = budget_mod.reserve(resolved["tier"], resolved["key_id"], caller_id)
         if not decision["allowed"]:
             return _budget_exhausted_payload(resolved["tier"], decision)
@@ -281,6 +290,12 @@ def vara_run_scan(arguments: dict) -> dict:
     # disposition / content_hash), build all_signals + signal_lineage, then
     # govern — governance projects the signal lineage into canonical form.
     result = lineage_mod.enrich_report(result)
+    # Runtime governance stage (operator diagnosis 2026-12-10): evaluate
+    # every harvested signal against G1/G2/G3 in the runtime, before the
+    # canonical projection. Disposition records, governed clusters, and
+    # the attention-budget accounting travel with the report; the vendor
+    # routing disposition is preserved as provenance, not as the verdict.
+    result = governance_mod.govern_signals(result)
     result = govern_operational_report(result, lineage)
     if supervisor_identity and supervisor_runtime:
         veil = CanonicalVeilBoundaryAdapter()
@@ -317,6 +332,16 @@ def vara_run_scan(arguments: dict) -> dict:
                 budget_ctx["tier"], budget_ctx["key_id"], budget_ctx["caller_id"]
             ),
             "notices": budget_notices,
+        }
+    elif not config.SCAN_BUDGET_ENABLED:
+        # The gate can be disabled by configuration, but never silently
+        # (audit 2026-12-03): every ungated scan result says so.
+        result["scan_budget"] = {
+            "enabled": False,
+            "notices": [
+                "scan budget gate DISABLED by configuration "
+                "(VARA_SCAN_BUDGET_ENABLED=0); this scan was not budget-gated"
+            ],
         }
 
     if arguments.get("generate_fir"):
@@ -412,25 +437,43 @@ def vara_get_scan(arguments: dict) -> dict:
         return {"error": "scan_id is required"}
 
     include_signals = arguments.get("include_signals", True)
-    prefix = scan_id[:8]
 
-    candidates = list(config.OUTPUT_DIR.glob(f"scan_{prefix}*.json")) if config.OUTPUT_DIR.exists() else []
-    if not candidates and config.OUTPUT_DIR.exists():
-        for path in config.OUTPUT_DIR.glob("scan_*.json"):
+    # Verified resolution (audit 2026-12-03): a prefix is a search key,
+    # never a proof of identity. Every candidate's own scan_id is checked
+    # against the requested ID; an exact match wins; a unique prefix match
+    # resolves; multiple matches are an ambiguity error, never a silent
+    # first-hit return.
+    def _verified_local_matches() -> list[dict]:
+        matches: list[dict] = []
+        if not config.OUTPUT_DIR.exists():
+            return matches
+        prefix = scan_id[:8]
+        paths = list(config.OUTPUT_DIR.glob(f"scan_{prefix}*.json"))
+        if not paths:
+            paths = list(config.OUTPUT_DIR.glob("scan_*.json"))
+        for path in paths:
             try:
                 with open(path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                if data.get("scan_id", "").startswith(scan_id) or data.get("scan_id") == scan_id:
-                    candidates = [path]
-                    break
+                    loaded = json.load(f)
             except Exception:
                 continue
+            rid = str(loaded.get("scan_id") or "")
+            if rid == scan_id:
+                return [loaded]
+            if rid.startswith(scan_id):
+                matches.append(loaded)
+        return matches
 
-    data = None
-    if candidates:
-        with open(candidates[0], "r", encoding="utf-8") as f:
-            data = json.load(f)
-    else:
+    local_matches = _verified_local_matches()
+    if len(local_matches) > 1:
+        return {
+            "error": f"Ambiguous scan_id '{scan_id}': matches "
+                     f"{len(local_matches)} scans; supply the full ID",
+            "candidates": [str(m.get("scan_id")) for m in local_matches],
+        }
+
+    data = local_matches[0] if local_matches else None
+    if data is None:
         data = durable.fetch_durable_scan(scan_id)
         if data and data.get("scan_id"):
             # Cache into /tmp for subsequent local reads
@@ -441,6 +484,13 @@ def vara_get_scan(arguments: dict) -> dict:
                 pass
 
     if not data:
+        durable_ids = durable.find_durable_scan_ids(scan_id)
+        if len(durable_ids) > 1:
+            return {
+                "error": f"Ambiguous scan_id '{scan_id}': matches "
+                         f"{len(durable_ids)} archived scans; supply the full ID",
+                "candidates": durable_ids,
+            }
         return {
             "error": f"No scan found matching '{scan_id}'",
             "durable_enabled": durable.enabled(),
@@ -514,15 +564,22 @@ def vara_get_veil_state(arguments: dict) -> dict:
     plane = arguments.get("plane")
     signal_id = arguments.get("signal_id")
 
-    entries = list(hold.values()) if isinstance(hold, dict) else []
+    all_entries = list(hold.values()) if isinstance(hold, dict) else []
+    lifecycle_counts = {
+        "HELD": sum(1 for entry in all_entries if entry.get("status", "HELD") == "HELD"),
+        "PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "PROMOTED"),
+        "EXPIRED": sum(1 for entry in all_entries if entry.get("status") == "EXPIRED"),
+    }
+    entries = [entry for entry in all_entries if entry.get("status", "HELD") == "HELD"]
     if plane:
-        entries = [e for e in entries if (e.get("signal") or {}).get("plane") == plane]
+        entries = [entry for entry in entries if (entry.get("signal") or {}).get("plane") == plane]
     if signal_id:
-        entries = [e for e in entries if e.get("signal_id") == signal_id or e.get("source_id") == signal_id]
+        entries = [entry for entry in entries if entry.get("signal_id") == signal_id or entry.get("source_id") == signal_id]
 
     result = {
         "held_count": len(entries),
         "held_entries": entries[:100],
+        "lifecycle_counts": lifecycle_counts,
     }
     if arguments.get("include_trajectories", True):
         result["trajectories"] = trajectories
@@ -539,6 +596,14 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
     planes = ", ".join(report.get("active_planes") or [])
     signals = report.get("signals") or []
     null = report.get("null_result", False)
+    conformance = report.get("canonical_conformance") or {}
+    lineage_verified = conformance.get("lineage_verified") is True
+    promotion_eligible = (
+        conformance.get("promotion_allowed") is True and lineage_verified
+    )
+    promotion_status = (
+        "ELIGIBLE (NOT EXECUTED)" if promotion_eligible else "BLOCKED"
+    )
 
     lines = [
         f"FIELD INTEL REPORT  ·  SERIES {series}  ·  VARA:SCAN INTELLIGENCE LAYER",
@@ -554,6 +619,23 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         f"  Active planes: {planes}",
         f"  Signals returned: {len(signals)}  |  Null result: {null}",
         f"  Config hash: {report.get('config_hash')}",
+        f"  Caller-supplied lineage: {'VERIFIED' if lineage_verified else ('PRESENT / UNVERIFIED' if conformance.get('lineage_present') else 'MISSING')}",
+        f"  Promotion eligibility: {promotion_status}",
+    ]
+    governance = report.get("governance") or {}
+    if governance:
+        counts = governance.get("counts") or {}
+        budget = governance.get("attention_budget") or {}
+        lines += [
+            f"  Runtime governance ({governance.get('evaluator')}): "
+            f"PASS {counts.get('PASS', 0)} | DEFER {counts.get('DEFER', 0)} | "
+            f"SOFT_BLOCK {counts.get('SOFT_BLOCK', 0)} | BLOCK {counts.get('BLOCK', 0)}",
+            f"  Attention budget: {budget.get('charged')} charged of "
+            f"{budget.get('total')} ({budget.get('remaining')} remaining)",
+            f"  Governed clusters: {len(report.get('governed_clusters') or [])} "
+            "(PASS signals only; deferred/blocked held in named sets)",
+        ]
+    lines += [
         "",
         "SECTION 02 — TARGET NODE DELTA REGISTRY",
         "  (Populate from high-novelty / entity signals in full implementation)",
@@ -564,7 +646,8 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         title = (s.get("title") or s.get("content") or "")[:120]
         plane = s.get("plane", "?")
         nov = s.get("novelty_score", 0)
-        lines.append(f"  {i}. [{plane}] nov={nov:.3f}  {title}")
+        governed = s.get("governed_disposition") or "UNGOVERNED"
+        lines.append(f"  {i}. [{plane}] nov={nov:.3f} [{governed}]  {title}")
 
     lines += [
         "",
