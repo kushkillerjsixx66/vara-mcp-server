@@ -143,12 +143,29 @@ def _signal_to_weak(signal: dict[str, Any], index: int) -> dict[str, Any]:
         or signal.get("observation_id")
         or ""
     )
-    return {
+    weak = {
         "key": key,
         "description": description,
         "evidence": evidence,
         "canonical_domains": list(canonical_domains_for_plane(signal.get("plane"))),
     }
+    # Propagation carries the gate record: when the runtime governance
+    # stage evaluated this signal, its disposition and per-gate codes
+    # travel with the canonical projection. Absence is explicit —
+    # an ungoverned signal is marked, never silently promoted.
+    governance = signal.get("governance")
+    if isinstance(governance, dict):
+        weak["governed_disposition"] = signal.get("governed_disposition")
+        weak["gate_codes"] = {
+            gate: (record or {}).get("code")
+            for gate, record in (governance.get("gates") or {}).items()
+        }
+        weak["evaluator"] = governance.get("evaluator")
+    else:
+        weak["governed_disposition"] = None
+        weak["gate_codes"] = None
+        weak["evaluator"] = None
+    return weak
 
 
 def project_operational_report(
@@ -163,12 +180,22 @@ def project_operational_report(
             for index, signal in enumerate(signals)
             if isinstance(signal, dict)
         ],
+        # Trends are the governed clusters when the runtime governance
+        # stage ran (PASS signals only, sorted by disposition record).
+        # Vendor similarity clusters remain in the report for instrument
+        # comparison; they are not the output of record. Payloads from
+        # before the governance stage fall back to vendor clusters.
         trends=[
             {
                 "name": cluster.get("cluster_id") or f"cluster-{index}",
                 "signals": cluster.get("members") or cluster.get("signal_ids") or [],
+                "basis": cluster.get("basis") or "vendor_similarity",
             }
-            for index, cluster in enumerate(report.get("clusters") or [])
+            for index, cluster in enumerate(
+                report.get("governed_clusters")
+                if report.get("governed_clusters") is not None
+                else report.get("clusters") or []
+            )
             if isinstance(cluster, dict)
         ],
         anomalies=[],

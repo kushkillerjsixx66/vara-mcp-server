@@ -14,6 +14,7 @@ from typing import Any, Optional
 from . import budget as budget_mod
 from . import config
 from . import durable
+from . import governance as governance_mod
 from . import lineage as lineage_mod
 from . import request_context
 from . import ssrf_guard
@@ -289,6 +290,12 @@ def vara_run_scan(arguments: dict) -> dict:
     # disposition / content_hash), build all_signals + signal_lineage, then
     # govern — governance projects the signal lineage into canonical form.
     result = lineage_mod.enrich_report(result)
+    # Runtime governance stage (operator diagnosis 2026-12-10): evaluate
+    # every harvested signal against G1/G2/G3 in the runtime, before the
+    # canonical projection. Disposition records, governed clusters, and
+    # the attention-budget accounting travel with the report; the vendor
+    # routing disposition is preserved as provenance, not as the verdict.
+    result = governance_mod.govern_signals(result)
     result = govern_operational_report(result, lineage)
     if supervisor_identity and supervisor_runtime:
         veil = CanonicalVeilBoundaryAdapter()
@@ -614,6 +621,21 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         f"  Config hash: {report.get('config_hash')}",
         f"  Caller-supplied lineage: {'VERIFIED' if lineage_verified else ('PRESENT / UNVERIFIED' if conformance.get('lineage_present') else 'MISSING')}",
         f"  Promotion eligibility: {promotion_status}",
+    ]
+    governance = report.get("governance") or {}
+    if governance:
+        counts = governance.get("counts") or {}
+        budget = governance.get("attention_budget") or {}
+        lines += [
+            f"  Runtime governance ({governance.get('evaluator')}): "
+            f"PASS {counts.get('PASS', 0)} | DEFER {counts.get('DEFER', 0)} | "
+            f"SOFT_BLOCK {counts.get('SOFT_BLOCK', 0)} | BLOCK {counts.get('BLOCK', 0)}",
+            f"  Attention budget: {budget.get('charged')} charged of "
+            f"{budget.get('total')} ({budget.get('remaining')} remaining)",
+            f"  Governed clusters: {len(report.get('governed_clusters') or [])} "
+            "(PASS signals only; deferred/blocked held in named sets)",
+        ]
+    lines += [
         "",
         "SECTION 02 — TARGET NODE DELTA REGISTRY",
         "  (Populate from high-novelty / entity signals in full implementation)",
@@ -624,7 +646,8 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         title = (s.get("title") or s.get("content") or "")[:120]
         plane = s.get("plane", "?")
         nov = s.get("novelty_score", 0)
-        lines.append(f"  {i}. [{plane}] nov={nov:.3f}  {title}")
+        governed = s.get("governed_disposition") or "UNGOVERNED"
+        lines.append(f"  {i}. [{plane}] nov={nov:.3f} [{governed}]  {title}")
 
     lines += [
         "",
