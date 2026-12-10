@@ -88,11 +88,12 @@ def test_weak_but_grounded_signal_is_preserved():
 
 
 def test_attention_budget_exhaustion_defers_deterministically():
-    # 30 standard-band signals at cost 0.25 = 7.5; add 10 high-band at
-    # 0.5 = 5.0. Total demand 12.5 > 10.0 budget. High band charges
-    # first (novelty order), so the tail of the standard band defers.
-    signals = [signal(f"h{i:02d}", novelty_score=0.9) for i in range(10)]
-    signals += [signal(f"s{i:02d}", novelty_score=0.3) for i in range(30)]
+    # Cost schedule (operator-calibrated 2026-12-10): high 0.1,
+    # standard 0.05. 50 high = 5.0; 150 standard = 7.5. Total demand
+    # 12.5 > 10.0 budget. High band charges first (novelty order), so
+    # the tail of the standard band defers.
+    signals = [signal(f"h{i:03d}", novelty_score=0.9) for i in range(50)]
+    signals += [signal(f"s{i:03d}", novelty_score=0.3) for i in range(150)]
     report = govern_signals(report_with(signals))
     budget = report["governance"]["attention_budget"]
     assert budget["charged"] <= ATTENTION_BUDGET
@@ -104,13 +105,13 @@ def test_attention_budget_exhaustion_defers_deterministically():
     assert all(d.startswith("s") for d in deferred)
     # Nothing vanished: every signal is accounted for exactly once.
     counts = report["governance"]["counts"]
-    assert sum(counts.values()) == 40
+    assert sum(counts.values()) == 200
 
 
 def test_plane_bind_floor_charges_first():
     # One weak plane-bind-floor signal among a flood of high-novelty
     # signals: the guarantee is honored by charge priority.
-    signals = [signal(f"h{i:02d}", novelty_score=0.9) for i in range(30)]
+    signals = [signal(f"h{i:03d}", novelty_score=0.9) for i in range(150)]
     signals.append(signal("floor", novelty_score=0.02, plane_bind_floor=True))
     report = govern_signals(report_with(signals))
     floor = [s for s in report["all_signals"] if s["signal_id"] == "floor"][0]

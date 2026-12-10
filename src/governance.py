@@ -55,7 +55,12 @@ ATTENTION_BUDGET = 10.0
 
 # Novelty band -> attention cost. Bands mirror the sentinel's tracks:
 # high (>= 0.5), standard (>= 0.15, the sentinel G1 threshold), weak.
-_COST_BANDS = ((0.5, 0.5), (0.15, 0.25), (0.0, 0.1))
+# Cost schedule calibrated by operator ruling 2026-12-10 to
+# sentinel-scale throughput: the 10.0 budget admits ~100 high /
+# ~200 standard / ~500 weak signals per scan, comparable to the
+# vendor sentinel's count caps (100 high + 50 weak), with DEFER —
+# not prune — carrying the remainder to the next cycle.
+_COST_BANDS = ((0.5, 0.1), (0.15, 0.05), (0.0, 0.02))
 
 # Allegation markers for G3 committing-class detection. Deliberately
 # small and lexical: the gate flags for operator confirmation, it
