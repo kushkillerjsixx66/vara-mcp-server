@@ -1,5 +1,24 @@
 [
   {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "scan_label": "fir-030-cycle-2026-12-11",
+    "timestamp": "2026-12-11T18:01:54.789952",
+    "config_hash": "8729d9490ee9f8b6",
+    "active_planes": [
+      "tech",
+      "scientific",
+      "social",
+      "economic",
+      "geopolitical",
+      "dark",
+      "adjacent_possible"
+    ],
+    "signal_count": 135,
+    "all_signal_count": 1473,
+    "null_result": false,
+    "file": "scan_d2b59d11.json"
+  },
+  {
     "scan_id": "91cb5fdb-3b50-4873-8007-1be31627bb65",
     "scan_label": "apart-ti-salt-typhoon-2026-12-06",
     "timestamp": "2026-12-06T18:06:52.095941",
