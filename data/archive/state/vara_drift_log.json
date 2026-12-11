@@ -19852,5 +19852,4451 @@
     "z_score": 0.0,
     "spike": false,
     "timestamp": "2026-12-06T18:07:22.254075"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:684a46931fd166d9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012515"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d7289284c7cb7d6e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013397"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:1fc1faa95641164b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012526"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:1a5164449b7186ee",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013298"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e44bc816a404d7e6",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012536"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:800591c2a0f26969",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012541"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3d843080803566fd",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012546"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5c98eb4c650d470a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012551"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:50110ecdf4ca45ee",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012556"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:dd2ad92f7266f715",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013597"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:fa032cb62db22cdc",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012566"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:07b0f223a9703b88",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013451"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3ac572e7447c9726",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012576"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:f225c6b512b307e2",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013464"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a450f2b83de98230",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013615"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8390b84374aa2478",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012593"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:720501a597006122",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012599"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3b96936611f495db",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012610"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a374544c07c80c83",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012615"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0d8627e298343708",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012620"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:9e9f7c34fcfff80d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012625"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:4f7d98862eac1029",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012630"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:1ea1c4ad760c6282",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012635"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d39e6f1550ec871a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012640"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ec7e6f2c15afecc1",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012646"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:92e507b1108cf4e8",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012653"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:43967732341d0a38",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012658"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:b554bedf41cbcda5",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012663"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0b5ca2b6c8810817",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012668"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e54d2bad9cfa2bba",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012673"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:54a4d03767e278cb",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012678"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:30c1817a0897af47",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012683"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5baa58818b7d83f9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012688"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e248c5c9ea140b4c",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012693"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:945ef4f921f5e728",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012698"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:46ca7e1bda9395ec",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012724"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:207820f1ea16f7b9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012729"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:515db9194b9a8545",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012734"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c57c0cd285dc5bf3",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012739"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:bc58f13d9805da1b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012745"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:316a18332f837e16",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012750"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:1586d452669d3979",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012755"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a3d6ff748946a178",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012760"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e7805c8761e3a5af",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012765"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0eb7833176129666",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012770"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e03ebc2aa8791ebb",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012775"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:84751256d9ad1396",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012780"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:efb01c5d3ebdee27",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012785"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:4546529ebc520c1f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012790"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:dc6d8066bf673de0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012795"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:826589f25c57e212",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012800"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:2feb325b0790a040",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012805"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:4bcfd11c180a6bbd",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012810"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:6f5d58e51575776d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012815"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c303f48e474a8e1a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012823"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:46bba3a042eaeb3e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012828"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5dfb5a0f93b63796",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012833"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:cabfe2dc8362d8e0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012838"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a9fd8ec0cf6619a1",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012843"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e67469181aa1d10b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012848"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:16a5e9a33631d4e8",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012853"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8807ac3dc4f401ca",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012858"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d06dd5a6aad2b3d7",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012863"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:864aa768efaf5a7c",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012869"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:1b9274557097bb04",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012874"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:94b2f458fa139308",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012879"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c9f31094755e8b44",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012884"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5fba08c31134e89b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012889"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0daa946abfe49170",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012894"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:08d4bf1f8b013c7a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012899"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:fb44ea63a2fad11a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012904"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:35373b45437258d3",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012914"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:9abbe3122b6734af",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012919"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:848713e12375557d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012925"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:94bbdbd30e6a5326",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012932"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:fbf0876e143f8e5f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012937"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c0924e1a7370866f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012942"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:77450fea3a89461b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012947"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a74de511b41feb40",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012952"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c32a66a618cce6da",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012957"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d7c822ab314baf8e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012964"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:bf1c23fdb2c5f540",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012969"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0a6c6096c3e2f2c8",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012974"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c6df7c78d17df8fd",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012979"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:f06a5509b710c8c0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012985"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:7aaa051fba53470a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012990"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:69bdeaf3c7b31a1d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.012995"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d5a7af02fb8eadd7",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013000"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:b03f149da29609c0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013007"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:092f49c48ad32fb0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013012"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:dd330d8a82a3cc8f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013017"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:cc292800c996b70d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013022"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e50f15adab07009a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013027"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8bda0cc5a6368367",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013034"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:6910bbbb3d9d4b5d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013039"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:6cd7e263eadc2e3f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013044"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8b04c492550d9529",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013049"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:56feddb2858f85e9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013054"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a9a9b5d449f8c686",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013059"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e672e6ba3be8aa43",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013064"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5891076ea801db86",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013069"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:6d1ccd41d4f6c174",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013074"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:09119fa3cb5c3598",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013079"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e8c94f33fd3c4c57",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013085"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:bc427f6565f2b712",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013090"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0e6e28dd8d729a3e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013095"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:12f6ca4741da837d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013100"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:27afb14928921f11",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013105"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8a69ba7d6e96674e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013110"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c68a793d4c692059",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013115"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:b3933364a7cb5a43",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013120"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3cfb5ab4005255b9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013125"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:382c65910e655f3d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013130"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:12c8c31e9653d9c7",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013137"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:cdef243ccdbfadcc",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013142"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0451e5aa014eece9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013147"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:67502772f3389efd",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013155"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:f21292e24118d73d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013160"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:80c9494ab390dc59",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013165"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:f22903af6dabbba9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013170"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8adaaf21f762932f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013175"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c945e3797e0ad3cd",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013181"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ca0595fe6b98c051",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013185"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:7839811a3c18b1a9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013190"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d04ca21ea78b54dd",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013196"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ba240defb19ff74b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013201"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:9ec92551c446feca",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013206"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:fb8a58c3c440a113",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013211"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:fc08e706c0c3b85c",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013216"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a86a580acbc4c45b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013224"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:85661fb74e9b624a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013229"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:320af8e081a23f31",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013234"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3051be90b7c89c4b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013241"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:0a84d695ee476d15",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013246"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ab051ff1c185ef17",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013252"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:2bec022bd8690970",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013257"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:02dd57c8e177efa9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013262"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:1a68a5a6c9b5aa16",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013267"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d5c9e056a952cd32",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013273"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:8a9d8f8a30c69717",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013278"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:72ed7e393518bce5",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013282"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:f2785dafbcbde118",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013287"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:64e70c2329891e61",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013293"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5b40cd05a611c622",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013305"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:2ae8d281d4438dbc",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013311"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:74eccf753465f424",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013316"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:4374a17b4ab0eb44",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013321"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3f29186185e53485",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013326"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ec6657b5ca283726",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013331"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d244fef2d7bc4873",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013336"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:a9c174ea21f07f34",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013341"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c4011512c6b14b24",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013350"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e0e389aace9ee9c4",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013356"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:2309da9f6ec677a5",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013361"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d4622e56d82edae2",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013366"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:08ccd53023df959e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013372"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:6335a240bc7a32b0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013377"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:88e6ee30b4ec0ab3",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013382"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e94d6e8a6b72648a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013387"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:09f2b77c3b13c87f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013392"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:67b4e96249467653",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013412"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:cfeb3167e14420a8",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013417"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:358108310ec8fdfb",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013423"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:460cfd47110fcbdb",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013429"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ba8d4e5a9669a6b5",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013435"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c759af2cbbfc85b0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013441"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e2249700e7beb35d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013446"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:155c32dc2803fdf8",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013456"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:dbd5658909aa88ab",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013469"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:86c3fbf0e2de5a9f",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013474"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:19d34f27999e7ef7",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013480"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:5ca6b0d8e115a352",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013485"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:71bb907205799fbc",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013491"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:fb506bb99349997b",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013496"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:3e7e858020167544",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013501"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:600e1ace148f2540",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013506"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ae4d0d3b875f3a1e",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013511"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:191b7cf0b46a1c01",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013516"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:f54312f138db7571",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013521"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:72018b086002ecc8",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013566"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:98d35c9e525a9962",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013572"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:b316700c0c7e2ccc",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013577"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:e1e3e89edcd21234",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013582"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:cc3d3bc2a9cad385",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013587"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c632922150fa4fbc",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013592"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:d56ac379b529a3a9",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013602"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:ca200b09ef12bce0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013610"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:932c03972a36c303",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013620"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:27063f4e132acd0a",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013626"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:7399378b9d5ee6a0",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013631"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:864de88bdb1cd57d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013636"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:df006fa84b38355d",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013641"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "scientific",
+    "source_id": "src:c1fad15a7756d186",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013652"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:5bf49ab1e1376a06",
+    "raw_velocity": 0.9879,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013659"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:87d2325e037a0d4e",
+    "raw_velocity": 0.8495,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013665"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:7f699cc780664e89",
+    "raw_velocity": 0.72,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013671"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:9712e02ba333b098",
+    "raw_velocity": 0.72,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013676"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:bc0bebd088118331",
+    "raw_velocity": 0.0206,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013681"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:2e1bd33611d9da25",
+    "raw_velocity": 0.9977,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013687"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:80f1e33f2d26f559",
+    "raw_velocity": 0.9896,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013692"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:04444d9e763b8531",
+    "raw_velocity": 0.984,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013697"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:1ea76c0765c631a5",
+    "raw_velocity": 0.8387,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013702"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:513ae14ae220b520",
+    "raw_velocity": 0.548,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013711"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:015d2e34da971aef",
+    "raw_velocity": 0.5365,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013716"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a7e683210d5af01f",
+    "raw_velocity": 0.4281,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013723"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:b82f31dd4c572c96",
+    "raw_velocity": 0.4233,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013729"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:27a10e3e19df2f57",
+    "raw_velocity": 0.9986,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013734"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:b294f9125202183f",
+    "raw_velocity": 0.8902,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013739"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:b081d41ffb25a31d",
+    "raw_velocity": 0.9136,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013744"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a50e1e3157808d46",
+    "raw_velocity": 0.9962,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013750"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:074110ecb7a7c1a6",
+    "raw_velocity": 0.987,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013757"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:46762c6cc4090a4f",
+    "raw_velocity": 0.8829,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013762"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:7b4e58a3b5770b41",
+    "raw_velocity": 0.9423,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013767"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ea346fa92604affd",
+    "raw_velocity": 0.9919,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013773"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:94a30fad5294eeaa",
+    "raw_velocity": 0.9916,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013778"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:5157498f3ae3f000",
+    "raw_velocity": 0.9911,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013784"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:23999fd1f192f657",
+    "raw_velocity": 0.9908,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013789"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:08694760d09a0e6c",
+    "raw_velocity": 0.9905,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013794"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:c03e275a151a581f",
+    "raw_velocity": 0.9714,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013799"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:5ca3d373190e9802",
+    "raw_velocity": 0.9897,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013804"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:d883d26319a825de",
+    "raw_velocity": 0.9876,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013810"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ebb399ef83fa18b8",
+    "raw_velocity": 0.9313,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013815"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:7903d19dbee457f9",
+    "raw_velocity": 0.9473,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013820"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:29bf0c744b3b6e03",
+    "raw_velocity": 0.8871,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013825"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:5d65fa1444f6f6f4",
+    "raw_velocity": 0.9839,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013832"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:096ef246bfaed707",
+    "raw_velocity": 0.983,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013838"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a3795bd6546eed45",
+    "raw_velocity": 0.9507,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013843"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:e2665e0338dc1329",
+    "raw_velocity": 0.9733,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013848"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:cb01b10511c32e61",
+    "raw_velocity": 0.9871,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013854"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:9c103e7a6f732a73",
+    "raw_velocity": 0.9555,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013859"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:1a64bc0bd9cd750d",
+    "raw_velocity": 0.964,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013864"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:242531120e962445",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013869"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:93389b3bd1ca1e9d",
+    "raw_velocity": 0.9902,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013874"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:10f3c852abd06354",
+    "raw_velocity": 0.9224,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013879"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:425605229e9c13c6",
+    "raw_velocity": 0.9957,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013884"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:56de86c6fd14c9da",
+    "raw_velocity": 0.9765,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013890"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ac9491d55fb42fbd",
+    "raw_velocity": 0.988,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013895"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:66b1559dc7f28fb3",
+    "raw_velocity": 0.9226,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013900"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:0cd230e18e537bb0",
+    "raw_velocity": 0.9802,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013905"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:0f100979fbd7eb74",
+    "raw_velocity": 0.978,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013910"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:b7359d4d58f0317c",
+    "raw_velocity": 0.9731,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013915"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:253c805622c15738",
+    "raw_velocity": 0.9669,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013920"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:d0ef09504769c9b6",
+    "raw_velocity": 0.9661,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013925"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:e04931190c9b6f5d",
+    "raw_velocity": 0.9658,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013932"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:aa13435e20ce6d58",
+    "raw_velocity": 0.9636,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013938"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:2badfc342e4e20fb",
+    "raw_velocity": 0.9569,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013943"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:8070e8067d5aee24",
+    "raw_velocity": 0.9542,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013948"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:4691ea5d0933c61c",
+    "raw_velocity": 0.9459,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013954"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a9a4ba021098a884",
+    "raw_velocity": 0.9366,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013959"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ed01a3c010bf1f21",
+    "raw_velocity": 0.9365,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013964"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:8b661c33b2ddcaa3",
+    "raw_velocity": 0.934,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013969"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:69900724668d130d",
+    "raw_velocity": 0.9333,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013974"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ea04c42cf6fd72be",
+    "raw_velocity": 0.9311,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013979"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:d25a89ece876dd9f",
+    "raw_velocity": 0.9307,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013984"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:7a36f865066d7b9b",
+    "raw_velocity": 0.9305,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013990"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:696ea15bb7a235a5",
+    "raw_velocity": 0.9289,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.013995"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:889b53f29823fa07",
+    "raw_velocity": 0.9286,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014000"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:8d3654e6e445b5d9",
+    "raw_velocity": 0.9216,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014005"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:e84f3d8677fd202d",
+    "raw_velocity": 0.9199,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014010"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:6deb2b9639e1938c",
+    "raw_velocity": 0.9152,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014015"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a418d93a94f57334",
+    "raw_velocity": 0.9146,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014020"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:505c19e90b8cc422",
+    "raw_velocity": 0.9134,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014025"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:6af1d4c535a3acb2",
+    "raw_velocity": 0.9128,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014030"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:64f7b4f92809a9a9",
+    "raw_velocity": 0.911,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014049"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ecb70dbc8e4df093",
+    "raw_velocity": 0.9076,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014054"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:0a7ccb6ec2ace322",
+    "raw_velocity": 0.9032,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014059"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a8637825554ad747",
+    "raw_velocity": 0.9021,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014070"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:9e8a11d9bda90618",
+    "raw_velocity": 0.8967,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014075"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:1df5b41fc9699567",
+    "raw_velocity": 0.8546,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014080"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:b680ec266dbf0967",
+    "raw_velocity": 0.8536,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014085"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:f0b3018deac74671",
+    "raw_velocity": 0.8453,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014090"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:e5fc33a496b07d77",
+    "raw_velocity": 0.8427,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014095"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:f146644fd59e1912",
+    "raw_velocity": 0.8424,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014100"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:df24df31ce99fa8b",
+    "raw_velocity": 0.8416,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014106"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:ce9ba9995b4fce95",
+    "raw_velocity": 0.8306,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014117"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:8ae0aa686294bb2e",
+    "raw_velocity": 0.829,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014122"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:84a67feddcdee855",
+    "raw_velocity": 0.824,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014127"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:b7a98a74909dfc16",
+    "raw_velocity": 0.8238,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014132"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:987659b2971af6b4",
+    "raw_velocity": 0.823,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014137"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:1df2925a488ca33b",
+    "raw_velocity": 0.8215,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014143"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:8a47d345dbfb6338",
+    "raw_velocity": 0.8163,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014148"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:3e9d6953ca138474",
+    "raw_velocity": 0.8116,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014153"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:40f8bd52dd233ac8",
+    "raw_velocity": 0.8096,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014164"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:a19ef382dadb0813",
+    "raw_velocity": 0.8024,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014170"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:084c36a71c60a0a1",
+    "raw_velocity": 0.7993,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014175"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:3d7fa32ededf72ad",
+    "raw_velocity": 0.796,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014180"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:f492f6356fcdc61c",
+    "raw_velocity": 0.7946,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014186"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "economic",
+    "source_id": "src:19cbc9d7f251970b",
+    "raw_velocity": 0.7876,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.014191"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:4af338ab86e1b6ad",
+    "raw_velocity": 0.9782,
+    "z_score": 1.1322,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.023626"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:83cf6188b0335885",
+    "raw_velocity": 0.9621,
+    "z_score": 1.0855,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.023866"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:ff54753103b304dc",
+    "raw_velocity": 0.9405,
+    "z_score": 1.0229,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.024082"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:1f09c8543f758dab",
+    "raw_velocity": 0.9941,
+    "z_score": 1.1782,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.024291"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:b245ba283776a584",
+    "raw_velocity": 0.983,
+    "z_score": 1.1461,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.024499"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:473a5ff8520aa597",
+    "raw_velocity": 0.9673,
+    "z_score": 1.1006,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.024703"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:70ad4ff39eefcfc7",
+    "raw_velocity": 0.8968,
+    "z_score": 0.8963,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.024906"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0077c891f304fed4",
+    "raw_velocity": 0.857,
+    "z_score": 0.7809,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.025107"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:5c61d59c28b74bd7",
+    "raw_velocity": 0.8753,
+    "z_score": 0.834,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.025333"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:21d2b559c84e1781",
+    "raw_velocity": 0.8909,
+    "z_score": 0.8792,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.025551"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:328d4890bbd4b193",
+    "raw_velocity": 0.883,
+    "z_score": 0.8563,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.025754"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:fe65166ddda94445",
+    "raw_velocity": 0.9597,
+    "z_score": 1.0785,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.025958"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:cf3d0db53c3f2655",
+    "raw_velocity": 0.9922,
+    "z_score": 1.1727,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.026161"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:30e672db7a821ebd",
+    "raw_velocity": 0.9507,
+    "z_score": 1.0525,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.026364"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:80405bd8b034c262",
+    "raw_velocity": 0.9461,
+    "z_score": 1.0391,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.026565"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:04c1f3b967783dea",
+    "raw_velocity": 0.882,
+    "z_score": 0.8534,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.026765"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:507fa6576385dd0d",
+    "raw_velocity": 0.8983,
+    "z_score": 0.9006,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.027011"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f9bf8fbc43b75a56",
+    "raw_velocity": 0.8628,
+    "z_score": 0.7977,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.027216"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:91b396db338d9191",
+    "raw_velocity": 0.9286,
+    "z_score": 0.9884,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.027418"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0de75750e17fb08a",
+    "raw_velocity": 0.8938,
+    "z_score": 0.8876,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.027627"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a7afefc3e4262474",
+    "raw_velocity": 0.9814,
+    "z_score": 1.1414,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.027828"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:b86e294bf94d2951",
+    "raw_velocity": 0.9932,
+    "z_score": 1.1756,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.028028"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:19b61377cd7a3c29",
+    "raw_velocity": 0.9208,
+    "z_score": 0.9658,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.028228"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a8bd6a974becc93e",
+    "raw_velocity": 0.8785,
+    "z_score": 0.8432,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.028427"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:7852066000b07317",
+    "raw_velocity": 0.9221,
+    "z_score": 0.9696,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.028625"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:3b8040906e29d726",
+    "raw_velocity": 0.9989,
+    "z_score": 1.1921,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.028851"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:46069c40e7b2799a",
+    "raw_velocity": 0.9983,
+    "z_score": 1.1904,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.029059"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f4f0a1c8e34a7cef",
+    "raw_velocity": 0.9967,
+    "z_score": 1.1858,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.029271"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:e51e7a62f154b86f",
+    "raw_velocity": 0.996,
+    "z_score": 1.1837,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.029484"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0b696d85dee1bc49",
+    "raw_velocity": 0.9959,
+    "z_score": 1.1834,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.029686"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6cbc78ce7b7a531e",
+    "raw_velocity": 0.9958,
+    "z_score": 1.1832,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.029887"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:4d6a703a5568c6fe",
+    "raw_velocity": 0.9954,
+    "z_score": 1.182,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.030086"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a69f0b45cf09911e",
+    "raw_velocity": 0.9938,
+    "z_score": 1.1774,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.030286"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:465f6ec95aa9df82",
+    "raw_velocity": 0.9936,
+    "z_score": 1.1768,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.030512"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d28202695ffa75a9",
+    "raw_velocity": 0.9933,
+    "z_score": 1.1759,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.030716"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a2671e5ebf58a8c1",
+    "raw_velocity": 0.9901,
+    "z_score": 1.1666,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.030916"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:8c5624aeb511bed1",
+    "raw_velocity": 0.9848,
+    "z_score": 1.1513,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.031141"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:ebef52787b48ca23",
+    "raw_velocity": 0.9822,
+    "z_score": 1.1437,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.031344"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:17f3d926772b6a90",
+    "raw_velocity": 0.9822,
+    "z_score": 1.1437,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.031544"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:8eb82d0bfd4913c6",
+    "raw_velocity": 0.9815,
+    "z_score": 1.1417,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.031743"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:494facd8f16bee2b",
+    "raw_velocity": 0.9806,
+    "z_score": 1.1391,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.031943"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:05af7dda51cfd7c4",
+    "raw_velocity": 0.9787,
+    "z_score": 1.1336,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.032142"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:84249a310ba1d507",
+    "raw_velocity": 0.9763,
+    "z_score": 1.1267,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.032363"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:de8d7e23e9f14c1a",
+    "raw_velocity": 0.9762,
+    "z_score": 1.1264,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.032565"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:564f647f986c524f",
+    "raw_velocity": 0.9757,
+    "z_score": 1.1249,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.032764"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a3aeb868abec3586",
+    "raw_velocity": 0.9755,
+    "z_score": 1.1243,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.032962"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:9f25ef7b49fee969",
+    "raw_velocity": 0.9752,
+    "z_score": 1.1235,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.033161"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:1c18b0c1f7a42d7d",
+    "raw_velocity": 0.9725,
+    "z_score": 1.1156,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.033361"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f9839971a6405297",
+    "raw_velocity": 0.97,
+    "z_score": 1.1084,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.033568"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:186e8e794143c42f",
+    "raw_velocity": 0.9698,
+    "z_score": 1.1078,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.033767"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:adcde6ba49743801",
+    "raw_velocity": 0.9934,
+    "z_score": 1.1762,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.033965"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:7d58f65043188813",
+    "raw_velocity": 0.993,
+    "z_score": 1.175,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.034182"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0fe6c385dabed7b1",
+    "raw_velocity": 0.9919,
+    "z_score": 1.1719,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.034383"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:7f46cb1ffcf7b003",
+    "raw_velocity": 0.9875,
+    "z_score": 1.1591,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.034584"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:fd464d4daf01f98a",
+    "raw_velocity": 0.9814,
+    "z_score": 1.1414,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.034783"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:4924a28ff78f5e47",
+    "raw_velocity": 0.9785,
+    "z_score": 1.133,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.034999"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6833b8d76482e932",
+    "raw_velocity": 0.9763,
+    "z_score": 1.1267,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.035200"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:b994aff6181c3c9b",
+    "raw_velocity": 0.9757,
+    "z_score": 1.1249,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.035401"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:8f545d1568431c1d",
+    "raw_velocity": 0.9737,
+    "z_score": 1.1191,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.035602"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:9d9180775c799479",
+    "raw_velocity": 0.9729,
+    "z_score": 1.1168,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.035801"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:4e180bf8be25c439",
+    "raw_velocity": 0.9707,
+    "z_score": 1.1104,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.036020"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:5dbc905d3266f0cc",
+    "raw_velocity": 0.9695,
+    "z_score": 1.1069,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.036413"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a03af277b547d068",
+    "raw_velocity": 0.9605,
+    "z_score": 1.0809,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.036680"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0fbd126d9de13d96",
+    "raw_velocity": 0.9575,
+    "z_score": 1.0722,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.036886"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f00366562313c04e",
+    "raw_velocity": 0.9554,
+    "z_score": 1.0661,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.037120"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a7a7b479531b34dd",
+    "raw_velocity": 0.953,
+    "z_score": 1.0591,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.037332"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:01fac005b10db3f3",
+    "raw_velocity": 0.9503,
+    "z_score": 1.0513,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.037546"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:7ad6a24e498c2859",
+    "raw_velocity": 0.9485,
+    "z_score": 1.0461,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.037771"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:5479edca2b72b8bf",
+    "raw_velocity": 0.948,
+    "z_score": 1.0446,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.037974"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d5e183b37585e922",
+    "raw_velocity": 0.9396,
+    "z_score": 1.0203,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.038174"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d2c1f6e1a377b9cb",
+    "raw_velocity": 0.934,
+    "z_score": 1.0041,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.038376"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:24324c1aee29d753",
+    "raw_velocity": 0.9165,
+    "z_score": 0.9534,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.038576"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:abe74c9fd7af7335",
+    "raw_velocity": 0.8401,
+    "z_score": 0.732,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.038774"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:50880de53931941f",
+    "raw_velocity": 0.8312,
+    "z_score": 0.7062,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.038974"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6ac0852f4ff9b9ce",
+    "raw_velocity": 0.8235,
+    "z_score": 0.6839,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.039203"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:c7a186c4c17a2d5e",
+    "raw_velocity": 0.8118,
+    "z_score": 0.65,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.039404"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6e04934faf73b259",
+    "raw_velocity": 0.8073,
+    "z_score": 0.6369,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.039606"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:9f9fb66ef9c080b2",
+    "raw_velocity": 0.801,
+    "z_score": 0.6187,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.039806"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:2dcc199928ded9e8",
+    "raw_velocity": 0.7841,
+    "z_score": 0.5697,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.040004"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:bbc87b2d79d0ac29",
+    "raw_velocity": 0.714,
+    "z_score": 0.3666,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.040208"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:019aab2941c6b5eb",
+    "raw_velocity": 0.7063,
+    "z_score": 0.3442,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.040410"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:c59763c0e8da5972",
+    "raw_velocity": 0.6966,
+    "z_score": 0.3161,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.040611"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:baafd29bfc3030be",
+    "raw_velocity": 0.6936,
+    "z_score": 0.3074,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.040811"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f0b52e1e532c1b0c",
+    "raw_velocity": 0.675,
+    "z_score": 0.2535,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.041011"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6bd31dd5a4cc8e7e",
+    "raw_velocity": 0.6627,
+    "z_score": 0.2179,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.041210"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f056561d1f649167",
+    "raw_velocity": 0.5728,
+    "z_score": -0.0426,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.041425"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6489a59fbd35ccfb",
+    "raw_velocity": 0.5564,
+    "z_score": -0.0901,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.041627"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:87ba6ecde551021f",
+    "raw_velocity": 0.5521,
+    "z_score": -0.1026,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.041826"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6c93bd9d937db97a",
+    "raw_velocity": 0.5514,
+    "z_score": -0.1046,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.042026"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:663fc2d061207e7e",
+    "raw_velocity": 0.5509,
+    "z_score": -0.1061,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.042225"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:e5d7497877a21ca7",
+    "raw_velocity": 0.5365,
+    "z_score": -0.1478,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.042423"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:e209c35ac4e1a40a",
+    "raw_velocity": 0.5362,
+    "z_score": -0.1487,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.042622"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0f0cc8f5eea52a4f",
+    "raw_velocity": 0.533,
+    "z_score": -0.1579,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.042819"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a3f507e37bfa32ed",
+    "raw_velocity": 0.5287,
+    "z_score": -0.1704,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.043040"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:2f5c5997ad5ebfc2",
+    "raw_velocity": 0.519,
+    "z_score": -0.1985,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.043241"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d5d4883f16eebbe3",
+    "raw_velocity": 0.5121,
+    "z_score": -0.2185,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.043439"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d3ef299c531d8769",
+    "raw_velocity": 0.5097,
+    "z_score": -0.2255,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.043637"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:2d4b239b14ec0d9e",
+    "raw_velocity": 0.4153,
+    "z_score": -0.499,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.043835"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:fc6ddf410fc938cf",
+    "raw_velocity": 0.4153,
+    "z_score": -0.499,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.044033"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6ea1b4ba97b23c49",
+    "raw_velocity": 0.4043,
+    "z_score": -0.5309,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.044231"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:0e558df052592685",
+    "raw_velocity": 0.3854,
+    "z_score": -0.5857,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.044429"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:315b5ab8fb01364f",
+    "raw_velocity": 0.3733,
+    "z_score": -0.6207,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.044626"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:49559caa0367fad8",
+    "raw_velocity": 0.2739,
+    "z_score": -0.9088,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.044824"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d628d30f0521c624",
+    "raw_velocity": 0.2494,
+    "z_score": -0.9798,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.045022"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:3abbe8ed9a7def7c",
+    "raw_velocity": 0.2159,
+    "z_score": -1.0768,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.045220"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:6a3cf5169bd96376",
+    "raw_velocity": 0.215,
+    "z_score": -1.0795,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.045426"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:b67e6d744e354cf4",
+    "raw_velocity": 0.1232,
+    "z_score": -1.3455,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.045625"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:83d569cda7fdb211",
+    "raw_velocity": 0.1173,
+    "z_score": -1.3626,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.045834"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a74ba196565b2598",
+    "raw_velocity": 0.108,
+    "z_score": -1.3895,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.046035"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:3c5704c948c8acd3",
+    "raw_velocity": 0.0973,
+    "z_score": -1.4205,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.046233"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d33a38626503fb1b",
+    "raw_velocity": 0.0862,
+    "z_score": -1.4527,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.046431"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:3ad5304bef68a847",
+    "raw_velocity": 0.0354,
+    "z_score": -1.5999,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.046629"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:c9a9df900ec09e7c",
+    "raw_velocity": 0.012,
+    "z_score": -1.6677,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.046827"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:035338da70416958",
+    "raw_velocity": 0.003,
+    "z_score": -1.6938,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.047044"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:be3a4872493655e7",
+    "raw_velocity": 0.9949,
+    "z_score": 1.1805,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.047244"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:63d29e17d62b7dec",
+    "raw_velocity": 0.97,
+    "z_score": 1.1084,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.047443"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d25ab6be8e21c088",
+    "raw_velocity": 0.9369,
+    "z_score": 1.0125,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.047642"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:36fb29814f56f344",
+    "raw_velocity": 0.9226,
+    "z_score": 0.971,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.047839"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:3cf3aacbac42def2",
+    "raw_velocity": 0.884,
+    "z_score": 0.8592,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.048036"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:36aa1b28bdf0c0ea",
+    "raw_velocity": 0.8816,
+    "z_score": 0.8522,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.048232"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:8f3e5125d9cb8649",
+    "raw_velocity": 0.8798,
+    "z_score": 0.847,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.048432"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:fd4563627a6d82ff",
+    "raw_velocity": 0.872,
+    "z_score": 0.8244,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.048637"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:06fe45d4c407ba59",
+    "raw_velocity": 0.8686,
+    "z_score": 0.8146,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.048839"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:133570ab6c63888b",
+    "raw_velocity": 0.865,
+    "z_score": 0.8041,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.049036"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:2e2e5b6a99655975",
+    "raw_velocity": 0.8577,
+    "z_score": 0.783,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.049236"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:49801464c2b1c9d3",
+    "raw_velocity": 0.8387,
+    "z_score": 0.7279,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.049444"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:2e0d013ece616a42",
+    "raw_velocity": 0.7855,
+    "z_score": 0.5737,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.049643"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:066ffe1f8ae124bf",
+    "raw_velocity": 0.7411,
+    "z_score": 0.4451,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.049842"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:1ca8f0c0164a81a5",
+    "raw_velocity": 0.7357,
+    "z_score": 0.4294,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.050039"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:19c78ed5f2e144c4",
+    "raw_velocity": 0.7319,
+    "z_score": 0.4184,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.050235"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:7c3f4d13627dc23a",
+    "raw_velocity": 0.7317,
+    "z_score": 0.4178,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.050433"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:a3d8480a304996a3",
+    "raw_velocity": 0.7312,
+    "z_score": 0.4164,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.050630"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:45464371f7aea2a3",
+    "raw_velocity": 0.7304,
+    "z_score": 0.4141,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.050827"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:e5e45e94b3ea7b2a",
+    "raw_velocity": 0.7298,
+    "z_score": 0.4123,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.051042"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:604917e388380110",
+    "raw_velocity": 0.7157,
+    "z_score": 0.3715,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.051242"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:9d93cb0fee9e191d",
+    "raw_velocity": 0.6908,
+    "z_score": 0.2993,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.051441"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:41dc0c07d2113fd1",
+    "raw_velocity": 0.6685,
+    "z_score": 0.2347,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.051648"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:8b8cf170b6974312",
+    "raw_velocity": 0.6665,
+    "z_score": 0.2289,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.051847"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:f50422b755791247",
+    "raw_velocity": 0.6426,
+    "z_score": 0.1597,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052046"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "geopolitical",
+    "source_id": "src:d8c2b936d657f299",
+    "raw_velocity": 0.1306,
+    "z_score": -1.324,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052246"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:4015af12bfb1505f",
+    "raw_velocity": 0.9986,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052253"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:b6f739f63205ebce",
+    "raw_velocity": 0.9969,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052260"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:0499e5a75f4304ce",
+    "raw_velocity": 0.9947,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052265"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:fc3dd4c85e145fb2",
+    "raw_velocity": 0.982,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052271"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:ddea4a4fd520167c",
+    "raw_velocity": 0.958,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052277"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:40130a0a47956107",
+    "raw_velocity": 0.9496,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052283"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:e548db4c455ad75d",
+    "raw_velocity": 0.9425,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052289"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:edfd3e98e94614a6",
+    "raw_velocity": 0.9348,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052295"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:139c9f2433965e1f",
+    "raw_velocity": 0.8882,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052300"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:1a1cc79bb1c4fef1",
+    "raw_velocity": 0.8844,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052306"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:182b03df2b7ab477",
+    "raw_velocity": 0.8785,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052312"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:6484cd3fa2e48f04",
+    "raw_velocity": 0.8706,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052317"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:e7723b0a3beeac3c",
+    "raw_velocity": 0.8668,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052323"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:0ef9ff756e3e5d9c",
+    "raw_velocity": 0.8537,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052328"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:c9f96d082eb4f10d",
+    "raw_velocity": 0.8524,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052333"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:be2b206a8ff271f6",
+    "raw_velocity": 0.9707,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052339"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:167c905e69eadc6a",
+    "raw_velocity": 0.6111,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052344"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:6018f71d74c78722",
+    "raw_velocity": 0.8791,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052350"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:dddbc02bfca40ba7",
+    "raw_velocity": 0.8726,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052355"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:7036658dd6f385fa",
+    "raw_velocity": 0.8667,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052361"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:2676c5b35f606796",
+    "raw_velocity": 0.8483,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052366"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:e6bba64287e70dba",
+    "raw_velocity": 0.8172,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052371"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:3ac6f31a3241f7da",
+    "raw_velocity": 0.743,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052377"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:658c4ebe04b7f357",
+    "raw_velocity": 0.7333,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052383"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:4a615e578c98e03b",
+    "raw_velocity": 0.7079,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052388"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:a56cffb4fa0b5fba",
+    "raw_velocity": 0.7003,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052393"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:ddef48b72db914f6",
+    "raw_velocity": 0.6188,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052399"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:5b1c728c723995b6",
+    "raw_velocity": 0.5985,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052404"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:6686c305b3ccfd80",
+    "raw_velocity": 0.5929,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052409"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:a83b01e25cc5d3f5",
+    "raw_velocity": 0.5909,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052414"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:40cecb4902d61ae4",
+    "raw_velocity": 0.5749,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052419"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:eee60955441619fe",
+    "raw_velocity": 0.5568,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052424"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:3ea2116af0e4794e",
+    "raw_velocity": 0.4574,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052430"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:e5bd44057c3626fe",
+    "raw_velocity": 0.4497,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052435"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:05f9a41bdc81dc5c",
+    "raw_velocity": 0.4304,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052439"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:273dbb5a0d1513fe",
+    "raw_velocity": 0.416,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052445"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:2622b0ca0216df5f",
+    "raw_velocity": 0.0156,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052450"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:0ffb081491e81bc2",
+    "raw_velocity": 0.0056,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052455"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:fe394cecca0ffa36",
+    "raw_velocity": 0.0013,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052460"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:fc43788edf0bb111",
+    "raw_velocity": 0.9644,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052465"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:8be29a6525d9b333",
+    "raw_velocity": 0.8216,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052471"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:416ebed4b74412d1",
+    "raw_velocity": 0.6787,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052476"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:5c3263868384ed4c",
+    "raw_velocity": 0.5362,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052481"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:4f63d56ddfc6d239",
+    "raw_velocity": 0.3929,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052486"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "dark",
+    "source_id": "src:9045fae6ec5ec757",
+    "raw_velocity": 0.0239,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052491"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:502660ceb142894f",
+    "raw_velocity": 0.9969,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052497"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:02d956b531f4f2ed",
+    "raw_velocity": 0.9941,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052503"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:effdeeaaa8680cf1",
+    "raw_velocity": 0.9929,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052509"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:697e0805d7cde615",
+    "raw_velocity": 0.991,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052514"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:23ab359bb24ef5ac",
+    "raw_velocity": 0.9883,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052520"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:df6225cde854b22b",
+    "raw_velocity": 0.9874,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052531"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:7db1b2582999f67c",
+    "raw_velocity": 0.978,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052539"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:e246e568c07d1ae4",
+    "raw_velocity": 0.9749,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052544"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:fcc80e8809a5e0d0",
+    "raw_velocity": 0.998,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052549"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:2109986e26aa2fe5",
+    "raw_velocity": 0.9661,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052555"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:4bf927b86d45a5cf",
+    "raw_velocity": 0.9881,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052560"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:9608a2dce95f5120",
+    "raw_velocity": 0.9788,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052566"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:677034050f0bb400",
+    "raw_velocity": 0.9981,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052571"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:b811f4150d45ddc6",
+    "raw_velocity": 0.9582,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052577"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:ded5a8db13cedc69",
+    "raw_velocity": 0.8852,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052583"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:4eb319a572f3b720",
+    "raw_velocity": 0.8803,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052588"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:3c75de8e2da6e1ba",
+    "raw_velocity": 0.8753,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052593"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:be3b036ae75f2c85",
+    "raw_velocity": 0.8702,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052598"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:9b6d2ae95cca734c",
+    "raw_velocity": 0.8697,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052604"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:8a64be289793237c",
+    "raw_velocity": 0.8564,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052609"
+  },
+  {
+    "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+    "plane": "adjacent_possible",
+    "source_id": "src:7fe55a0c1b3eeddd",
+    "raw_velocity": 0.1515,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-11T18:02:29.052615"
   }
 ]
