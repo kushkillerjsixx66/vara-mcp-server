@@ -67,7 +67,11 @@ def _run_scan(tmp_path, monkeypatch, planes_signals, active_planes, **cfg_over):
             dict(s) for s in planes_signals.get(plane, [])
         ],
     )
-    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, []))
+    # stage_cluster returns (signals, clusters, status) since F-07.
+    monkeypatch.setattr(
+        vara_scan, "stage_cluster",
+        lambda signals, config: (signals, [], {"status": "zero_clusters", "error": None, "clusters": 0}),
+    )
     cfg = vara_scan.VaraConfig(
         keywords=["AI", "agentic", "compute"], sweep_depth_hours=24,
         active_planes=active_planes, scan_label="plane-floor-test",

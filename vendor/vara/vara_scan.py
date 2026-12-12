@@ -118,6 +118,14 @@ class VaraScanReport:
     # which are absent from `signals` (output only). Marked, not dropped.
     all_signals: Optional[list] = None
     acquisition: Optional[dict] = None
+    # Clustering status (F-07, 2026-12-12): report-visible, so a scan
+    # whose clustering backend failed is distinguishable from a scan
+    # that genuinely found zero clusters. Shape: {"status": ok |
+    # zero_clusters | too_few_signals | degraded | not_run, "error": str
+    # | None, "engine": "hdbscan", "embedding_backend": ...,
+    # "embedding": ..., "metric_requested": ..., "metric_applied": ...,
+    # "clusters": int}. None only on reports built before this field.
+    clustering: Optional[dict] = None
 
 
 def harvest_plane(plane: str, keywords: list, sweep_hours: int, **kwargs) -> list:
@@ -376,6 +384,65 @@ def stage_dual_track(signals: list, config: VaraConfig) -> tuple:
     return high, weak, below
 
 
+def _clustering_status(config: VaraConfig, status: str, error=None, clusters=()) -> dict:
+    """Build the report-visible clustering status dict (F-07).
+
+    The default embedding backend is LightweightEmbeddingBackend —
+    hashed unigram/bigram tokens, 256-dim, L2-normalized — NOT model
+    embeddings (F-06). SentenceTransformer is opt-in. The declared
+    config metric stays "cosine"; hdbscan rejects cosine outright, so
+    the adapter applies euclidean, which is a monotone transform of
+    cosine distance on L2-normalized vectors.
+    """
+    backend = getattr(config, "embedding_backend", "lightweight")
+    metric_requested = config.clustering_metric
+    return {
+        "status": status,
+        "error": error,
+        "engine": "hdbscan",
+        "embedding_backend": backend,
+        "embedding": (
+            "LightweightEmbeddingBackend: hashed unigram/bigram tokens, "
+            "256-dim, L2-normalized — not model embeddings"
+            if backend == "lightweight"
+            else "SentenceTransformer (model embeddings)"
+        ),
+        "metric_requested": metric_requested,
+        "metric_applied": (
+            "euclidean" if metric_requested == "cosine" else metric_requested
+        ),
+        "clusters": len(clusters),
+    }
+
+
+def _merge_clustering_statuses(statuses: list) -> dict:
+    """Merge per-track clustering statuses for the scan report.
+
+    Degraded wins over everything (a failed track must not be hidden
+    by a healthy one); otherwise the worst non-ok status wins, with
+    the error of the first degraded track, if any.
+    """
+    if not statuses:
+        return _clustering_status(VaraConfig(), "not_run", "clustering did not run")
+    worst = "ok"
+    error = None
+    total_clusters = 0
+    for s in statuses:
+        total_clusters += s.get("clusters", 0)
+        if s.get("status") == "degraded":
+            worst = "degraded"
+            error = error or s.get("error")
+        elif worst != "degraded" and s.get("status") in (
+            "too_few_signals", "zero_clusters",
+        ):
+            worst = s["status"]
+    merged = dict(statuses[0])
+    merged["status"] = worst
+    merged["error"] = error
+    merged["clusters"] = total_clusters
+    return merged
+
+
 def stage_cluster(signals: list, config: VaraConfig) -> tuple:
     """Cluster via the canonical vara_clustering contract.
 
@@ -386,9 +453,21 @@ def stage_cluster(signals: list, config: VaraConfig) -> tuple:
     adapter returns canonical Cluster records (with lineage) and this
     stage stamps membership back onto the signal dicts. Noise is
     preserved, never silently discarded.
+
+    Returns (signals, clusters, status). ``status`` is the
+    report-visible clustering status dict (F-07): a backend failure
+    degrades to all-noise AND is stamped here, so it is
+    distinguishable in the report from a genuine zero-cluster scan.
+
+    Embedding honesty (F-06): the default backend is
+    LightweightEmbeddingBackend — hashed tokens, not model embeddings.
+    This is NOT the canonical lexical engine (token cosine >= 0.34);
+    that engine is not called by this stage and its 0.34 threshold is
+    dead in the live path. Which engine is canonical is an open
+    operator ruling, not decided here.
     """
     if not signals:
-        return [], []
+        return [], [], _clustering_status(config, "not_run", "no signals to cluster")
     try:
         from vara_clustering.engine import cluster_signals
 
@@ -402,10 +481,11 @@ def stage_cluster(signals: list, config: VaraConfig) -> tuple:
             "embedding_dimensions": getattr(config, "embedding_dimensions", 256),
             "enable_incremental_lineage": bool(config.enable_incremental_lineage),
         }
-        _clustered, clusters = cluster_signals(
+        _clustered, clusters, status = cluster_signals(
             signals,
             scan_id=getattr(config, "scan_id", "") or "",
             backend_config=backend_config,
+            return_status=True,
         )
         member_of = {}
         coherence_of = {}
@@ -424,14 +504,24 @@ def stage_cluster(signals: list, config: VaraConfig) -> tuple:
                 signal["cluster_id"] = None
                 signal["cluster_probability"] = 0.0
                 signal["cluster_state"] = "noise"
-        return signals, clusters
+        # Enrich the adapter status with the membership counts this
+        # stage actually stamped, so the report agrees with the signals.
+        status["clusters"] = len(clusters)
+        status["clustered_signals"] = len(member_of)
+        status["noise_signals"] = len(signals) - len(member_of)
+        return signals, clusters, status
     except Exception as exc:
         logger.error("Canonical clustering unavailable: %s", exc)
         for signal in signals:
             signal["cluster_id"] = None
             signal["cluster_probability"] = 0.0
             signal["cluster_state"] = "noise"
-        return signals, []
+        status = _clustering_status(
+            config, "degraded", f"{type(exc).__name__}: {exc}"
+        )
+        status["clustered_signals"] = 0
+        status["noise_signals"] = len(signals)
+        return signals, [], status
 
 
 def _empty_plane_entry() -> dict:
@@ -582,6 +672,9 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
             drift_log=[], null_result=True,
             error="; ".join(intake_errors) if intake_errors else None,
             acquisition=acquisition,
+            clustering=_clustering_status(
+                config, "not_run", "no signals harvested; clustering did not run"
+            ),
         )
 
     normalized = []
@@ -635,14 +728,22 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
                 ),
                 all_signals=[],
                 acquisition=acquisition,
+                clustering=_clustering_status(
+                    config,
+                    "not_run",
+                    "all signals dropped by entity filter; clustering did not run",
+                ),
             )
 
     below_floor: list = []
     sentinel_reports: list = []
     if config.enable_dual_track:
         high, weak, below_floor = stage_dual_track(normalized, config)
-        clustered_high, clusters_high = stage_cluster(high, config)
-        clustered_weak, clusters_weak = stage_cluster(weak, config)
+        clustered_high, clusters_high, clustering_high = stage_cluster(high, config)
+        clustered_weak, clusters_weak, clustering_weak = stage_cluster(weak, config)
+        clustering_status = _merge_clustering_statuses(
+            [clustering_high, clustering_weak]
+        )
         clusters = clusters_high + clusters_weak
         sentinel_high = run_sentinel(clustered_high, scan_id, weak_track=False)
         sentinel_weak = run_sentinel(clustered_weak, scan_id, weak_track=True)
@@ -669,7 +770,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         weak_out = clustered_weak
         clustered = clustered_high + clustered_weak
     else:
-        clustered, clusters = stage_cluster(normalized, config)
+        clustered, clusters, clustering_status = stage_cluster(normalized, config)
         sentinel_report = run_sentinel(clustered, scan_id)
         sentinel_reports = [sentinel_report]
         handoff = sentinel_to_vault_handoff(sentinel_report)
@@ -791,6 +892,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         all_signals=all_harvested,
         acquisition=acquisition,
         error="; ".join(intake_errors) if intake_errors else None,
+        clustering=clustering_status,
     )
 
     out_path = os.path.join(OUTPUT_DIR, f"scan_{scan_id[:8]}.json")

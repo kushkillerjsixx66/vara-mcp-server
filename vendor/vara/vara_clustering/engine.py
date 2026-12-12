@@ -12,6 +12,21 @@ Degradation contract: if the HDBSCAN backend is unavailable or fails,
 all signals are returned unclustered (cluster_id None) with an empty
 cluster list and the failure is logged — the same all-noise shape an
 unclustered scan produces, never an exception into the scan pipeline.
+Since F-07 (2026-12-12) the failure is also *reported*: pass
+``return_status=True`` to get a third return value, a status dict
+(``status`` / ``error`` / engine + embedding provenance), so a caller
+can stamp it on the scan report and a backend-failed scan is
+distinguishable from a genuinely zero-cluster scan. The default
+two-tuple return is unchanged for existing callers.
+
+Embedding honesty (F-06): the default embedding backend is
+``LightweightEmbeddingBackend`` — hashed unigram/bigram tokens in 256
+dimensions, NOT model embeddings. SentenceTransformer is opt-in via
+``embedding_backend="sentence_transformer"``. Nothing here is the
+canonical lexical engine (token cosine >= 0.34, connected components);
+that engine is not called by this adapter, and its 0.34 threshold is
+dead in the live path. Which engine is canonical is an open operator
+ruling, not decided by this module.
 """
 from __future__ import annotations
 
@@ -56,17 +71,69 @@ def cluster_signals(
     min_cluster_size: int = 2,
     coherence_threshold: float = 0.30,
     backend_config: dict = None,
+    return_status: bool = False,
 ) -> Tuple[List[dict], List[dict]]:
     """Cluster signals with the HDBSCAN backend; canonical-shaped output.
 
     `similarity_threshold` is accepted for signature parity with the
     canonical lexical engine; the density-based backend does not use it.
     `min_cluster_size` is likewise set on the backend config default (2).
+
+    With ``return_status=True`` a third value is returned: a status dict
+    with ``status`` in {ok, zero_clusters, too_few_signals, degraded},
+    ``error`` (str or None), and engine/embedding provenance. ``status``
+    is ``degraded`` when the backend raised or recorded a failure, so a
+    backend-failed scan is distinguishable from a genuine zero-cluster
+    scan; ``zero_clusters`` means the backend ran clean and found no
+    cluster; ``too_few_signals`` means fewer than 2 signals were given
+    (the engine cannot cluster a single signal).
     """
+    bc = backend_config or {}
+    embedding_backend = bc.get("embedding_backend", "lightweight")
+    metric_requested = bc.get("metric", "cosine")
+    metric_applied = (
+        "euclidean" if metric_requested == "cosine" else metric_requested
+    )
+
+    def _status(status: str, error=None, clusters=()):
+        return {
+            "status": status,
+            "error": error,
+            "engine": "hdbscan",
+            "embedding_backend": embedding_backend,
+            "embedding": (
+                "LightweightEmbeddingBackend: hashed unigram/bigram "
+                "tokens, 256-dim, L2-normalized — not model embeddings"
+                if embedding_backend == "lightweight"
+                else "SentenceTransformer (model embeddings)"
+            ),
+            "metric_requested": metric_requested,
+            "metric_applied": metric_applied,
+            "clusters": len(clusters),
+        }
+
+    def _ret(enriched_, clusters_):
+        if return_status:
+            return enriched_, clusters_, _status(
+                "ok" if clusters_ else "zero_clusters", None, clusters_
+            )
+        return enriched_, clusters_
+
     if not signals:
+        if return_status:
+            return [], [], _status("too_few_signals", "no signals given", [])
         return [], []
 
     enriched = [dict(s) for s in signals]
+
+    if len(signals) < 2:
+        for s in enriched:
+            s["cluster_id"] = None
+        if return_status:
+            return enriched, [], _status(
+                "too_few_signals", "fewer than 2 signals; cannot cluster", []
+            )
+        return enriched, []
 
     try:
         from clustering import ClusteringEngine
@@ -77,6 +144,20 @@ def cluster_signals(
         logger.error("HDBSCAN backend unavailable, returning unclustered: %s", exc)
         for s in enriched:
             s["cluster_id"] = None
+        if return_status:
+            return enriched, [], _status("degraded", f"{type(exc).__name__}: {exc}", [])
+        return enriched, []
+
+    # The HDBSCAN backend swallows its own fit failures into empty
+    # labels (all-noise downstream); its recorded last_error is the
+    # only trace. Surface it here so the failure is report-visible.
+    backend_error = getattr(getattr(engine, "hdbscan", None), "last_error", None)
+    if backend_error:
+        logger.error("HDBSCAN backend failed inside run: %s", backend_error)
+        for s in enriched:
+            s["cluster_id"] = None
+        if return_status:
+            return enriched, [], _status("degraded", backend_error, [])
         return enriched, []
 
     by_id = {}
@@ -130,4 +211,5 @@ def cluster_signals(
         if s["signal_id"] not in clustered_ids:
             s["cluster_id"] = None
 
-    return enriched, sorted(clusters, key=lambda c: c["cluster_id"])
+    clusters = sorted(clusters, key=lambda c: c["cluster_id"])
+    return _ret(enriched, clusters)
