@@ -872,6 +872,7 @@ def persist_state_files() -> dict:
         "veil_hold.json": config.VEIL_HOLD_PATH,
         "veil_trajectories.json": config.VEIL_TRAJECTORIES_PATH,
         "vara_drift_log.json": config.DRIFT_LOG_PATH,
+        "differential_state.json": config.DIFFERENTIAL_STATE_PATH,
     }
     for name, path in mapping.items():
         if not path.is_file():
@@ -924,7 +925,7 @@ def hydrate_from_durable() -> dict:
     # Vercel; the repo-relative fallback made the shadowing real.)
     config.VARA_DATA_ROOT.mkdir(parents=True, exist_ok=True)
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json"):
+    for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json", "differential_state.json"):
         dest = config.VARA_DATA_ROOT / name
         remote_text = _store_get_text(_state_path(name))
         if remote_text is None:

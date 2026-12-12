@@ -45,6 +45,13 @@ class VaraConfig:
     target_entities: list = field(default_factory=list)
     use_firecrawl: bool = False
     enable_dual_track: bool = True
+    # Wired enrichment harvesters (transition record
+    # ~/workspace/lattice/transition-vara-wire-harvesters-2026-12-12.md):
+    # priority APIs (arXiv + GitHub agent topics) and differential
+    # lab-page watches. Default on; each source is failure-isolated in
+    # stage_enrichment, so disabling is a per-scan opt-out, not a rescue.
+    enable_priority_harvesters: bool = True
+    enable_differential_harvest: bool = True
     high_novelty_floor: float = 0.15
     weak_novelty_floor: float = 0.05
     # Plane bind floor (2026-11-06 fix): per-plane guarantee — a plane that
@@ -86,6 +93,8 @@ class VaraConfig:
                 "embedding_dimensions": self.embedding_dimensions,
                 "enable_incremental_lineage": self.enable_incremental_lineage,
                 "use_firecrawl": self.use_firecrawl,
+                "enable_priority_harvesters": self.enable_priority_harvesters,
+                "enable_differential_harvest": self.enable_differential_harvest,
             },
             sort_keys=True,
         )
@@ -192,6 +201,88 @@ def stage_intake(config: VaraConfig) -> tuple:
             errors.append(message)
             logger.error("Intake plane=%s failed: %s", plane, e)
     return all_signals, errors
+
+
+def _stamp_enrichment_provenance(sig: dict, enrichment_source: str) -> None:
+    """Stamp the same provenance fields stage_intake stamps, plus the
+    enrichment source that produced the signal, so enrichment signals are
+    indistinguishable in shape from plane signals downstream."""
+    intake_ts = datetime.datetime.utcnow().isoformat()
+    sig.setdefault("retrieved_at", intake_ts)
+    if not sig.get("source"):
+        sig["source"] = sig.get("source_id") or sig.get("url") or ""
+    if not sig.get("content_hash"):
+        sig["content_hash"] = hashlib.sha256(
+            str(sig.get("content") or "").encode()
+        ).hexdigest()
+    if "novelty_score" not in sig and sig.get("relevance_score") is not None:
+        sig["novelty_score"] = sig["relevance_score"]
+    sig["enrichment_source"] = enrichment_source
+    # Re-base identity over the stored (truncated) form, as intake does,
+    # so the Veil migration reconstructs the same signal_id.
+    _sid = sig.get("signal_id")
+    if isinstance(_sid, str) and _sid.startswith("sig:"):
+        try:
+            from vara_harvesters import _compute_signal_id
+
+            sig["signal_id"] = _compute_signal_id(
+                sig.get("plane", ""),
+                sig.get("title", ""),
+                sig.get("content", ""),
+            )
+        except Exception:
+            pass
+
+
+def stage_enrichment(config: VaraConfig) -> tuple:
+    """Run the wired enrichment harvesters after plane intake.
+
+    Priority APIs (arXiv + GitHub agent topics) and differential lab-page
+    watches. Each source is failure-isolated: a source failure is logged
+    and recorded in the returned errors list, and never fails the scan or
+    drops the plane signals. Returns (signals, errors); errors are
+    surfaced in the report's acquisition.enrichment_errors, not as failed
+    planes — enrichment is additive, not a plane.
+    """
+    signals: list = []
+    errors: list = []
+    if config.enable_priority_harvesters:
+        try:
+            from priority_harvesters import (
+                harvest_arxiv,
+                harvest_github_agent_topics,
+            )
+
+            for name, fn in (
+                ("arxiv", harvest_arxiv),
+                ("github", harvest_github_agent_topics),
+            ):
+                try:
+                    for sig in fn(config.keywords) or []:
+                        if isinstance(sig, dict):
+                            _stamp_enrichment_provenance(sig, f"priority:{name}")
+                            signals.append(sig)
+                except Exception as e:
+                    message = f"priority:{name}: {type(e).__name__}: {e}"
+                    errors.append(message)
+                    logger.warning("Enrichment %s failed: %s", name, e)
+        except Exception as e:
+            message = f"priority: {type(e).__name__}: {e}"
+            errors.append(message)
+            logger.warning("Enrichment priority import failed: %s", e)
+    if config.enable_differential_harvest:
+        try:
+            from differential_harvest import harvest_differential
+
+            for sig in harvest_differential() or []:
+                if isinstance(sig, dict):
+                    _stamp_enrichment_provenance(sig, "differential")
+                    signals.append(sig)
+        except Exception as e:
+            message = f"differential: {type(e).__name__}: {e}"
+            errors.append(message)
+            logger.warning("Enrichment differential failed: %s", e)
+    return signals, errors
 
 
 def _load_drift_log() -> list:
@@ -557,6 +648,16 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
 
     config.scan_id = scan_id
     raw_signals, intake_errors = stage_intake(config)
+    # Wired enrichment harvesters (priority APIs + differential watches):
+    # additive, failure-isolated — their errors are recorded separately
+    # and never become failed planes or fail the scan.
+    enrichment_signals, enrichment_errors = stage_enrichment(config)
+    raw_signals = list(raw_signals) + enrichment_signals
+    enrichment_sources = []
+    if config.enable_priority_harvesters:
+        enrichment_sources += ["priority:arxiv", "priority:github"]
+    if config.enable_differential_harvest:
+        enrichment_sources.append("differential")
     requested_planes = list(config.active_planes or [])
     if config.use_firecrawl and "firecrawl" not in requested_planes:
         requested_planes.append("firecrawl")
@@ -572,6 +673,9 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         "failed_planes": [error.split(":", 1)[0] for error in intake_errors],
         "errors": intake_errors,
         "signals_acquired": len(raw_signals),
+        "enrichment_sources": enrichment_sources,
+        "enrichment_signals": len(enrichment_signals),
+        "enrichment_errors": enrichment_errors,
     }
 
     if not raw_signals:
