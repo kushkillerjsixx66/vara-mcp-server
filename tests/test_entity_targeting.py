@@ -103,6 +103,7 @@ def test_targeted_scan_filters_pipeline(tmp_path, monkeypatch):
     cfg = vara_scan.VaraConfig(
         keywords=["AI"], sweep_depth_hours=24, active_planes=["tech"],
         scan_label="entity-test", target_entities=["OpenAI", "NVIDIA"],
+        enable_priority_harvesters=False, enable_differential_harvest=False,
     )
     report = vara_scan.run_vara_scan(cfg)
     assert report.entity_filter is not None
@@ -125,6 +126,7 @@ def test_targeted_scan_all_filtered_is_null_result(tmp_path, monkeypatch):
     cfg = vara_scan.VaraConfig(
         keywords=["AI"], sweep_depth_hours=24, active_planes=["tech"],
         scan_label="entity-test-empty", target_entities=["OpenAI"],
+        enable_priority_harvesters=False, enable_differential_harvest=False,
     )
     report = vara_scan.run_vara_scan(cfg)
     assert report.null_result is True
@@ -142,6 +144,7 @@ def test_untargeted_scan_has_no_entity_filter(tmp_path, monkeypatch):
     cfg = vara_scan.VaraConfig(
         keywords=["AI"], sweep_depth_hours=24, active_planes=["tech"],
         scan_label="plain-test",
+        enable_priority_harvesters=False, enable_differential_harvest=False,
     )
     report = vara_scan.run_vara_scan(cfg)
     assert report.entity_filter is None

@@ -32,6 +32,7 @@ def _cfg():
     return vara_scan.VaraConfig(
         keywords=["signal"], sweep_depth_hours=24,
         active_planes=["tech"], scan_label="boundary-test",
+        enable_priority_harvesters=False, enable_differential_harvest=False,
     )
 
 
