@@ -31,6 +31,24 @@
       "inputSchema": {"type": "object", "properties": {"plane": {"type": "string"}, "signal_id": {"type": "string"}, "include_trajectories": {"type": "boolean", "default": true}}}
     },
     {
+      "name": "vara_veil_review_queue",
+      "description": "List held Veil signals due for a governed decision, with full observation history \u2014 signals that recurred at the review threshold, plus records promoted under the retired auto-promote rule and awaiting disposition. Evidence-only Veil: recurrence is a trigger for review, never a promotion.",
+      "annotations": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false},
+      "inputSchema": {"type": "object", "properties": {"plane": {"type": "string"}, "signal_id": {"type": "string"}}}
+    },
+    {
+      "name": "vara_veil_decide",
+      "description": "Execute one explicit governed Veil transition: promote, demote, or expire a signal from the Veil review queue. Requires a named reviewer, a reason, and confirm=True. Promotion records the decision in the ledger; it never writes to any Vault. commit_decision vault_commit_requested records a handoff request for the canonical Vault pipeline only.",
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false},
+      "inputSchema": {"type": "object", "properties": {"signal_id": {"type": "string"}, "decision": {"type": "string", "enum": ["promote", "demote", "expire"]}, "reviewer": {"type": "string"}, "reason": {"type": "string"}, "commit_decision": {"type": "string", "enum": ["no_commit", "vault_commit_requested"], "default": "no_commit"}, "review_by": {"type": "string"}, "resume_condition": {"type": "string"}, "confirm": {"type": "boolean", "default": false}}, "required": ["signal_id", "decision", "reviewer", "reason"]}
+    },
+    {
+      "name": "vara_veil_compact",
+      "description": "Remove terminal Veil tombstones that already have a recorded disposition decision. Dry-run by default; removal requires confirm=True, a named reviewer, and a reason; removed entries are archived first.",
+      "annotations": {"readOnlyHint": false, "destructiveHint": true, "idempotentHint": false, "openWorldHint": false},
+      "inputSchema": {"type": "object", "properties": {"reviewer": {"type": "string"}, "reason": {"type": "string"}, "confirm": {"type": "boolean", "default": false}}, "required": ["reviewer", "reason"]}
+    },
+    {
       "name": "vara_generate_fir",
       "description": "Turn a scan into a Field Intel Report: a readable intelligence brief built from the scan's signals, with provenance attached. format 'operator_tier' is the full report; 'lightweight' is a short brief.",
       "annotations": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false},

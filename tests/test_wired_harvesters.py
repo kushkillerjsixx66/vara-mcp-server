@@ -165,7 +165,7 @@ def test_run_scan_includes_enrichment_and_reports_it(tmp_path, monkeypatch):
             "novelty_score": 0.5, "raw_velocity": 0.5, "feed_tier": "main",
         }],
     )
-    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, []))
+    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, [], {"status": "zero_clusters", "error": None, "clusters": 0}))
     monkeypatch.setattr(
         priority_harvesters, "harvest_arxiv",
         lambda keywords: [_priority_sig("src:arxiv1", "scientific")],
@@ -198,7 +198,7 @@ def test_run_scan_enrichment_failure_is_not_a_failed_plane(tmp_path, monkeypatch
             "novelty_score": 0.5, "raw_velocity": 0.5, "feed_tier": "main",
         }],
     )
-    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, []))
+    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, [], {"status": "zero_clusters", "error": None, "clusters": 0}))
     monkeypatch.setattr(
         priority_harvesters, "harvest_arxiv",
         lambda keywords: (_ for _ in ()).throw(RuntimeError("arXiv down")),

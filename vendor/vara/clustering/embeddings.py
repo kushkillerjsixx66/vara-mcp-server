@@ -23,9 +23,12 @@ class LightweightEmbeddingBackend(EmbeddingBackend):
     """Deterministic, dependency-light text embeddings for serverless runtime.
 
     Uses hashed unigrams/bigrams rather than a model-backed embedding package.
-    This keeps the Vercel function bundle small while preserving deterministic
-    vector geometry for HDBSCAN. Use SentenceTransformerBackend off-platform
-    when model-backed semantic embeddings are desired.
+    These are NOT model embeddings: two texts are "close" only if they
+    share hashed tokens, so cluster quality rests on token-hash geometry
+    (F-06). This keeps the Vercel function bundle small while preserving
+    deterministic vector geometry for HDBSCAN. Use
+    SentenceTransformerBackend off-platform when model-backed semantic
+    embeddings are desired.
     """
 
     def __init__(self, dimensions: int = 256):

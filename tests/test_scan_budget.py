@@ -182,7 +182,7 @@ def fake_vendor(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "vara_veil_vault", vvv)
     monkeypatch.setitem(sys.modules, "entity_watchlist", ew)
     monkeypatch.setattr(tools.lineage_mod, "enrich_report", lambda r: r)
-    monkeypatch.setattr(tools, "govern_operational_report", lambda r, lineage=None: r)
+    monkeypatch.setattr(tools, "govern_operational_report", lambda r, lineage=None, **kwargs: r)
     # Point every config path the tool touches at the tmp tree.
     monkeypatch.setattr(config, "VARA_PACKAGE_PATH", tmp_path)
     monkeypatch.setattr(config, "OUTPUT_DIR", tmp_path / "vara_output")

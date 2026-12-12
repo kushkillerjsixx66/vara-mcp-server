@@ -12,8 +12,11 @@ Vault invariant (Article VI): commit → review → canon lifecycle.
   No artifact may bypass the Vault.
   No canonized artifact may be deleted.
 
-Reversibility First: deferred signals earn passage through recurrence,
-not declaration. A signal recurring across 2+ consecutive scans passes Veil.
+Reversibility First / evidence-only rule (operator ruling 2026-12-12,
+transition-veil-promotion-d25): recurrence is EVIDENCE, never authority.
+A deferred signal recurring across scans does NOT earn passage — it
+becomes due for review. Promotion happens only by an explicit governed
+transition (see src/veil_promotion.py); run_veil never promotes.
 """
 
 import json
@@ -33,7 +36,11 @@ VAULT_PATH       = "vault_signals.json"   # committed signal store
 VAULT_CANON_PATH = "vault_canon.json"     # canonized (immutable) signal store
 
 # ─── RECURRENCE THRESHOLD ────────────────────────────────────────────────────
-# A deferred signal must appear in N consecutive scans to earn Vault passage.
+# A deferred signal seen in N consecutive scans becomes DUE FOR REVIEW.
+# The threshold grants no authority: it is a review trigger, never a
+# promotion. Promotion happens only by an explicit governed transition
+# (src/veil_promotion.py); run_veil never promotes (operator ruling
+# 2026-12-12, transition-veil-promotion-d25).
 
 VEIL_RECURRENCE_THRESHOLD = 2
 VEIL_MISSED_SCAN_TTL = 3
@@ -51,14 +58,25 @@ class VeilEntry:
     recurrence_count: int  = 1
     consecutive_scans: int = 1
     missed_scans:     int  = 0
-    status:           str  = "HELD"   # HELD | PROMOTED | EXPIRED
+    status:           str  = "HELD"   # HELD | EXPIRED | GOVERNED_PROMOTED
+    # GOVERNED_PROMOTED is a terminal state reachable ONLY via an explicit
+    # governed transition (src/veil_promotion.py). The bare PROMOTED status
+    # of the old auto-promote rule is retired from the live path: legacy
+    # PROMOTED entries read from stored state are treated as terminal
+    # tombstones awaiting disposition (see load_veil_hold).
     # Ordered sighting lineage: one record per distinct scan that observed
-    # this signal ({scan_id, timestamp, event}), so a promotion can be
+    # this signal ({scan_id, timestamp, event}), so a review can be
     # replayed from the record instead of inferred from counters.
     observations:     list = field(default_factory=list)
     lifecycle_id:     str = ""
     updated_at:       str = ""
     last_processed_scan: str = ""
+    # True when this lifecycle has reached the review threshold and is
+    # awaiting a governed decision (set by run_veil, cleared on decision).
+    review_due:       bool = False
+    # True for tombstones promoted under the retired auto-promote rule;
+    # they await disposition through the review queue, not grandfathering.
+    legacy_promotion: bool = False
 
 
 @dataclass
@@ -82,11 +100,15 @@ class VeilReport:
     scan_id:          str
     timestamp:        str
     held_incoming:    int
-    promoted:         int
+    promoted:         int  # Always 0 under the evidence-only rule; kept for report-shape compatibility.
     held_over:        int
     expired:          int
-    promoted_signals: list
+    promoted_signals: list  # Always [] under the evidence-only rule; see run_veil.
     held_entries:     list
+    # Held signals that reached the review threshold this scan and are
+    # now due for a governed decision (src/veil_promotion.py). Recurrence
+    # is a review trigger, never a promotion.
+    review_due_signals: list = field(default_factory=list)
 
 
 @dataclass
@@ -132,7 +154,17 @@ def load_veil_hold() -> dict:
                 )
             if not entry.observation_id:
                 entry.observation_id = entry.signal.get("observation_id", "")
-            if entry.status in {"PROMOTED", "EXPIRED"}:
+            # Legacy PROMOTED entries were promoted under the retired
+            # auto-promote rule (operator ruling 2026-12-12). They are
+            # NOT grandfathered: they stay terminal tombstones marked
+            # legacy, awaiting disposition through the review queue
+            # (src/veil_promotion.py), and never re-enter the live path.
+            if entry.status == "PROMOTED":
+                entry.legacy_promotion = True
+                entry.review_due = True
+                terminal_key = k if str(k).startswith("__terminal__:") else _veil_tombstone_key(entry)
+                entries[terminal_key] = entry
+            elif entry.status in {"GOVERNED_PROMOTED", "EXPIRED"}:
                 terminal_key = k if str(k).startswith("__terminal__:") else _veil_tombstone_key(entry)
                 entries[terminal_key] = entry
             else:
@@ -162,15 +194,21 @@ def run_veil(
     """
     Process deferred signals through the Veil.
 
-    Active HELD records remain keyed by signal_id. PROMOTED and EXPIRED
-    lifecycle records move to durable tombstone keys. A later reappearance
-    starts a new lifecycle, while stale distributed copies of the old HELD
-    lifecycle can be rejected during durable reconciliation.
+    Evidence-only rule (operator ruling 2026-12-12): recurrence is
+    recorded as evidence and never authorizes promotion. A HELD signal
+    reaching VEIL_RECURRENCE_THRESHOLD consecutive sightings is flagged
+    review_due and listed in VeilReport.review_due_signals — a trigger
+    for a governed decision, not a promotion. Active HELD records remain
+    keyed by signal_id. GOVERNED_PROMOTED and EXPIRED lifecycle records
+    move to durable tombstone keys. A later reappearance starts a new
+    lifecycle, while stale distributed copies of the old HELD lifecycle
+    can be rejected during durable reconciliation.
     """
     hold = load_veil_hold()
     timestamp = datetime.datetime.utcnow().isoformat()
-    promoted = []
+    promoted = []  # Always empty under the evidence-only rule.
     expired = 0
+    review_due_signals: list = []
     # A failed acquisition plane is not evidence of signal absence. Do not
     # advance missed-scan TTL for held signals originating on those planes.
     unobserved = {str(plane) for plane in (unobserved_planes or [])}
@@ -225,15 +263,21 @@ def run_veil(
                 entry.observations.append({
                     "scan_id": scan_id, "timestamp": timestamp, "event": "sighting"
                 })
-                if entry.consecutive_scans >= VEIL_RECURRENCE_THRESHOLD:
-                    entry.status = "PROMOTED"
+                # Evidence-only: reaching the threshold flags the signal
+                # for governed review. It does NOT promote it, change its
+                # status, or move it to the output. Promotion happens
+                # only via src/veil_promotion.py, by explicit decision.
+                if entry.consecutive_scans >= VEIL_RECURRENCE_THRESHOLD and not entry.review_due:
+                    entry.review_due = True
                     entry.observations.append({
-                        "scan_id": scan_id, "timestamp": timestamp, "event": "promoted"
+                        "scan_id": scan_id, "timestamp": timestamp, "event": "review_due"
                     })
-                    signal["veil_observations"] = list(entry.observations)
-                    signal["veil_first_seen_scan"] = entry.first_seen_scan
-                    signal["veil_last_seen_scan"] = entry.last_seen_scan
-                    promoted.append(signal)
+                    review_signal = dict(signal)
+                    review_signal["veil_observations"] = list(entry.observations)
+                    review_signal["veil_first_seen_scan"] = entry.first_seen_scan
+                    review_signal["veil_last_seen_scan"] = entry.last_seen_scan
+                    review_signal["veil_review_due"] = True
+                    review_due_signals.append(review_signal)
             continue
 
         # A previous terminal lifecycle remains under its tombstone key.
@@ -256,7 +300,7 @@ def run_veil(
         )
 
     for key, entry in list(hold.items()):
-        if entry.status in {"PROMOTED", "EXPIRED"} and not key.startswith("__terminal__:"):
+        if entry.status in {"GOVERNED_PROMOTED", "EXPIRED"} and not key.startswith("__terminal__:"):
             hold.pop(key, None)
             hold[_veil_tombstone_key(entry)] = entry
 
@@ -271,11 +315,12 @@ def run_veil(
         scan_id=scan_id,
         timestamp=timestamp,
         held_incoming=len(deferred_signals),
-        promoted=len(promoted),
+        promoted=0,  # Evidence-only rule: run_veil never promotes.
         held_over=len(active_entries),
         expired=expired,
-        promoted_signals=promoted,
+        promoted_signals=[],  # Evidence-only rule: always empty.
         held_entries=active_entries,
+        review_due_signals=review_due_signals,
     )
 
 
@@ -295,7 +340,7 @@ def load_vault() -> list:
 def save_vault(entries: list) -> None:
     with open(VAULT_PATH, "w") as f:
         json.dump(entries, f, indent=2)
-# ─── OPERATOR PORT NOTE (Fork 2, 2026-10-23) ─────────────────────────────
+# ─── OPERATOR PORT NOTE (Fork 2, 2026-10-23; evidence-only rule, 2026-12-12) ─
 # This vendored copy of the canonical veil/vault module WITHHOLDS three
 # canonical entry points, per the server repo's governance boundary
 # (tests/test_canonical_vara.py: the operational layer records
@@ -303,7 +348,10 @@ def save_vault(entries: list) -> None:
 #   - route_signals        (canonical: scan-internal routing + commit)
 #   - commit_to_vault      (canonical: immediate corpus commit)
 #   - canonize_vault_entry (canonical: canonization)
-# Everything else is canonical verbatim: Veil hold, trajectories,
-# recurrence promotion REPORTING via run_veil (promotions surface as
-# records for the governing layer; no write is performed here).
+# Everything else is canonical verbatim: Veil hold, trajectories, and
+# recurrence recorded as EVIDENCE ONLY. Under the operator ruling of
+# 2026-12-12 (transition-veil-promotion-d25) run_veil NEVER promotes:
+# recurrence at threshold flags a signal for governed review
+# (src/veil_promotion.py); promotion happens only by an explicit
+# governed transition, never automatically on a counter.
 # ──────────────────────────────────────────────────────────────────────────

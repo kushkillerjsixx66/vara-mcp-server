@@ -182,15 +182,46 @@ def _github_put_file(path: str, content: str, message: str) -> bool:
         return False
 
 
+def _github_get_blob_text(git_url: str):
+    """Fetch a blob too large for the Contents API.
+
+    The Contents API returns no content for files over 1 MB
+    (``encoding: "none"``, empty ``content``) — that is how the four
+    large durable scans became unservable (F-05). The Git Blob API
+    returns base64 content for blobs up to 100 MB.
+    """
+    try:
+        status, body = _http_request("GET", git_url, headers=_github_headers(),
+                                     timeout=60.0)
+        if status != 200:
+            logger.warning("durable github blob get -> status %s", status)
+            return None
+        data = json.loads(body.decode("utf-8"))
+        raw = data.get("content") or ""
+        return base64.b64decode("".join(raw.split())).decode("utf-8")
+    except Exception as e:
+        logger.warning("durable github blob get failed: %s", type(e).__name__)
+        return None
+
+
 def _github_get_text(path: str):
     payload = _github_get_file(path)
     if not payload:
         return None
     raw = payload.get("content") or ""
+    if not raw and payload.get("size"):
+        # Contents API carries no content for files over 1 MB; fall
+        # back to the Git Blob API via the payload's git_url.
+        git_url = payload.get("git_url") or ""
+        if not git_url:
+            return None
+        text = _github_get_blob_text(git_url)
+        return text if text else None
     try:
-        return base64.b64decode("".join(raw.split())).decode("utf-8")
+        text = base64.b64decode("".join(raw.split())).decode("utf-8")
     except Exception:
         return None
+    return text if text else None
 
 
 def _blob_headers() -> dict:
@@ -573,7 +604,7 @@ def save_index(entries: list) -> bool:
 
 
 def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict:
-    status: dict = {"backend": _backend(), "persisted": False}
+    status: dict = {"backend": _backend(), "persisted": False, "persisted_file": False}
     if not enabled():
         status["reason"] = ("durable backend not configured "
                             "(set BLOB_READ_WRITE_TOKEN for Vercel Blob, or GITHUB_TOKEN)")
@@ -596,6 +627,7 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
     if not ok:
         status["reason"] = "failed to write scan file"
         return status
+    status["persisted_file"] = True
     meta = {
         "scan_id": report.get("scan_id"),
         "scan_label": report.get("scan_label"),
@@ -620,8 +652,14 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
             merged = [e for e in current if e.get("scan_id") != meta["scan_id"]]
             merged.insert(0, meta)
             index_ok = save_index(merged[:500])
-    status["persisted"] = True
+    status["persisted_file"] = True
+    # "persisted" means fully persisted: file AND index. A scan whose
+    # file is written but whose index update fails is listed nowhere
+    # and serves nothing — it must not report persisted:true (F-05).
+    status["persisted"] = index_ok
     status["index_updated"] = index_ok
+    if not index_ok:
+        status["reason"] = "scan file written but index update failed"
     return status
 
 
@@ -838,6 +876,12 @@ def _merge_state_text(name: str, local_text: str, remote_text: Optional[str] = N
         def _identity(item):
             if not isinstance(item, dict):
                 return None
+            # The governed promotion ledger is append-only: each decision
+            # is its own record, keyed by decision_id. Identity by
+            # signal_id would collapse a promote + a later demote for the
+            # same signal into one record and erase the supersession.
+            if name == "veil_promotion_decisions.json" and item.get("decision_id"):
+                return ("decision_id", item["decision_id"])
             if item.get("vault_id"):
                 return ("vault_id", item["vault_id"])
             if item.get("scan_id") and item.get("source_id"):
@@ -873,6 +917,12 @@ def persist_state_files() -> dict:
         "veil_trajectories.json": config.VEIL_TRAJECTORIES_PATH,
         "vara_drift_log.json": config.DRIFT_LOG_PATH,
         "differential_state.json": config.DIFFERENTIAL_STATE_PATH,
+        # Governed Veil promotion ledger + tombstone archive (operator
+        # ruling 2026-12-12, transition-veil-promotion-d25): decisions
+        # must survive instance recycling like the drift log, or a
+        # promotion decision evaporates with its instance.
+        "veil_promotion_decisions.json": config.VARA_DATA_ROOT / "veil_promotion_decisions.json",
+        "veil_tombstone_archive.json": config.VARA_DATA_ROOT / "veil_tombstone_archive.json",
     }
     for name, path in mapping.items():
         if not path.is_file():
@@ -925,13 +975,14 @@ def hydrate_from_durable() -> dict:
     # Vercel; the repo-relative fallback made the shadowing real.)
     config.VARA_DATA_ROOT.mkdir(parents=True, exist_ok=True)
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json", "differential_state.json"):
+    for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json",
+                 "differential_state.json", "veil_promotion_decisions.json", "veil_tombstone_archive.json"):
         dest = config.VARA_DATA_ROOT / name
         remote_text = _store_get_text(_state_path(name))
-        if remote_text is None:
+        if not remote_text or not remote_text.strip():
             continue
         try:
-            if dest.exists():
+            if dest.exists() and dest.stat().st_size > 0:
                 # Reconcile every durable state file into an existing warm
                 # instance, not only Veil. Otherwise read-only requests can
                 # observe stale Vault-signal, trajectory, or drift state
@@ -946,6 +997,9 @@ def hydrate_from_durable() -> dict:
                     # Preserve the local hot cache if either side is malformed.
                     pass
                 continue
+            # Missing, or an empty file poisoned by the pre-fix hydrate
+            # (which wrote "" for unservable >1 MB GitHub blobs): write
+            # the durable copy directly instead of skipping it.
             dest.write_text(remote_text, encoding="utf-8")
             result["hydrated_state"] += 1
         except OSError:
@@ -956,10 +1010,18 @@ def hydrate_from_durable() -> dict:
         if not filename:
             continue
         dest = config.OUTPUT_DIR / filename
-        if dest.exists():
+        # An existing non-empty file is already hydrated. An existing
+        # EMPTY file is poison from the pre-fix hydrate (which wrote ""
+        # for unservable >1 MB GitHub blobs) — re-hydrate it, don't skip it.
+        if dest.exists() and dest.stat().st_size > 0:
             continue
         text = _store_get_text(_scan_path(filename))
-        if text is None:
+        if not text or not text.strip():
+            continue
+        try:
+            json.loads(text)
+        except Exception:
+            logger.warning("durable hydrate: scan %s is not valid JSON; skipping", filename)
             continue
         try:
             dest.write_text(text, encoding="utf-8")

@@ -67,7 +67,11 @@ def _run_scan(tmp_path, monkeypatch, planes_signals, active_planes, **cfg_over):
             dict(s) for s in planes_signals.get(plane, [])
         ],
     )
-    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, []))
+    # stage_cluster returns (signals, clusters, status) since F-07.
+    monkeypatch.setattr(
+        vara_scan, "stage_cluster",
+        lambda signals, config: (signals, [], {"status": "zero_clusters", "error": None, "clusters": 0}),
+    )
     cfg = vara_scan.VaraConfig(
         keywords=["AI", "agentic", "compute"], sweep_depth_hours=24,
         active_planes=active_planes, scan_label="plane-floor-test",
@@ -100,7 +104,7 @@ def test_nontech_plane_binds_via_floor(tmp_path, monkeypatch):
     planes = report.instrument["planes"]
     assert planes["social"] == {
         "harvested": 4, "kept": 4, "sentinel_passed": 4,
-        "veil_promoted": 0, "vault_committed": 0, "canonized": 0,
+        "veil_promoted": 0, "veil_review_due": 0, "vault_committed": 0, "canonized": 0,
         "pruned": 0, "blocked": 0, "veil_held": 0, "plane_bind_floor": 4,
     }
     assert planes["tech"]["harvested"] == 2

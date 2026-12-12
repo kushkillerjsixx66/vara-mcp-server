@@ -512,3 +512,155 @@ def test_get_scan_exact_match_wins_over_prefix_sibling(tmp_path, monkeypatch):
             _json.dumps(_mk_report(sid)))
     result = tools.vara_get_scan({"scan_id": "abcd1234"})
     assert result.get("scan_id") == "abcd1234"
+
+
+# ─── F-05 / D-16 close-out ─────────────────────────────────────────────────
+# GitHub Contents API returns no content for files over 1 MB
+# (encoding "none"), which made every large durable scan unservable
+# while the index still listed it. The blob fallback, the hydrate
+# poison guard, and the persisted flag split are all exercised here
+# against a fake GitHub API — no live network, no credentials.
+
+import base64
+
+
+def _b64(text: str) -> str:
+    return base64.b64encode(text.encode("utf-8")).decode("ascii")
+
+
+@pytest.fixture()
+def github_backend(tmp_path, monkeypatch):
+    """GitHub backend against a fake Contents/Blob API.
+
+    The index is small (base64 inline); the scan file is 2.7 MB of
+    simulated report (Contents API returns encoding "none" for it, as
+    GitHub does for files over 1 MB) and is only servable via the
+    Git Blob API at its git_url.
+    """
+    from src import config
+
+    report = {
+        "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
+        "scan_label": "fir-030-cycle-2026-12-11",
+        "timestamp": "2026-12-11T18:01:54.789952",
+        "signals": [{"signal_id": "s1"}] * 10,
+    }
+    scan_body = json.dumps(report, indent=2)
+    # Pad past the 1 MB Contents-API limit without changing the JSON.
+    scan_body = scan_body[:-1] + " " * (2_700_000 - len(scan_body)) + "}"
+    index = [{
+        "scan_id": report["scan_id"],
+        "scan_label": report["scan_label"],
+        "timestamp": report["timestamp"],
+        "config_hash": "8729d9490ee9f8b6",
+        "active_planes": ["tech"],
+        "signal_count": 10,
+        "file": "scan_d2b59d11.json",
+    }]
+    state = {"blob_ok": True}
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "github")
+    monkeypatch.setenv("GITHUB_TOKEN", "gh-test-token")
+    monkeypatch.delenv("BLOB_READ_WRITE_TOKEN", raising=False)
+    monkeypatch.setattr(config, "VARA_DATA_ROOT", tmp_path / "data", raising=False)
+    monkeypatch.setattr(config, "OUTPUT_DIR", tmp_path / "data" / "vara_output", raising=False)
+    monkeypatch.setattr(config, "VEIL_HOLD_PATH", tmp_path / "data" / "veil_hold.json", raising=False)
+    monkeypatch.setattr(config, "VAULT_SIGNALS_PATH", tmp_path / "data" / "vault_signals.json", raising=False)
+    monkeypatch.setattr(config, "VEIL_TRAJECTORIES_PATH", tmp_path / "data" / "veil_trajectories.json", raising=False)
+    monkeypatch.setattr(config, "DRIFT_LOG_PATH", tmp_path / "data" / "vara_drift_log.json", raising=False)
+    config.ensure_writable_data_root()
+
+    def fake_http(method, url, *, headers=None, params=None, json_body=None,
+                  content=None, timeout=60.0):
+        assert (headers or {}).get("Authorization") == "Bearer gh-test-token"
+        if "/git/blobs/" in url:
+            if not state["blob_ok"]:
+                return 404, b""
+            payload = {"content": _b64(scan_body), "encoding": "base64",
+                       "size": len(scan_body)}
+            return 200, json.dumps(payload).encode()
+        if url.endswith("/contents/data/archive/index.json"):
+            payload = {"content": _b64(json.dumps(index)), "encoding": "base64",
+                       "size": len(json.dumps(index))}
+            return 200, json.dumps(payload).encode()
+        if url.endswith("/contents/data/archive/scans/scan_d2b59d11.json"):
+            payload = {"content": "", "encoding": "none",
+                       "size": len(scan_body),
+                       "git_url": "https://api.github.com/repos/x/y/git/blobs/deadbeef"}
+            return 200, json.dumps(payload).encode()
+        return 404, b""
+
+    monkeypatch.setattr(durable, "_http_request", fake_http)
+    return {"report": report, "scan_body": scan_body, "index": index, "state": state}
+
+
+def test_github_large_scan_served_via_blob_fallback(github_backend):
+    """F-05 root cause: a >1 MB scan must resolve through the Blob API."""
+    fetched = durable.fetch_durable_scan("d2b59d11")
+    assert fetched is not None
+    assert fetched["scan_id"] == github_backend["report"]["scan_id"]
+    assert fetched["scan_label"] == "fir-030-cycle-2026-12-11"
+    fetched_full = durable.fetch_durable_scan(
+        "d2b59d11-4379-479a-ba87-c36ff8c01830")
+    assert fetched_full is not None and fetched_full["scan_id"] == fetched["scan_id"]
+
+
+def test_github_large_scan_blob_failure_returns_none_and_hydrates_nothing(
+        github_backend, tmp_path):
+    """When even the blob fallback fails, nothing is served and no empty
+    file is written into the hot cache (the old code wrote '')."""
+    from src import config
+
+    github_backend["state"]["blob_ok"] = False
+    assert durable.fetch_durable_scan("d2b59d11") is None
+    result = durable.hydrate_from_durable()
+    assert result["hydrated_scans"] == 0
+    assert not (config.OUTPUT_DIR / "scan_d2b59d11.json").exists()
+
+
+def test_cold_restore_list_get_serve_github_large_scan(github_backend):
+    """Cold-instance restore proof: list -> get -> serve for a durable
+    scan over 1 MB, from an empty data root."""
+    from src import config
+
+    result = durable.hydrate_from_durable()
+    assert result["hydrated_scans"] == 1
+    cached = config.OUTPUT_DIR / "scan_d2b59d11.json"
+    assert cached.exists() and cached.stat().st_size > 1_000_000
+    listed = durable.list_durable_scans()
+    assert listed and listed[0]["scan_id"] == github_backend["report"]["scan_id"]
+    fetched = durable.fetch_durable_scan("d2b59d11")
+    assert fetched is not None and fetched["scan_label"] == "fir-030-cycle-2026-12-11"
+
+
+def test_hydrate_overwrites_poisoned_empty_file(github_backend):
+    """An empty scan file left by the pre-fix hydrate must be
+    re-hydrated, not skipped because it exists."""
+    from src import config
+
+    poisoned = config.OUTPUT_DIR / "scan_d2b59d11.json"
+    poisoned.write_text("", encoding="utf-8")
+    result = durable.hydrate_from_durable()
+    assert result["hydrated_scans"] == 1
+    assert poisoned.stat().st_size > 1_000_000
+    assert json.loads(poisoned.read_text())["scan_id"] == github_backend["report"]["scan_id"]
+
+
+def test_persisted_requires_index_update(local_backend, monkeypatch):
+    """F-05 flag split: persisted is True only when file AND index
+    both succeed; an index failure is explicit, not silent."""
+    report = {"scan_id": "feed1234-0000-0000-0000-000000000000",
+              "scan_label": "persist-split", "timestamp": "2026-12-12T00:00:00",
+              "signals": [{"signal_id": "s1"}]}
+    monkeypatch.setattr(durable, "save_index", lambda entries: False)
+    status = durable.persist_scan_report(report)
+    assert status["persisted"] is False
+    assert status["persisted_file"] is True
+    assert status["index_updated"] is False
+    assert "index" in (status.get("reason") or "")
+
+    monkeypatch.setattr(durable, "save_index", lambda entries: True)
+    monkeypatch.setattr(durable, "load_index", lambda: [report])
+    status = durable.persist_scan_report(report)
+    assert status["persisted"] is True
+    assert status["persisted_file"] is True
+    assert status["index_updated"] is True

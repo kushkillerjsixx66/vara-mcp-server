@@ -306,7 +306,28 @@ def vara_run_scan(arguments: dict) -> dict:
     # the attention-budget accounting travel with the report; the vendor
     # routing disposition is preserved as provenance, not as the verdict.
     result = governance_mod.govern_signals(result)
-    result = govern_operational_report(result, lineage)
+    # Promotion is a real check now, reachable only through a recorded
+    # governed decision (operator ruling 2026-12-12, evidence-only Veil
+    # rule): the ledger path is passed so promotion_allowed can consult
+    # it. Without a recorded decision it stays False.
+    result = govern_operational_report(
+        result,
+        lineage,
+        promotion_decisions_path=str(
+            config.VARA_DATA_ROOT / "veil_promotion_decisions.json"
+        ),
+    )
+    # Gate honesty (audit F-04): the Dec 8 adapter and Dec 10 governance
+    # stage run AFTER scan output is fixed. They are annotation layers,
+    # not gates — they do not veto, re-decide, or re-gate Veil or
+    # Sentinel dispositions. The report says so explicitly, so their
+    # presence cannot be misread as gating. Moving a real gate before
+    # output_signals is fixed is a separate architectural change.
+    result["canonical_conformance"] = result.setdefault("canonical_conformance", {})
+    result["canonical_conformance"]["governance_stage"] = (
+        "annotation_only: runs after scan output is fixed; "
+        "does not gate, veto, or re-decide Veil or Sentinel dispositions"
+    )
     if supervisor_identity and supervisor_runtime:
         veil = CanonicalVeilBoundaryAdapter()
         valid, errors = veil.validate(supervisor_identity, supervisor_runtime)
@@ -578,21 +599,139 @@ def vara_get_veil_state(arguments: dict) -> dict:
     lifecycle_counts = {
         "HELD": sum(1 for entry in all_entries if entry.get("status", "HELD") == "HELD"),
         "PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "PROMOTED"),
+        "GOVERNED_PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "GOVERNED_PROMOTED"),
         "EXPIRED": sum(1 for entry in all_entries if entry.get("status") == "EXPIRED"),
     }
+    # Legacy auto-promotions: promoted under the retired rule, awaiting
+    # disposition through the review queue — never grandfathered.
+    legacy_count = sum(
+        1 for entry in all_entries
+        if entry.get("legacy_promotion") or entry.get("status") == "PROMOTED"
+    )
     entries = [entry for entry in all_entries if entry.get("status", "HELD") == "HELD"]
     if plane:
         entries = [entry for entry in entries if (entry.get("signal") or {}).get("plane") == plane]
     if signal_id:
         entries = [entry for entry in entries if entry.get("signal_id") == signal_id or entry.get("source_id") == signal_id]
 
+    from .veil_promotion import state_source
+
+    source = state_source(hold if isinstance(hold, dict) else {})
     result = {
         "held_count": len(entries),
         "held_entries": entries[:100],
         "lifecycle_counts": lifecycle_counts,
+        "legacy_promoted_awaiting_review": legacy_count,
+        # F-03 honesty: a seed replay is labelled as one, not presented
+        # as current state. "seeded" means every entry is the August
+        # 2026 package seed; "live" means scans have advanced the state.
+        "state_source": source["source"],
+        "state_source_note": source["note"],
     }
     if arguments.get("include_trajectories", True):
         result["trajectories"] = trajectories
+    return result
+
+
+# ─── TOOL: vara_veil_review_queue ────────────────────────────────────────────
+# Governed promotion path (operator ruling 2026-12-12, first-class
+# deliverable — see src/veil_promotion.py). Read-only: lists held
+# signals due for a governed decision, with full observation history,
+# plus legacy auto-promotions awaiting disposition.
+
+def vara_veil_review_queue(arguments: dict) -> dict:
+    from .veil_promotion import review_queue, state_source
+
+    config.ensure_writable_data_root()
+    durable.hydrate_from_durable()
+    hold = _load_json(config.VEIL_HOLD_PATH, {})
+    hold = hold if isinstance(hold, dict) else {}
+    queue = review_queue(hold)
+    plane = arguments.get("plane")
+    if plane:
+        queue = [item for item in queue if item.get("plane") == plane]
+    signal_id = arguments.get("signal_id")
+    if signal_id:
+        queue = [item for item in queue if item.get("signal_id") == signal_id]
+    source = state_source(hold)
+    return {
+        "review_queue_count": len(queue),
+        "review_queue": queue,
+        "legacy_promoted_awaiting_review": sum(
+            1 for item in queue if item.get("legacy_promotion")
+        ),
+        "state_source": source["source"],
+        "state_source_note": source["note"],
+        "rule": (
+            "Evidence-only Veil (operator ruling 2026-12-12): recurrence "
+            "is a trigger for review, never a promotion. Promotion happens "
+            "only via vara_veil_decide, by explicit governed decision."
+        ),
+    }
+
+
+# ─── TOOL: vara_veil_decide ──────────────────────────────────────────────────
+# The explicit governed transition. One recorded decision per call:
+# promote | demote | expire. Requires a named reviewer, a reason, and
+# confirm=True. No Vault commit is executed here under any decision.
+
+def vara_veil_decide(arguments: dict) -> dict:
+    from .veil_promotion import decide
+
+    if not arguments.get("confirm"):
+        return {
+            "error": (
+                "vara_veil_decide requires confirm=True: a governed Veil "
+                "transition must be an explicit, confirmed act"
+            ),
+            "decision": arguments.get("decision"),
+            "signal_id": arguments.get("signal_id"),
+        }
+    config.ensure_writable_data_root()
+    durable.hydrate_from_durable()
+    record = decide(
+        str(arguments.get("signal_id") or ""),
+        str(arguments.get("decision") or ""),
+        str(arguments.get("reviewer") or ""),
+        str(arguments.get("reason") or ""),
+        hold_path=str(config.VEIL_HOLD_PATH),
+        decisions_path=str(config.VARA_DATA_ROOT / "veil_promotion_decisions.json"),
+        commit_decision=str(arguments.get("commit_decision") or "no_commit"),
+        review_by=arguments.get("review_by"),
+        resume_condition=arguments.get("resume_condition"),
+    )
+    try:
+        durable.persist_state_files()
+    except Exception:
+        pass
+    return {"decision": record, "persisted": True}
+
+
+# ─── TOOL: vara_veil_compact ─────────────────────────────────────────────────
+# Tombstone compaction. Dry-run by default; removal only with
+# confirm=True, a named reviewer, and a reason — and only for terminal
+# tombstones with a recorded disposition decision. Removed entries are
+# archived first (reversibility).
+
+def vara_veil_compact(arguments: dict) -> dict:
+    from .veil_promotion import compact_tombstones
+
+    config.ensure_writable_data_root()
+    durable.hydrate_from_durable()
+    result = compact_tombstones(
+        hold_path=str(config.VEIL_HOLD_PATH),
+        decisions_path=str(config.VARA_DATA_ROOT / "veil_promotion_decisions.json"),
+        archive_path=str(config.VARA_DATA_ROOT / "veil_tombstone_archive.json"),
+        reviewer=str(arguments.get("reviewer") or ""),
+        reason=str(arguments.get("reason") or ""),
+        dry_run=not bool(arguments.get("confirm")),
+        confirm=bool(arguments.get("confirm")),
+    )
+    if not result.get("dry_run"):
+        try:
+            durable.persist_state_files()
+        except Exception:
+            pass
     return result
 
 
@@ -773,6 +912,9 @@ TOOL_HANDLERS = {
     "vara_get_scan": vara_get_scan,
     "vara_query_signals": vara_query_signals,
     "vara_get_veil_state": vara_get_veil_state,
+    "vara_veil_review_queue": vara_veil_review_queue,
+    "vara_veil_decide": vara_veil_decide,
+    "vara_veil_compact": vara_veil_compact,
     "vara_generate_fir": vara_generate_fir,
 }
 
