@@ -75,6 +75,7 @@ def _run_scan(tmp_path, monkeypatch, planes_signals, active_planes, **cfg_over):
     cfg = vara_scan.VaraConfig(
         keywords=["AI", "agentic", "compute"], sweep_depth_hours=24,
         active_planes=active_planes, scan_label="plane-floor-test",
+        enable_priority_harvesters=False, enable_differential_harvest=False,
         **cfg_over,
     )
     return vara_scan.run_vara_scan(cfg)

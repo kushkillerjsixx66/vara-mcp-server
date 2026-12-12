@@ -164,6 +164,7 @@ def vara_run_scan(arguments: dict) -> dict:
         "enable_dual_track", "high_novelty_floor", "weak_novelty_floor",
         "plane_bind_floor",
         "enable_multi_timescale", "use_firecrawl",
+        "enable_priority_harvesters", "enable_differential_harvest",
         "extra_rss_feeds", "extra_substacks",
     ):
         if key in arguments:
@@ -234,6 +235,7 @@ def vara_run_scan(arguments: dict) -> dict:
     import vara_scan as vs
     import vara_veil_vault as vvv
     import entity_watchlist as ew
+    import differential_harvest as dh
 
     # Ensure writable state root exists and is seeded from the package tree.
     # On Vercel /var/task is read-only; Veil/Vault/output must live under /tmp.
@@ -250,6 +252,7 @@ def vara_run_scan(arguments: dict) -> dict:
         "veil": getattr(vvv, "VEIL_HOLD_PATH", "veil_hold.json"),
         "watchlist": getattr(ew, "WATCHLIST_PATH", "entity_watchlist_state.json"),
         "drift": getattr(vs, "DRIFT_LOG_PATH", "vara_drift_log.json"),
+        "differential": getattr(dh, "DIFFERENTIAL_STATE_PATH", "differential_state.json"),
     }
     vs.OUTPUT_DIR = str(config.OUTPUT_DIR)
     vvv.VAULT_PATH = str(config.VAULT_SIGNALS_PATH)
@@ -259,6 +262,12 @@ def vara_run_scan(arguments: dict) -> dict:
     # vara_scan.DRIFT_LOG_PATH; retarget it with the other state paths or
     # drift history silently never persists on read-only deployments.
     vs.DRIFT_LOG_PATH = str(config.VARA_DATA_ROOT / "vara_drift_log.json")
+    # Wired enrichment harvesters (transition record
+    # ~/workspace/lattice/transition-vara-wire-harvesters-2026-12-12.md):
+    # the differential watch state lives on the same data root, so a
+    # cold instance hydrates it from the durable backend instead of
+    # re-reporting every watched URL as changed.
+    dh.set_state_path(str(config.DIFFERENTIAL_STATE_PATH))
 
     try:
         report = run_vara_scan(cfg)
@@ -277,6 +286,7 @@ def vara_run_scan(arguments: dict) -> dict:
         vvv.VEIL_HOLD_PATH = original_paths["veil"]
         ew.WATCHLIST_PATH = original_paths["watchlist"]
         vs.DRIFT_LOG_PATH = original_paths["drift"]
+        dh.set_state_path(original_paths["differential"])
 
     if hasattr(report, "__dataclass_fields__"):
         from dataclasses import asdict

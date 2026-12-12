@@ -16,7 +16,21 @@ from dataclasses import dataclass
 
 logger = logging.getLogger("vara.differential")
 
-STATE_PATH = "differential_state.json"
+# State-file location. The bare relative default keeps the module usable
+# standalone; the MCP server retargets this to the configured data root
+# (src/tools.py, same pattern as the drift log) and the durable backend
+# persists it via src/durable.py persist_state_files. Until a durable
+# backend is configured the state is instance-local: a cold instance sees
+# every watched URL as changed once.
+DIFFERENTIAL_STATE_PATH = "differential_state.json"
+STATE_PATH = DIFFERENTIAL_STATE_PATH
+
+
+def set_state_path(path) -> None:
+    """Retarget the differential state file (server data-root wiring)."""
+    global DIFFERENTIAL_STATE_PATH, STATE_PATH
+    DIFFERENTIAL_STATE_PATH = str(path)
+    STATE_PATH = DIFFERENTIAL_STATE_PATH
 
 # Default watched pages (lab blogs, system cards, protocol hubs)
 DEFAULT_WATCH_URLS = [
@@ -28,17 +42,17 @@ DEFAULT_WATCH_URLS = [
 
 
 def load_state() -> dict:
-    if not os.path.exists(STATE_PATH):
+    if not os.path.exists(DIFFERENTIAL_STATE_PATH):
         return {}
     try:
-        with open(STATE_PATH) as f:
+        with open(DIFFERENTIAL_STATE_PATH) as f:
             return json.load(f)
     except Exception:
         return {}
 
 
 def save_state(state: dict) -> None:
-    with open(STATE_PATH, "w") as f:
+    with open(DIFFERENTIAL_STATE_PATH, "w") as f:
         json.dump(state, f, indent=2)
 
 

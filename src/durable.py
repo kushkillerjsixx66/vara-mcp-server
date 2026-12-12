@@ -916,6 +916,7 @@ def persist_state_files() -> dict:
         "veil_hold.json": config.VEIL_HOLD_PATH,
         "veil_trajectories.json": config.VEIL_TRAJECTORIES_PATH,
         "vara_drift_log.json": config.DRIFT_LOG_PATH,
+        "differential_state.json": config.DIFFERENTIAL_STATE_PATH,
         # Governed Veil promotion ledger + tombstone archive (operator
         # ruling 2026-12-12, transition-veil-promotion-d25): decisions
         # must survive instance recycling like the drift log, or a
@@ -975,7 +976,7 @@ def hydrate_from_durable() -> dict:
     config.VARA_DATA_ROOT.mkdir(parents=True, exist_ok=True)
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json",
-                 "veil_promotion_decisions.json", "veil_tombstone_archive.json"):
+                 "differential_state.json", "veil_promotion_decisions.json", "veil_tombstone_archive.json"):
         dest = config.VARA_DATA_ROOT / name
         remote_text = _store_get_text(_state_path(name))
         if not remote_text or not remote_text.strip():

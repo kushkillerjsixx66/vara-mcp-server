@@ -160,6 +160,8 @@ def vara_run_scan(
     weak_novelty_floor: Annotated[float, Field(ge=0.0, le=1.0, description="Novelty score at or above which a signal is held in the Veil instead of discarded.")] = 0.05,
     enable_multi_timescale: Annotated[bool, Field(description="Re-check signals across multiple timescales.")] = True,
     use_firecrawl: Annotated[bool, Field(description="Use Firecrawl to fetch pages that need rendering.")] = False,
+    enable_priority_harvesters: Annotated[bool, Field(description="Run the wired priority-API enrichment harvesters (arXiv + GitHub agent topics).")] = True,
+    enable_differential_harvest: Annotated[bool, Field(description="Run the wired differential lab-page watch enrichment.")] = True,
     generate_fir: Annotated[bool, Field(description="Also generate a Field Intel Report from the scan.")] = False,
     extra_rss_feeds: Annotated[list[str], Field(max_length=50, description="Extra RSS feed URLs to include in the scan (SSRF-guarded).")] | None = None,
     extra_substacks: Annotated[list[str], Field(max_length=50, description="Extra Substack publications to include in the scan.")] | None = None,
@@ -182,6 +184,8 @@ def vara_run_scan(
         "weak_novelty_floor": weak_novelty_floor,
         "enable_multi_timescale": enable_multi_timescale,
         "use_firecrawl": use_firecrawl,
+        "enable_priority_harvesters": enable_priority_harvesters,
+        "enable_differential_harvest": enable_differential_harvest,
         "generate_fir": generate_fir,
         # Caller-supplied feeds: SSRF-guarded at the tool boundary and at
         # the vendor fetch site (private/link-local destinations rejected,

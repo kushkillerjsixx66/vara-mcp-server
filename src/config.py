@@ -41,6 +41,7 @@ VAULT_SIGNALS_PATH = VARA_DATA_ROOT / "vault_signals.json"
 VEIL_HOLD_PATH = VARA_DATA_ROOT / "veil_hold.json"
 VEIL_TRAJECTORIES_PATH = VARA_DATA_ROOT / "veil_trajectories.json"
 DRIFT_LOG_PATH = VARA_DATA_ROOT / "vara_drift_log.json"
+DIFFERENTIAL_STATE_PATH = VARA_DATA_ROOT / "differential_state.json"
 
 HOST = os.environ.get("VARA_MCP_HOST", "0.0.0.0")
 PORT = int(os.environ.get("VARA_MCP_PORT", "8000"))
@@ -124,6 +125,7 @@ _SEED_FILES = (
     "veil_hold.json",
     "veil_trajectories.json",
     "vara_drift_log.json",
+    "differential_state.json",
 )
 
 
