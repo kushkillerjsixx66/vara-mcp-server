@@ -9,6 +9,8 @@ from pydantic import Field
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.docs import get_swagger_ui_html, get_redoc_html
+from fastapi.responses import HTMLResponse
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
@@ -667,6 +669,8 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
     redirect_slashes=False,
+    docs_url=None,
+    redoc_url=None,
 )
 
 app.add_middleware(
@@ -676,6 +680,37 @@ app.add_middleware(
     allow_headers=["*"],
     expose_headers=["Mcp-Session-Id"],
 )
+
+# Custom documentation endpoints with Vercel Web Analytics integration
+@app.get("/docs", include_in_schema=False)
+async def custom_swagger_ui_html():
+    """Swagger UI with Vercel Web Analytics."""
+    html = get_swagger_ui_html(
+        openapi_url=app.openapi_url,
+        title=app.title + " - Swagger UI",
+        oauth2_redirect_url=app.swagger_ui_oauth2_redirect_url,
+        swagger_js_url="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js",
+        swagger_css_url="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css",
+    )
+    # Inject Vercel Web Analytics script
+    analytics_script = '<script defer src="/_vercel/insights/script.js"></script>'
+    html_with_analytics = html.body.decode('utf-8').replace('</head>', f'{analytics_script}</head>')
+    return HTMLResponse(content=html_with_analytics)
+
+
+@app.get("/redoc", include_in_schema=False)
+async def redoc_html():
+    """ReDoc documentation with Vercel Web Analytics."""
+    html = get_redoc_html(
+        openapi_url=app.openapi_url,
+        title=app.title + " - ReDoc",
+        redoc_js_url="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js",
+    )
+    # Inject Vercel Web Analytics script
+    analytics_script = '<script defer src="/_vercel/insights/script.js"></script>'
+    html_with_analytics = html.body.decode('utf-8').replace('</head>', f'{analytics_script}</head>')
+    return HTMLResponse(content=html_with_analytics)
+
 
 # Health belongs to the parent app, not the mounted MCP sub-application.
 # This keeps the documented probe stable at /health, outside /api/mcp/.
