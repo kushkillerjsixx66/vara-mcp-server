@@ -86,7 +86,12 @@ mcp = FastMCP(
         "readable Field Intel Report. Signals too weak to pass when first "
         "seen are not thrown away — they are held in the Veil, a watch list "
         "tracked over time; vara_get_veil_state shows what is being held. "
-        "Held signals are unverified by definition.\n\n"
+        "Held signals are unverified by definition. The Veil is evidence-only "
+        "(operator ruling 2026-12-12): recurrence is a trigger for review, "
+        "never a promotion — vara_veil_review_queue lists signals due for a "
+        "governed decision with their full history, and vara_veil_decide "
+        "promotes only by an explicit, recorded decision naming a reviewer "
+        "and a reason. No Vault commit is executed by this server.\n\n"
         "Practical notes: vara_run_scan performs live network work and can "
         "take a while; all other tools are fast reads. Scan history is kept "
         "in the configured durable archive when storage is enabled, with an "
@@ -300,6 +305,99 @@ def vara_get_veil_state(
         "include_trajectories": include_trajectories,
     }
     return _call("vara_get_veil_state", {k: v for k, v in arguments.items() if v is not None})
+
+
+@mcp.tool(
+    title="Veil review queue",
+    description=(
+        "List held Veil signals due for a governed decision, with their "
+        "full observation history — signals that recurred at the review "
+        "threshold, plus records promoted under the retired auto-promote "
+        "rule and awaiting disposition. Evidence-only Veil (operator "
+        "ruling 2026-12-12): recurrence is a trigger for review, never "
+        "a promotion. A signal must be reviewable here before it can be "
+        "promoted, and promotion happens only via vara_veil_decide."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=False,
+    ),
+)
+def vara_veil_review_queue(
+    plane: Annotated[str | None, Field(description="Only review-due signals from this plane (source category).")] = None,
+    signal_id: Annotated[str | None, Field(description="One review-due signal to show, by signal ID.")] = None,
+) -> Any:
+    arguments = {"plane": plane, "signal_id": signal_id}
+    return _call("vara_veil_review_queue", {k: v for k, v in arguments.items() if v is not None})
+
+
+@mcp.tool(
+    title="Decide a Veil promotion",
+    description=(
+        "Execute one explicit governed Veil transition: promote, demote, "
+        "or expire a signal from the Veil review queue. Requires a named "
+        "reviewer, a reason, and confirm=True. Promotion moves the signal "
+        "to a governed-promoted tombstone and records the decision "
+        "(reviewer, reason, commit decision) in the decision ledger; it "
+        "never writes to any Vault. commit_decision 'vault_commit_requested' "
+        "records a handoff request for the canonical Vault pipeline only."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=False,
+        idempotent_hint=False,
+        open_world_hint=False,
+    ),
+)
+def vara_veil_decide(
+    signal_id: Annotated[str, Field(description="Signal ID from the Veil review queue.")],
+    decision: Annotated[Literal["promote", "demote", "expire"], Field(description="Governed transition to execute.")],
+    reviewer: Annotated[str, Field(description="Named reviewer / authority making this decision (required).")],
+    reason: Annotated[str, Field(description="Why this decision is being made (required).")],
+    commit_decision: Annotated[Literal["no_commit", "vault_commit_requested"], Field(description="Vault-commit choice for a promotion: explicit no-commit, or a handoff request to the canonical Vault pipeline (never executed here).")] = "no_commit",
+    review_by: Annotated[str | None, Field(description="Who reviews the Vault handoff, when commit_decision is vault_commit_requested (required then).")] = None,
+    resume_condition: Annotated[str | None, Field(description="Condition under which this decision should be re-evaluated.")] = None,
+    confirm: Annotated[bool, Field(description="Must be True: a governed Veil transition must be an explicit, confirmed act.")] = False,
+) -> Any:
+    arguments = {
+        "signal_id": signal_id,
+        "decision": decision,
+        "reviewer": reviewer,
+        "reason": reason,
+        "commit_decision": commit_decision,
+        "review_by": review_by,
+        "resume_condition": resume_condition,
+        "confirm": confirm,
+    }
+    return _call("vara_veil_decide", {k: v for k, v in arguments.items() if v is not None})
+
+
+@mcp.tool(
+    title="Compact Veil tombstones",
+    description=(
+        "Remove terminal Veil tombstones that already have a recorded "
+        "disposition decision. Dry-run by default (lists what would be "
+        "removed). Removal requires confirm=True, a named reviewer, and "
+        "a reason; removed entries are archived first, so compaction is "
+        "reversible. Tombstones without a disposition decision are never "
+        "removed."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=True,
+        idempotent_hint=False,
+        open_world_hint=False,
+    ),
+)
+def vara_veil_compact(
+    reviewer: Annotated[str, Field(description="Named reviewer authorizing the compaction (required).")],
+    reason: Annotated[str, Field(description="Why these tombstones are being compacted (required).")],
+    confirm: Annotated[bool, Field(description="Must be True to actually remove anything; False (default) is a dry run.")] = False,
+) -> Any:
+    arguments = {"reviewer": reviewer, "reason": reason, "confirm": confirm}
+    return _call("vara_veil_compact", {k: v for k, v in arguments.items() if v is not None})
 
 
 @mcp.tool(

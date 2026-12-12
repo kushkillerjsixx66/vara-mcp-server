@@ -437,7 +437,7 @@ def stage_cluster(signals: list, config: VaraConfig) -> tuple:
 def _empty_plane_entry() -> dict:
     return {
         "harvested": 0, "kept": 0, "sentinel_passed": 0,
-        "veil_promoted": 0, "vault_committed": 0, "canonized": 0,
+        "veil_promoted": 0, "veil_review_due": 0, "vault_committed": 0, "canonized": 0,
         "pruned": 0, "blocked": 0, "veil_held": 0,
         "plane_bind_floor": 0,
     }
@@ -455,9 +455,11 @@ def _build_instrument(
     ``harvested`` = signals the plane produced that reached the track
     split; ``kept`` = signals that entered a track (high or weak —
     including any admitted by the plane bind floor); ``sentinel_passed``
-    and ``veil_promoted`` remain scan-output eligibility states. Vault
-    commitment and canonization remain zero because this runtime does not
-    execute those authority-bearing transitions.
+    remains a scan-output eligibility state, and ``veil_review_due``
+    counts held signals that reached the review threshold. ``veil_promoted``
+    is always 0 under the evidence-only Veil rule (operator ruling
+    2026-12-12). Vault commitment and canonization remain zero because
+    this runtime does not execute those authority-bearing transitions.
 
     Live-pipeline stage mapping (transplant note): live main runs the
     strict entity-filter stage (98d130c) BETWEEN harvest and the track
@@ -494,8 +496,8 @@ def _build_instrument(
         disp = sig.get("disposition", "harvested")
         if disp == "sentinel_passed":
             entry["sentinel_passed"] += 1
-        elif disp == "promoted":
-            entry["veil_promoted"] += 1
+        elif disp == "veil_held" and sig.get("veil_review_due"):
+            entry["veil_review_due"] = entry.get("veil_review_due", 0) + 1
         elif disp == "pruned":
             entry["pruned"] += 1
         elif disp == "blocked":
@@ -547,6 +549,22 @@ def _build_instrument(
     if entity_filter_stats:
         instrument["entity_filter"] = entity_filter_stats
     return instrument
+
+
+def compose_output_signals(passed: list, veil_report) -> list:
+    """Compose a scan's output signals under the evidence-only Veil rule.
+
+    Output signals are the Sentinel-passed set ONLY. Veil-held signals —
+    including signals that reached the review threshold — stay held; they
+    are never merged into the output. Under the evidence-only rule
+    (operator ruling 2026-12-12, transition-veil-promotion-d25),
+    ``veil_report.promoted_signals`` is always empty, and this function
+    ignores it by construction: a future caller that re-adds a merge here
+    would have to change this function, not a call site, and the tests
+    assert the exclusion. Promotion happens only by an explicit governed
+    transition (src/veil_promotion.py), never as a scan-output side effect.
+    """
+    return list(passed or [])
 
 
 def run_vara_scan(config: VaraConfig) -> VaraScanReport:
@@ -659,7 +677,9 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
                 if p not in set(acquisition.get("failed_planes", []))
             ],
         )
-        output_signals = passed + list(getattr(veil_report, "promoted_signals", []) or [])
+        output_signals = compose_output_signals(
+            handoff_high["passed_signals"] + handoff_weak["passed_signals"], veil_report
+        )
         sentinel_summary = {
             "high": {"passed": sentinel_high.passed, "blocked": sentinel_high.blocked,
                       "deferred": sentinel_high.deferred, "pruned": sentinel_high.pruned},
@@ -681,7 +701,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
                 if p not in set(acquisition.get("failed_planes", []))
             ],
         )
-        output_signals = handoff["passed_signals"] + list(getattr(veil_report, "promoted_signals", []) or [])
+        output_signals = compose_output_signals(handoff["passed_signals"], veil_report)
         sentinel_summary = {
             "sentinel_id": sentinel_report.sentinel_id,
             "passed": sentinel_report.passed, "blocked": sentinel_report.blocked,
@@ -691,32 +711,28 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
 
     # Defect C: record every harvested signal's disposition on the signal
     # itself. The same dict objects flow through every stage, so object
-    # identity is the join key. Precedence: promoted > passed > veil_held
-    # (deferred, still held) > blocked > pruned > below-floor pruned.
-    promoted_ids = {id(s) for s in (getattr(veil_report, "promoted_signals", []) or [])}
+    # identity is the join key. Precedence under the evidence-only Veil
+    # rule (operator ruling 2026-12-12): passed > veil_held (deferred,
+    # still held) > blocked > pruned > below-floor pruned. There is no
+    # "promoted" disposition in a scan: promotion happens only by an
+    # explicit governed transition (src/veil_promotion.py), never as a
+    # scan-output side effect. A held signal that reached the review
+    # threshold keeps disposition "veil_held" and gains the flag
+    # "veil_review_due": True, so the review queue can find it.
     passed_ids = {id(s) for r in sentinel_reports for s in r.passed_signals}
     deferred_ids = {id(s) for r in sentinel_reports for s in r.deferred_signals}
     blocked_ids = {id(s) for r in sentinel_reports for s in r.blocked_signals}
     pruned_ids = {id(s) for r in sentinel_reports for s in r.pruned_signals}
-    # Identity-level reconciliation (audit 2026-11-27, finding M4): run_veil
-    # dedupes the deferred list by signal_id, keeping the first dict per
-    # identity. A promoted signal's same-signal_id twin dict therefore fails
-    # the object-identity test above and would be stamped veil_held while
-    # its identity sits in the output as promoted. Disposition is a property
-    # of the signal identity, not of one dict object: reconcile by
-    # signal_id after the object-identity pass.
-    promoted_sids = {
+    review_due_sids = {
         s.get("signal_id")
-        for s in (getattr(veil_report, "promoted_signals", []) or [])
+        for s in (getattr(veil_report, "review_due_signals", []) or [])
         if isinstance(s, dict) and s.get("signal_id")
     }
     all_harvested = clustered + below_floor
     for sig in all_harvested:
         if not isinstance(sig, dict):
             continue
-        if id(sig) in promoted_ids:
-            sig["disposition"] = "promoted"
-        elif id(sig) in passed_ids:
+        if id(sig) in passed_ids:
             sig["disposition"] = "sentinel_passed"
         elif id(sig) in deferred_ids:
             sig["disposition"] = "veil_held"
@@ -728,12 +744,8 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
             sig["disposition"] = "pruned"
         else:
             sig.setdefault("disposition", "harvested")
-        if (
-            sig.get("disposition") == "veil_held"
-            and sig.get("signal_id")
-            and sig["signal_id"] in promoted_sids
-        ):
-            sig["disposition"] = "promoted"
+        if sig.get("signal_id") in review_due_sids:
+            sig["veil_review_due"] = True
     # Counts are per identity: a signal_id appearing as twin dicts counts
     # once, under its reconciled disposition. Signals without a signal_id
     # count individually, as before.
@@ -772,16 +784,20 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         sentinel=sentinel_summary,
         routing={
             "harvested": len(all_harvested),
-            # Sentinel passage and Veil promotion are output eligibility, not
-            # a Vault write. This vendored runtime deliberately withholds the
-            # canonical commit functions.
+            # Sentinel passage is output eligibility, not a Vault write.
+            # This vendored runtime deliberately withholds the canonical
+            # commit functions. Under the evidence-only Veil rule
+            # (operator ruling 2026-12-12) Veil promotion is never scan
+            # output: "veil_promoted" is always 0 in a scan report, and
+            # review-due held signals are counted separately.
             "vault_bound": 0,  # Deprecated compatibility field; always zero.
             "sentinel_passed": len(passed) if config.enable_dual_track else sentinel_report.passed,
             "vault_committed": 0,
             "canonized": 0,
             "scan_output": len(output_signals),
             "veil_held": len(getattr(veil_report, "held_entries", []) or []),
-            "veil_promoted": getattr(veil_report, "promoted", 0),
+            "veil_promoted": 0,  # Evidence-only rule: run_veil never promotes.
+            "veil_review_due": len(getattr(veil_report, "review_due_signals", []) or []),
             "states": disposition_counts,
             **({"entity_filter": entity_filter_stats} if entity_filter_stats else {}),
         },

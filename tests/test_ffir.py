@@ -129,7 +129,7 @@ def fake_vendor(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "vara_veil_vault", vvv)
     monkeypatch.setitem(sys.modules, "entity_watchlist", ew)
     monkeypatch.setattr(tools.lineage_mod, "enrich_report", lambda r: r)
-    monkeypatch.setattr(tools, "govern_operational_report", lambda r, lineage=None: r)
+    monkeypatch.setattr(tools, "govern_operational_report", lambda r, lineage=None, **kwargs: r)
     monkeypatch.setattr(config, "SCAN_BUDGET_ENABLED", True)
     return tmp_path
 

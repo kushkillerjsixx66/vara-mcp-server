@@ -100,7 +100,7 @@ def test_nontech_plane_binds_via_floor(tmp_path, monkeypatch):
     planes = report.instrument["planes"]
     assert planes["social"] == {
         "harvested": 4, "kept": 4, "sentinel_passed": 4,
-        "veil_promoted": 0, "vault_committed": 0, "canonized": 0,
+        "veil_promoted": 0, "veil_review_due": 0, "vault_committed": 0, "canonized": 0,
         "pruned": 0, "blocked": 0, "veil_held": 0, "plane_bind_floor": 4,
     }
     assert planes["tech"]["harvested"] == 2

@@ -213,24 +213,53 @@ def govern_operational_report(
     report: dict[str, Any],
     lineage: list[dict[str, Any]] | None,
     store_root: str | None = None,
+    promotion_decisions_path: str | None = None,
 ) -> dict[str, Any]:
     """Apply canonical integrity/promotion semantics without local Vault writes.
 
     store_root is retained as a compatibility argument for the current MCP
     call path. It is intentionally ignored. Canonical persistence belongs
     to the governed Vault scan pipeline.
+
+    promotion_decisions_path, when supplied, points at the governed
+    promotion decision ledger (src/veil_promotion.py). promotion_allowed
+    is then a REAL check, reachable only through a recorded governed
+    promote decision for a signal in this report — never hardcoded.
+    Without a ledger path it stays False, as before.
     """
     del store_root
 
     canonical, _ = project_operational_report(report, lineage)
     valid, errors = CanonicalVaraIntegrity().validate(canonical)
-    promotion_allowed = valid and CanonicalVaraPromoter().should_promote(canonical)
+    # Promotion is allowed only for signals with a recorded governed
+    # promote decision (operator ruling 2026-12-12, evidence-only Veil
+    # rule). Lineage must be present and integrity valid; lineage is
+    # still never marked verified by this path (no trusted verifier is
+    # connected), so a handoff records eligibility, never execution.
+    reviewed_promotions: list[str] = []
+    if promotion_decisions_path:
+        try:
+            from .veil_promotion import promotion_allowed as _promotion_allowed
+
+            reviewed_promotions = [
+                str(signal.get("key") or "")
+                for signal in canonical.weak_signals
+                if _promotion_allowed(signal.get("key") or "", promotion_decisions_path)
+            ]
+        except Exception:
+            reviewed_promotions = []
+    promotion_allowed = bool(valid and canonical.lineage and reviewed_promotions)
     promotion_blockers: list[str] = []
     if not canonical.lineage:
         promotion_blockers.append("caller-supplied lineage is missing")
     elif not canonical.lineage_verified:
         promotion_blockers.append(
             "trusted canonical lineage verifier is unavailable; caller-supplied fields do not prove authority"
+        )
+    if canonical.lineage and valid and not reviewed_promotions:
+        promotion_blockers.append(
+            "no recorded governed promote decision exists for any signal in this report "
+            "(promotion requires an explicit decision via the Veil review queue)"
         )
 
     result = dict(report)
@@ -246,6 +275,7 @@ def govern_operational_report(
         "lineage_verified": canonical.lineage_verified,
         "integrity_valid": valid,
         "promotion_allowed": promotion_allowed,
+        "reviewed_promotions": reviewed_promotions,
         "errors": errors,
         "promotion_blockers": promotion_blockers,
     }

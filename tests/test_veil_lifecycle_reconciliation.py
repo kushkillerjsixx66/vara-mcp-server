@@ -24,9 +24,12 @@ def _signal():
     }
 
 
-def test_promoted_lifecycle_is_tombstoned_and_reappearance_starts_new_lifecycle(
+def test_second_sighting_flags_review_due_and_stays_held_no_tombstone(
     monkeypatch, tmp_path
 ):
+    """Evidence-only rule (operator ruling 2026-12-12): a second sighting
+    flags the signal for governed review; it does NOT promote it, change
+    its status, or move it to a tombstone. It stays HELD."""
     state = tmp_path / "veil_hold.json"
     monkeypatch.setattr(veil, "VEIL_HOLD_PATH", str(state))
 
@@ -36,19 +39,24 @@ def test_promoted_lifecycle_is_tombstoned_and_reappearance_starts_new_lifecycle(
     original_lifecycle = original.lifecycle_id
 
     second = veil.run_veil([_signal()], "scan-2")
-    assert second.promoted == 1
+    assert second.promoted == 0
+    assert second.promoted_signals == []
+    assert len(second.review_due_signals) == 1
+    assert second.review_due_signals[0]["signal_id"] == "sig:veil-test"
     stored = json.loads(state.read_text())
-    tombstones = [v for k, v in stored.items() if k.startswith("__terminal__:")]
-    assert len(tombstones) == 1
-    assert tombstones[0]["status"] == "PROMOTED"
-    assert tombstones[0]["lifecycle_id"] == original_lifecycle
+    assert not [k for k in stored if k.startswith("__terminal__:")]
+    active = veil.load_veil_hold()["sig:veil-test"]
+    assert active.status == "HELD"
+    assert active.lifecycle_id == original_lifecycle
+    assert active.review_due is True
+    assert any(e["event"] == "review_due" for e in active.observations)
 
     third = veil.run_veil([_signal()], "scan-3")
-    active = veil.load_veil_hold()["sig:veil-test"]
+    assert third.promoted == 0
     assert third.held_over == 1
+    active = veil.load_veil_hold()["sig:veil-test"]
     assert active.status == "HELD"
-    assert active.lifecycle_id != original_lifecycle
-    assert any(k.startswith("__terminal__:") for k in veil.load_veil_hold())
+    assert active.lifecycle_id == original_lifecycle
 
 
 def test_expired_lifecycle_is_retained_as_tombstone(monkeypatch, tmp_path):
@@ -178,7 +186,10 @@ def test_veil_state_counts_only_active_held_entries(monkeypatch, tmp_path):
     result = tools.vara_get_veil_state({"include_trajectories": False})
     assert result["held_count"] == 1
     assert len(result["held_entries"]) == 1
-    assert result["lifecycle_counts"] == {"HELD": 1, "PROMOTED": 1, "EXPIRED": 0}
+    assert result["lifecycle_counts"] == {"HELD": 1, "PROMOTED": 1, "GOVERNED_PROMOTED": 0, "EXPIRED": 0}
+    # Legacy auto-promotions are surfaced as awaiting disposition, and
+    # the state is labelled seeded-or-live, never silently current.
+    assert result["legacy_promoted_awaiting_review"] == 1
 
 
 def test_durable_merge_counts_distinct_trailing_missed_scan_events():
@@ -322,10 +333,13 @@ def test_missed_scans_accrue_only_on_observed_planes(monkeypatch, tmp_path):
     assert report.expired == 1
 
 
-def test_observed_planes_still_promotes_on_recurrence(monkeypatch, tmp_path):
+def test_observed_planes_flag_review_due_on_recurrence(monkeypatch, tmp_path):
+    """Evidence-only rule: an observed-plane recurrence flags review_due;
+    it does not promote."""
     state = tmp_path / "veil_hold.json"
     monkeypatch.setattr(veil, "VEIL_HOLD_PATH", str(state))
 
     veil.run_veil([_signal()], "scan-1", observed_planes=["tech"])
     second = veil.run_veil([_signal()], "scan-2", observed_planes=["tech"])
-    assert second.promoted == 1
+    assert second.promoted == 0
+    assert len(second.review_due_signals) == 1
