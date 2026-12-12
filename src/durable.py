@@ -876,6 +876,12 @@ def _merge_state_text(name: str, local_text: str, remote_text: Optional[str] = N
         def _identity(item):
             if not isinstance(item, dict):
                 return None
+            # The governed promotion ledger is append-only: each decision
+            # is its own record, keyed by decision_id. Identity by
+            # signal_id would collapse a promote + a later demote for the
+            # same signal into one record and erase the supersession.
+            if name == "veil_promotion_decisions.json" and item.get("decision_id"):
+                return ("decision_id", item["decision_id"])
             if item.get("vault_id"):
                 return ("vault_id", item["vault_id"])
             if item.get("scan_id") and item.get("source_id"):
@@ -910,6 +916,12 @@ def persist_state_files() -> dict:
         "veil_hold.json": config.VEIL_HOLD_PATH,
         "veil_trajectories.json": config.VEIL_TRAJECTORIES_PATH,
         "vara_drift_log.json": config.DRIFT_LOG_PATH,
+        # Governed Veil promotion ledger + tombstone archive (operator
+        # ruling 2026-12-12, transition-veil-promotion-d25): decisions
+        # must survive instance recycling like the drift log, or a
+        # promotion decision evaporates with its instance.
+        "veil_promotion_decisions.json": config.VARA_DATA_ROOT / "veil_promotion_decisions.json",
+        "veil_tombstone_archive.json": config.VARA_DATA_ROOT / "veil_tombstone_archive.json",
     }
     for name, path in mapping.items():
         if not path.is_file():
@@ -962,7 +974,8 @@ def hydrate_from_durable() -> dict:
     # Vercel; the repo-relative fallback made the shadowing real.)
     config.VARA_DATA_ROOT.mkdir(parents=True, exist_ok=True)
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json"):
+    for name in ("vault_signals.json", "veil_hold.json", "veil_trajectories.json", "vara_drift_log.json",
+                 "veil_promotion_decisions.json", "veil_tombstone_archive.json"):
         dest = config.VARA_DATA_ROOT / name
         remote_text = _store_get_text(_state_path(name))
         if not remote_text or not remote_text.strip():
