@@ -5,7 +5,7 @@
     "url": "https://openai.com/blog/rss.xml"
   },
   "anthropic_news": {
-    "hash": "c87f6c42548fec701c34c8c9",
+    "hash": "f32540fe77c8d96366316a73",
     "etag": "",
     "url": "https://www.anthropic.com/news"
   },
@@ -15,7 +15,7 @@
     "url": "https://deepmind.google/discover/blog/"
   },
   "meta_ai_blog": {
-    "hash": "4735bc1036e8cbaaf9cfc3b5",
+    "hash": "c38cc8e690ba4981a17e0955",
     "etag": "",
     "url": "https://ai.meta.com/blog/"
   }
