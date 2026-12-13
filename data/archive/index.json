@@ -1,5 +1,22 @@
 [
   {
+    "scan_id": "0a5f81f3-4dda-47b8-9b8a-1025dda09075",
+    "scan_label": "OpenAI monitor-suppression focused corroboration \u2014 2026-12-13",
+    "timestamp": "2026-12-13T20:03:49.570210",
+    "config_hash": "a85a8489be3eb80d",
+    "active_planes": [
+      "tech",
+      "scientific",
+      "adjacent_possible",
+      "social",
+      "firecrawl"
+    ],
+    "signal_count": 37,
+    "all_signal_count": 37,
+    "null_result": false,
+    "file": "scan_0a5f81f3.json"
+  },
+  {
     "scan_id": "5ac28a33-a530-44ff-9ff6-d36e284d2445",
     "scan_label": "OpenAI targeted weak-signal scan \u2014 2026-12-13",
     "timestamp": "2026-12-13T19:57:55.402930",
