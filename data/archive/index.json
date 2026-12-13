@@ -1,5 +1,22 @@
 [
   {
+    "scan_id": "5ac28a33-a530-44ff-9ff6-d36e284d2445",
+    "scan_label": "OpenAI targeted weak-signal scan \u2014 2026-12-13",
+    "timestamp": "2026-12-13T19:57:55.402930",
+    "config_hash": "a89face8593921b0",
+    "active_planes": [
+      "social",
+      "scientific",
+      "tech",
+      "economic",
+      "adjacent_possible"
+    ],
+    "signal_count": 39,
+    "all_signal_count": 39,
+    "null_result": false,
+    "file": "scan_5ac28a33.json"
+  },
+  {
     "scan_id": "d2b59d11-4379-479a-ba87-c36ff8c01830",
     "scan_label": "fir-030-cycle-2026-12-11",
     "timestamp": "2026-12-11T18:01:54.789952",
