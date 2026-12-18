@@ -21821,896 +21821,6 @@
     "review_due": false,
     "legacy_promotion": false
   },
-  "sig:d41d2ccde4cf7c2c": {
-    "source_id": "src:0365ac01683a2094",
-    "signal": {
-      "source_id": "src:0365ac01683a2094",
-      "observation_id": "obs:c57eea72f95ecc40",
-      "signal_id": "sig:d41d2ccde4cf7c2c",
-      "plane": "tech",
-      "content": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxQS3NtTjlXV1ZLd25TWm4zSVVYeko4VXdfRnN3WlZvRC05cXN4MEVYZzhXdllHelBER2ZEMGhRQ3A5RXRLMFdSVjl2QnJ4U2Q5MndFYUZmQjQzbVVtMktVeGlLcHlZQ2lkYlVQYWFOREQ2U2pPczNEZUFJR2RsSWNvb0J3ZXpCa1pwOGFHWWJJSGR0aENQQTFGeWI4SnFVMVhWaS10aVY5Vk5PWW5lZzZWY0pmQkZSSmhpOVE?oc=5\" target=\"_blank\">Google Knew Schools And Parents Wouldn't Like Gemini Being Forced On Kids, Report Says</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Engadget</font></li><li><a href=\"https://new",
-      "title": "Google Knew Schools And Parents Wouldn't Like Gemini Being Forced On Kids, Report Says - Engadget",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQS3NtTjlXV1ZLd25TWm4zSVVYeko4VXdfRnN3WlZvRC05cXN4MEVYZzhXdllHelBER2ZEMGhRQ3A5RXRLMFdSVjl2QnJ4U2Q5MndFYUZmQjQzbVVtMktVeGlLcHlZQ2lkYlVQYWFOREQ2U2pPczNEZUFJR2RsSWNvb0J3ZXpCa1pwOGFHWWJJSGR0aENQQTFGeWI4SnFVMVhWaS10aVY5Vk5PWW5lZzZWY0pmQkZSSmhpOVE?oc=5",
-      "raw_velocity": 0.9595,
-      "relevance_score": 0.1852,
-      "velocity_score": 1.0,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:0365ac01683a2094",
-      "content_hash": "647ba2a728195a1b6d930ac31b8019762e37565af2b1298943ae2084ff6072ff",
-      "novelty_score": 0.1852,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:c57eea72f95ecc40",
-    "signal_id": "sig:d41d2ccde4cf7c2c",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "f93ab919-2487-4001-8587-ad32a2ae9560",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:da091f09779d9992": {
-    "source_id": "src:367968513cfc41c5",
-    "signal": {
-      "source_id": "src:367968513cfc41c5",
-      "observation_id": "obs:e5ceb92a17143e98",
-      "signal_id": "sig:da091f09779d9992",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxPLWJTVmdNMWZTM01GNnlYR0Y4LW15Y0JDLW13RExGOW04N205VGZDZEVRLVlvZmRfQktSUGpybDBTc1Y0OVQ3Nm5QNTI1VU1jeHczZ0JlOWY4SHpwS0xYYzFKRWtTSTJyLTdLQnRkb2RNZExvckhmM0REY0JqUkZtTm4zNmdSSkFCYU9PbzJZWHZGV3R4eUIxN2dB?oc=5\" target=\"_blank\">Galaxy S27 could show special Live Updates for 20 AI agent apps, including Gemini and Claude (Updated)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Android Authority</font>",
-      "title": "Galaxy S27 could show special Live Updates for 20 AI agent apps, including Gemini and Claude (Updated) - Android Authority",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLWJTVmdNMWZTM01GNnlYR0Y4LW15Y0JDLW13RExGOW04N205VGZDZEVRLVlvZmRfQktSUGpybDBTc1Y0OVQ3Nm5QNTI1VU1jeHczZ0JlOWY4SHpwS0xYYzFKRWtTSTJyLTdLQnRkb2RNZExvckhmM0REY0JqUkZtTm4zNmdSSkFCYU9PbzJZWHZGV3R4eUIxN2dB?oc=5",
-      "raw_velocity": 0.8915,
-      "relevance_score": 0.1852,
-      "velocity_score": 0.9396,
-      "cluster_id": "c:9530215af24e",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:367968513cfc41c5",
-      "content_hash": "51330f5b23a0a9266847e407f70980494c0d2332eb01d95d39214090e2ecd67f",
-      "novelty_score": 0.1852,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini",
-        "Claude"
-      ],
-      "track": "high",
-      "cluster_probability": 1.0,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:e5ceb92a17143e98",
-    "signal_id": "sig:da091f09779d9992",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "1b08ca6d-c6f9-478f-a2c5-e8ec9bd2e758",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:621df93fa6df0641": {
-    "source_id": "src:20e19d1c4b168a6b",
-    "signal": {
-      "source_id": "src:20e19d1c4b168a6b",
-      "observation_id": "obs:243efe8d42c635f1",
-      "signal_id": "sig:621df93fa6df0641",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE9XUjRTQWVhYVd0NUJ2UFJqdGlFSzRDQVpURFVTYXA0V1J4OTI3YzRWQVRLbzhYZFU3NWt2UmV1WS1wU1pBZ3BDRW1IZFJITEVLOXBRbUt1cVg0dms1LUtpU1NuVzJYMm12NHJhYTRvUQ?oc=5\" target=\"_blank\">Gemini Titanium: Frontier AI for Penetration Testing</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">wiz.io</font>",
-      "title": "Gemini Titanium: Frontier AI for Penetration Testing - wiz.io",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9XUjRTQWVhYVd0NUJ2UFJqdGlFSzRDQVpURFVTYXA0V1J4OTI3YzRWQVRLbzhYZFU3NWt2UmV1WS1wU1pBZ3BDRW1IZFJITEVLOXBRbUt1cVg0dms1LUtpU1NuVzJYMm12NHJhYTRvUQ?oc=5",
-      "raw_velocity": 0.7682,
-      "relevance_score": 0.1543,
-      "velocity_score": 0.7824,
-      "cluster_id": "c:ad2141b32d6b",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:20e19d1c4b168a6b",
-      "content_hash": "077d227f6d25fb26ad57c95c44487adbc204554b6224d578f2f172bbb394dcf3",
-      "novelty_score": 0.1543,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 1.0,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:243efe8d42c635f1",
-    "signal_id": "sig:621df93fa6df0641",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "99fd8824-035d-43bf-b7bb-5c4cc20c8862",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:d9f94b725240d6f2": {
-    "source_id": "src:accbfba340d787a0",
-    "signal": {
-      "source_id": "src:accbfba340d787a0",
-      "observation_id": "obs:f56fa531fec4530d",
-      "signal_id": "sig:d9f94b725240d6f2",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTE9hTTlhcnZLdE9vOWJzYlZSVUtFdXF1cUV5aVRRUEtIdTFYV2hxR0pDQXZHT00xbWdGSFNsdzEzNDZQM0k5Y1BYaWV1elJnYktWWC1MWXJIRE90VklTSExQdjgzS1ZfSXRDUGZkZHlsMXB2bUxoQlZB0gF8QVVfeXFMUGY1LVRyZlU2bnlGd2hKWHd4M0dRYjBkb0xqVVJrbnRPNGxMbFlfZTB1WkVSVThmRXVubS1qRWVYMExjUlBhbWlvUlFhcEhoWk1KZVNQYVRyUkVkVUNZSEJZOURybDg1Q1BNS3Y4d3lfZ3R2QU1qZ1Njd0JQcA?oc=5\" target=\"_blank\">Google overhauls its Gemini AI agent to better compete with Muse and Dots</a>&nbsp;&nbsp;<font co",
-      "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hTTlhcnZLdE9vOWJzYlZSVUtFdXF1cUV5aVRRUEtIdTFYV2hxR0pDQXZHT00xbWdGSFNsdzEzNDZQM0k5Y1BYaWV1elJnYktWWC1MWXJIRE90VklTSExQdjgzS1ZfSXRDUGZkZHlsMXB2bUxoQlZB0gF8QVVfeXFMUGY1LVRyZlU2bnlGd2hKWHd4M0dRYjBkb0xqVVJrbnRPNGxMbFlfZTB1WkVSVThmRXVubS1qRWVYMExjUlBhbWlvUlFhcEhoWk1KZVNQYVRyUkVkVUNZSEJZOURybDg1Q1BNS3Y4d3lfZ3R2QU1qZ1Njd0JQcA?oc=5",
-      "raw_velocity": 0.4884,
-      "relevance_score": 0.1543,
-      "velocity_score": 0.4256,
-      "cluster_id": "c:fea71c10efef",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:accbfba340d787a0",
-      "content_hash": "e974d0b863049a4f88cf68d67c65d4d1f0e901ef52b90dc4a53de99c0d4dce93",
-      "novelty_score": 0.1543,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 1.0,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:f56fa531fec4530d",
-    "signal_id": "sig:d9f94b725240d6f2",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "ddb0e7ec-294b-4e49-902b-b6d303e1203b",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:34a31c0b1e0343d0": {
-    "source_id": "src:f70f9bd790f1e84d",
-    "signal": {
-      "source_id": "src:f70f9bd790f1e84d",
-      "observation_id": "obs:cdc7d70c19dae2b7",
-      "signal_id": "sig:34a31c0b1e0343d0",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxQdC1fWmNDX0FLbl9ic3Q2aHdrZVRkUGFmWjlUQlp5M1NDbEZEQ3Z2b2k0azVBWnV2UWtTMU9qTFpoZkU2bDlHT1VHZUthVEpFWTEtWjFNakt6emp2WG9fTC1mSW1tSXJRV1A0UFNNeUlUcldlM2pSc3YwMHo4MmFFVzNnWjZFNDR4ZjZVR2QtYw?oc=5\" target=\"_blank\">Google\u2019s new Gemini agent takes on Muse and Instinct</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">TechCrunch</font>",
-      "title": "Google\u2019s new Gemini agent takes on Muse and Instinct - TechCrunch",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdC1fWmNDX0FLbl9ic3Q2aHdrZVRkUGFmWjlUQlp5M1NDbEZEQ3Z2b2k0azVBWnV2UWtTMU9qTFpoZkU2bDlHT1VHZUthVEpFWTEtWjFNakt6emp2WG9fTC1mSW1tSXJRV1A0UFNNeUlUcldlM2pSc3YwMHo4MmFFVzNnWjZFNDR4ZjZVR2QtYw?oc=5",
-      "raw_velocity": 0.4884,
-      "relevance_score": 0.1543,
-      "velocity_score": 0.4256,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:f70f9bd790f1e84d",
-      "content_hash": "f539d17d3fdc77d9e733216e5e71b8a1c6d697c29d720ae966985ebce30d1087",
-      "novelty_score": 0.1543,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:cdc7d70c19dae2b7",
-    "signal_id": "sig:34a31c0b1e0343d0",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "aacbdb96-3189-4cb9-893b-7075c16b1d97",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:6ce0aaab1ea5720b": {
-    "source_id": "src:56b9890a1e0b8bf4",
-    "signal": {
-      "source_id": "src:56b9890a1e0b8bf4",
-      "observation_id": "obs:2b1215705c100387",
-      "signal_id": "sig:6ce0aaab1ea5720b",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5\" target=\"_blank\">Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours</",
-      "title": "Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours - VentureBeat",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5",
-      "raw_velocity": 0.7682,
-      "relevance_score": 0.216,
-      "velocity_score": 0.7824,
-      "cluster_id": "c:5f458fe7bf37",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:56b9890a1e0b8bf4",
-      "content_hash": "83e1d623290713fecacc892a24f0282d0515d3cd53a95e220b3a3a9de32447a9",
-      "novelty_score": 0.216,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 1.0,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:2b1215705c100387",
-    "signal_id": "sig:6ce0aaab1ea5720b",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "fa282337-8a18-45cd-93ce-5731f327b299",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:fb29b74419a9c156": {
-    "source_id": "src:574a2bd72e70317f",
-    "signal": {
-      "source_id": "src:574a2bd72e70317f",
-      "observation_id": "obs:0766407d6633b7ec",
-      "signal_id": "sig:fb29b74419a9c156",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxQcklwR1FlNXdybE9WSkRueUJ2ckdhMnlpV0dsY0dJQ2VOajl3RGUyVTdOWV8xdFJNR0NXZlBQMUJQQmMwTVhfOEZEakxibmZ1cXZvVDA4cmhLQnFnT2tQaW5GRHRpeDE0cEVhQ1BaVHFNZDVsbi1Sd3lqT3V0VzVxZUNlNjhhRUh2dm5OeU5meVdvZw?oc=5\" target=\"_blank\">Google's new Gemini AI agent is betting on a killer advantage over Meta's Muse</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Business Insider</font>",
-      "title": "Google's new Gemini AI agent is betting on a killer advantage over Meta's Muse - Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcklwR1FlNXdybE9WSkRueUJ2ckdhMnlpV0dsY0dJQ2VOajl3RGUyVTdOWV8xdFJNR0NXZlBQMUJQQmMwTVhfOEZEakxibmZ1cXZvVDA4cmhLQnFnT2tQaW5GRHRpeDE0cEVhQ1BaVHFNZDVsbi1Sd3lqT3V0VzVxZUNlNjhhRUh2dm5OeU5meVdvZw?oc=5",
-      "raw_velocity": 0.4884,
-      "relevance_score": 0.216,
-      "velocity_score": 0.4256,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:574a2bd72e70317f",
-      "content_hash": "2463f547409ed78ec4ed4b6b75b4da8abd68aa216c55bd797a9df02bc156c1fb",
-      "novelty_score": 0.216,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini",
-        "Meta"
-      ],
-      "track": "high",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:0766407d6633b7ec",
-    "signal_id": "sig:fb29b74419a9c156",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "d555266c-d39d-4513-b84a-3f818351d1d8",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:d6ab3c67dd8cd879": {
-    "source_id": "src:fc112b65ae7766b7",
-    "signal": {
-      "source_id": "src:fc112b65ae7766b7",
-      "observation_id": "obs:6c7e83c040f85d6b",
-      "signal_id": "sig:d6ab3c67dd8cd879",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxQR3JxNzNvVEc4Z2hGS2lUM1ZWSDNubTRoSVFveVd1YlJ3VF9GRXpBT3d2aGowTGVLS3M3b3JIdDJxSkJvRzBfZ1E4UDBScjBtWVRGQVNnTU0xdTF1OGp5bnFKRDNrQkRjckxhajFEZWU3LU9BZkJYSWpTVGM4SWx4QjlfcXBET0kzZUlxRUs0em9NYmJMM21IVU9OZFNyZkdqTUwtZlZBRjM0bHNJX0Iw?oc=5\" target=\"_blank\">Google Launches Gemini AI Agent to Compete With Meta, OpenAI</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bloomberg.com</font>",
-      "title": "Google Launches Gemini AI Agent to Compete With Meta, OpenAI - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQR3JxNzNvVEc4Z2hGS2lUM1ZWSDNubTRoSVFveVd1YlJ3VF9GRXpBT3d2aGowTGVLS3M3b3JIdDJxSkJvRzBfZ1E4UDBScjBtWVRGQVNnTU0xdTF1OGp5bnFKRDNrQkRjckxhajFEZWU3LU9BZkJYSWpTVGM4SWx4QjlfcXBET0kzZUlxRUs0em9NYmJMM21IVU9OZFNyZkdqTUwtZlZBRjM0bHNJX0Iw?oc=5",
-      "raw_velocity": 0.4884,
-      "relevance_score": 0.216,
-      "velocity_score": 0.4256,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:fc112b65ae7766b7",
-      "content_hash": "921eaba410a71185c189b59b04ff9423c70a0c46c8d45a0b95dbbc490a8e8c04",
-      "novelty_score": 0.216,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini",
-        "OpenAI",
-        "Meta"
-      ],
-      "track": "high",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:6c7e83c040f85d6b",
-    "signal_id": "sig:d6ab3c67dd8cd879",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "a6a5c181-ac06-4436-8e81-ceda19427713",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:eb88e1a19535c5b2": {
-    "source_id": "src:59bfaeb2c2b5427f",
-    "signal": {
-      "source_id": "src:59bfaeb2c2b5427f",
-      "observation_id": "obs:313b7e52424c3219",
-      "signal_id": "sig:eb88e1a19535c5b2",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQZVBDQy1RbWZUSG41dlhaNFQ3QnRJMTBhOWYyRVRoWGZsX1l2dW5rT0pyc2FOM1pONXNMaVpzVWl6SWxoZ2c5cnNkLWx1S1ZFY2k2N2EzUmZIanRra3dLSXpIR2ZMWHh5cnRPMUlIbGJQVmVMNDhwU0lGZFQ3YlA1d3RJQ0o0RW5TeThRMV9vNjZGTWFOWV9EaUlIeloyYzlET2hGc2o4ZWNYX0FVT0E?oc=5\" target=\"_blank\">Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">WSJ</font>",
-      "title": "Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZVBDQy1RbWZUSG41dlhaNFQ3QnRJMTBhOWYyRVRoWGZsX1l2dW5rT0pyc2FOM1pONXNMaVpzVWl6SWxoZ2c5cnNkLWx1S1ZFY2k2N2EzUmZIanRra3dLSXpIR2ZMWHh5cnRPMUlIbGJQVmVMNDhwU0lGZFQ3YlA1d3RJQ0o0RW5TeThRMV9vNjZGTWFOWV9EaUlIeloyYzlET2hGc2o4ZWNYX0FVT0E?oc=5",
-      "raw_velocity": 0.778,
-      "relevance_score": 0.1543,
-      "velocity_score": 0.7949,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:59bfaeb2c2b5427f",
-      "content_hash": "5d90ce5867d98c3a4be509cebd596e66ffceddabda5e6b4c63e5b9f34e845a65",
-      "novelty_score": 0.1543,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:313b7e52424c3219",
-    "signal_id": "sig:eb88e1a19535c5b2",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "140c6ad3-f489-4c22-b7bd-0b7c51a38bb7",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:23c6cd4d92acefdf": {
-    "source_id": "src:9913f307bb3550e3",
-    "signal": {
-      "source_id": "src:9913f307bb3550e3",
-      "observation_id": "obs:53251640ec20d14f",
-      "signal_id": "sig:23c6cd4d92acefdf",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxNdkJVODNidlFHdWlqN2RYTlFXTjdJenp3RXJ1bExvdlZpMFNMb3BTSkNsVUw4bnAzVjN6aDgyXzNaZlZyNFRudmNQeE93b2N5aWhTT01hcHo0NWFRcEI2SnU4X3RsSWlkaEJIOTJqTG83Z1ZfY1NTSE5CTVlLeTNIUXhBSnBYQnRBN2c3czVNOWpvbEllYk1PSzVKZ1o0Wi1QMEcta0hOc9IBrAFBVV95cUxNQzAtOEg1d1pBdUJFdTYyX29XeGxmSmhJUmF5UW5hamN1aXVUOHFCWnR0YldURUY3eUFlTy1rajNvXzlKS1FrN0tVRE10cnFUWjB1WHNyM2JrOGdQQ0hMeHo3WUZVdEFQbWJQV3hPVFVaNWVsVHR4ZXVpaERyaVNqZXpLWURTRmNGT293NHZjblhsMGV6TUhUWmFMQjQ1b1VtcGQxeF",
-      "title": "Google Gemini for Mac makes computer use free for personal accounts - MacDailyNews",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdkJVODNidlFHdWlqN2RYTlFXTjdJenp3RXJ1bExvdlZpMFNMb3BTSkNsVUw4bnAzVjN6aDgyXzNaZlZyNFRudmNQeE93b2N5aWhTT01hcHo0NWFRcEI2SnU4X3RsSWlkaEJIOTJqTG83Z1ZfY1NTSE5CTVlLeTNIUXhBSnBYQnRBN2c3czVNOWpvbEllYk1PSzVKZ1o0Wi1QMEcta0hOc9IBrAFBVV95cUxNQzAtOEg1d1pBdUJFdTYyX29XeGxmSmhJUmF5UW5hamN1aXVUOHFCWnR0YldURUY3eUFlTy1rajNvXzlKS1FrN0tVRE10cnFUWjB1WHNyM2JrOGdQQ0hMeHo3WUZVdEFQbWJQV3hPVFVaNWVsVHR4ZXVpaERyaVNqZXpLWURTRmNGT293NHZjblhsMGV6TUhUWmFMQjQ1b1VtcGQxeFIxMzJvWGIw?oc=5",
-      "raw_velocity": 0.9259,
-      "relevance_score": 0.1543,
-      "velocity_score": 0.9835,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:9913f307bb3550e3",
-      "content_hash": "bf9321a5dd72a9ad4f84568669e0b12e386888fa7e583832230b8ede1ffe3f46",
-      "novelty_score": 0.1543,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Google",
-        "Gemini"
-      ],
-      "track": "high",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:53251640ec20d14f",
-    "signal_id": "sig:23c6cd4d92acefdf",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "c3d5a484-7d3d-4763-a322-451ac7791152",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:cd17623fa95f1330": {
-    "source_id": "src:c0df0952098e0bdb",
-    "signal": {
-      "source_id": "src:c0df0952098e0bdb",
-      "observation_id": "obs:b0c5aa0dc38d4d38",
-      "signal_id": "sig:cd17623fa95f1330",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxOSExHNGJWLVgwR2lwY1Z1MjdVQ3dWbzdjQU04YVVrb3lxVmRIQndMVndsREstV2ZxNFBkZmpkTXlWQVUxMHlKaVNkM1NSZGY3bWFyeExjbVNuMnhQV2ttcmljMjlJbnp2Nk9XTTlESEhHSWstMWRNSUJlVXJySEtlMEVRN0MzSm03UGtkSFlqX3U1Nmd5S3lYMXZ0Y2lrdmpOcURzZkMzT2ZBZkZ1Ri1FdEhad3NhNHVLc0IyMFMxZWtwdjZxOEpSUmpBUEU3NFE?oc=5\" target=\"_blank\">What Amazon and Microsoft Signing the White House Superintelligence Accord Commits Them To</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">24/7 Wall St.</font>",
-      "title": "What Amazon and Microsoft Signing the White House Superintelligence Accord Commits Them To - 24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSExHNGJWLVgwR2lwY1Z1MjdVQ3dWbzdjQU04YVVrb3lxVmRIQndMVndsREstV2ZxNFBkZmpkTXlWQVUxMHlKaVNkM1NSZGY3bWFyeExjbVNuMnhQV2ttcmljMjlJbnp2Nk9XTTlESEhHSWstMWRNSUJlVXJySEtlMEVRN0MzSm03UGtkSFlqX3U1Nmd5S3lYMXZ0Y2lrdmpOcURzZkMzT2ZBZkZ1Ri1FdEhad3NhNHVLc0IyMFMxZWtwdjZxOEpSUmpBUEU3NFE?oc=5",
-      "raw_velocity": 0.8876,
-      "relevance_score": 0.0617,
-      "velocity_score": 0.9347,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:c0df0952098e0bdb",
-      "content_hash": "6b8a80daa5d96ba70cd26af85f70fae12fb2d2a091346a87a6aa3963c7883c16",
-      "novelty_score": 0.0617,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Microsoft",
-        "Google"
-      ],
-      "track": "weak",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:b0c5aa0dc38d4d38",
-    "signal_id": "sig:cd17623fa95f1330",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "c080049c-c8ca-4201-9a32-0f2de1736df5",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:cccc42afa210c5d8": {
-    "source_id": "src:b09bc775ba30509f",
-    "signal": {
-      "source_id": "src:b09bc775ba30509f",
-      "observation_id": "obs:36fd994d445944b5",
-      "signal_id": "sig:cccc42afa210c5d8",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxQQjlIamhUWlNkdjh0bFluSW1iWU8wT3lzUlA0cHdUSnZjYk1hQ0VFdEw4WTFIeDBHQmJJdUtwbjZyOXlwLW5WYV9LbTgyMlpzZmUwVmcyOHNUR0QwSzUwR1BEZkpPbXpsZmZWRC0xbVVacGxtRVdobUI2dXA2aWJLdkliazRqRUhxdmpVNGlNYnZUUGRPaDZRUTBtMEZrR1U0U3c?oc=5\" target=\"_blank\">Microsoft Withheld Copilot Figure After Seat Growth Slowed Sharply</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Information</font>",
-      "title": "Microsoft Withheld Copilot Figure After Seat Growth Slowed Sharply - The Information",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQjlIamhUWlNkdjh0bFluSW1iWU8wT3lzUlA0cHdUSnZjYk1hQ0VFdEw4WTFIeDBHQmJJdUtwbjZyOXlwLW5WYV9LbTgyMlpzZmUwVmcyOHNUR0QwSzUwR1BEZkpPbXpsZmZWRC0xbVVacGxtRVdobUI2dXA2aWJLdkliazRqRUhxdmpVNGlNYnZUUGRPaDZRUTBtMEZrR1U0U3c?oc=5",
-      "raw_velocity": 0.9188,
-      "relevance_score": 0.1235,
-      "velocity_score": 0.9745,
-      "cluster_id": "c:054acf57abbf",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:b09bc775ba30509f",
-      "content_hash": "968a00c3e91d32b09508b9db1ba0d690da2514fab434b8f978da8e493411d643",
-      "novelty_score": 0.1235,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Microsoft",
-        "Google"
-      ],
-      "track": "weak",
-      "cluster_probability": 0.6667,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:36fd994d445944b5",
-    "signal_id": "sig:cccc42afa210c5d8",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "fa945a7d-eaa2-4f75-83c0-0e682d48ca74",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:11a4a1e82f575073": {
-    "source_id": "src:da97baff39690359",
-    "signal": {
-      "source_id": "src:da97baff39690359",
-      "observation_id": "obs:20aa2ddb5aa6a635",
-      "signal_id": "sig:11a4a1e82f575073",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3N6NUJ6X3I5eVEzbTVDUTYxY2JKN01GaXpoRVJNNXE3TEg0T0RMWWJkQWRpQURtVEQwQTExcVNwTFNXNGZTd1lfUkdPYnREN1VaM1dkVDh1M0R2SWNacjBhUkZYU3VWSlZWcE1NOG03SV9ZUTlsMklsdFVuUWlQTEtqR1hGdFhtc3NlSEUzbm4yb3o5TXRMOW05Tjg0NjhwcmMxZHZIQTVlVzlzaVhRcVlmNGtlRk5zekpEeA?oc=5\" target=\"_blank\">Microsoft 365 Copilot quarterly subscriber growth slows sharply, The Information reports</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
-      "title": "Microsoft 365 Copilot quarterly subscriber growth slows sharply, The Information reports - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3N6NUJ6X3I5eVEzbTVDUTYxY2JKN01GaXpoRVJNNXE3TEg0T0RMWWJkQWRpQURtVEQwQTExcVNwTFNXNGZTd1lfUkdPYnREN1VaM1dkVDh1M0R2SWNacjBhUkZYU3VWSlZWcE1NOG03SV9ZUTlsMklsdFVuUWlQTEtqR1hGdFhtc3NlSEUzbm4yb3o5TXRMOW05Tjg0NjhwcmMxZHZIQTVlVzlzaVhRcVlmNGtlRk5zekpEeA?oc=5",
-      "raw_velocity": 0.9253,
-      "relevance_score": 0.0617,
-      "velocity_score": 0.9827,
-      "cluster_id": "c:fbe9c1035e94",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:da97baff39690359",
-      "content_hash": "7cff5bd211c296cc20b31a5cc76988a4773a53d3527619c955dcdd7dba973c4e",
-      "novelty_score": 0.0617,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Microsoft",
-        "Google"
-      ],
-      "track": "weak",
-      "cluster_probability": 0.9309,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:20aa2ddb5aa6a635",
-    "signal_id": "sig:11a4a1e82f575073",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "cf8c93c1-d307-4541-9d84-00cecf22937d",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:754ed7529dbd61c8": {
-    "source_id": "src:521d24be83fab89b",
-    "signal": {
-      "source_id": "src:521d24be83fab89b",
-      "observation_id": "obs:350d40ec16031d0d",
-      "signal_id": "sig:754ed7529dbd61c8",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQT3RSbl9FRThlMGNvcnNmTUd5YnVuckpNU055SlFYQXRGMi1iWHBRYW11S2hOejgzc2xMMVVOWElPZzRNdUtTeDI2UzMxRzhvajNoamdQY2JHd0FuOE15YlRVZXFGbGo0SGxaZXVScm01aW9xTVlob19kNzZORWlyOW1Vc3NuTHNjSHlCWFNZOGJFQ3o2YXJXVzhUdWVrV0VRS2JGaE90X0ZMUTUwSUxMMw?oc=5\" target=\"_blank\">Microsoft\u2019s AI Copilot Passes 80 Million Active Weekly Users</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bloomberg.com</font>",
-      "title": "Microsoft\u2019s AI Copilot Passes 80 Million Active Weekly Users - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQT3RSbl9FRThlMGNvcnNmTUd5YnVuckpNU055SlFYQXRGMi1iWHBRYW11S2hOejgzc2xMMVVOWElPZzRNdUtTeDI2UzMxRzhvajNoamdQY2JHd0FuOE15YlRVZXFGbGo0SGxaZXVScm01aW9xTVlob19kNzZORWlyOW1Vc3NuTHNjSHlCWFNZOGJFQ3o2YXJXVzhUdWVrV0VRS2JGaE90X0ZMUTUwSUxMMw?oc=5",
-      "raw_velocity": 0.6503,
-      "relevance_score": 0.1235,
-      "velocity_score": 0.632,
-      "cluster_id": "c:2be911529574",
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:521d24be83fab89b",
-      "content_hash": "32aec62368cd532cfbd1fc3a1f6b674e8f6c87f7456f53cd93e50d6698929b42",
-      "novelty_score": 0.1235,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Microsoft",
-        "Google"
-      ],
-      "track": "weak",
-      "cluster_probability": 1.0,
-      "cluster_state": "clustered"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:350d40ec16031d0d",
-    "signal_id": "sig:754ed7529dbd61c8",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "554b9d76-9828-433c-8681-9dbc433a8e17",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
-  "sig:ee6304d98fba88c1": {
-    "source_id": "src:052bf0607b324ce9",
-    "signal": {
-      "source_id": "src:052bf0607b324ce9",
-      "observation_id": "obs:b702fb8fb6cebbb9",
-      "signal_id": "sig:ee6304d98fba88c1",
-      "plane": "tech",
-      "content": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxONVlFRG92UlN2WnRnbkdwajhTMXZHMlZoN3RDTU5sUTNOa214b21NVEgwUWRlVWl2bi0yYllIMzIycTQzOTBVY19FSjJmWjBybGtGT3g4ZGNySjUxTlpXRXpHU2RpZ2RqaTFOdEFkWGIwaEZjMzRKSm01WFd6XzBfU1U0bWZGNGJQLXhENTRBbG12eEk3OTFKbWdpZWlkSXBkb254cFd6QlI?oc=5\" target=\"_blank\">Microsoft Copilot growth slowed sharply in September quarter: report (MSFT)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Seeking Alpha</font>",
-      "title": "Microsoft Copilot growth slowed sharply in September quarter: report (MSFT) - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONVlFRG92UlN2WnRnbkdwajhTMXZHMlZoN3RDTU5sUTNOa214b21NVEgwUWRlVWl2bi0yYllIMzIycTQzOTBVY19FSjJmWjBybGtGT3g4ZGNySjUxTlpXRXpHU2RpZ2RqaTFOdEFkWGIwaEZjMzRKSm01WFd6XzBfU1U0bWZGNGJQLXhENTRBbG12eEk3OTFKbWdpZWlkSXBkb254cFd6QlI?oc=5",
-      "raw_velocity": 0.9224,
-      "relevance_score": 0.0926,
-      "velocity_score": 0.9791,
-      "cluster_id": null,
-      "feed_tier": "main",
-      "retrieved_at": "2026-12-18T06:57:22.302393",
-      "source": "src:052bf0607b324ce9",
-      "content_hash": "3e875fa0e8bf9f16c973145b383df7a600b8b9ad4a0069cc2349b86081aa03aa",
-      "novelty_score": 0.0926,
-      "velocity_spike": false,
-      "matched_entities": [
-        "Microsoft",
-        "Microsoft Copilot",
-        "Google"
-      ],
-      "track": "weak",
-      "cluster_probability": 0.0,
-      "cluster_state": "noise"
-    },
-    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-    "observation_id": "obs:b702fb8fb6cebbb9",
-    "signal_id": "sig:ee6304d98fba88c1",
-    "recurrence_count": 1,
-    "consecutive_scans": 0,
-    "missed_scans": 2,
-    "status": "HELD",
-    "observations": [
-      {
-        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
-        "timestamp": "2026-12-18T06:57:38.022675",
-        "event": "held"
-      },
-      {
-        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
-        "timestamp": "2026-12-18T11:19:50.814860",
-        "event": "missed"
-      },
-      {
-        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-        "timestamp": "2026-12-18T11:20:34.696353",
-        "event": "missed"
-      }
-    ],
-    "lifecycle_id": "0fb5c1d7-204f-4838-9f18-6bd28d2728f0",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
-    "review_due": false,
-    "legacy_promotion": false
-  },
   "__terminal__:sig:c1e9a91f9c31ab8e:legacy:e1def489-b10c-4a9b-8df8-6b30ccf97e36": {
     "source_id": "src:06f37406e27acf74",
     "signal": {
@@ -25268,7 +24378,7 @@
     "signal_id": "sig:64467f8c82e536e2",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25280,11 +24390,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "7901c53d-7ecb-4cdf-9529-0b991fd94ffc",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25318,7 +24433,7 @@
     "signal_id": "sig:30018c54489a4b72",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25330,11 +24445,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "321d4e33-57fe-456b-9d4c-1f3d3cedac1d",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25368,7 +24488,7 @@
     "signal_id": "sig:4ce993a0a43474f1",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25380,11 +24500,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "e5683189-0981-48b4-9a47-e3c63056c788",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25418,7 +24543,7 @@
     "signal_id": "sig:34aca04f56783121",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25430,11 +24555,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "8ea24096-4820-4d0d-bba8-205ddaf307de",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25468,7 +24598,7 @@
     "signal_id": "sig:e47a83fcdca1896d",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25480,11 +24610,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "f5eafd00-0168-45db-8cbc-3c5c74aa2c43",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25518,7 +24653,7 @@
     "signal_id": "sig:2ba139e091e5e2d7",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25530,11 +24665,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "34030b1a-766b-4df6-8d25-b78ce066ed4c",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25568,7 +24708,7 @@
     "signal_id": "sig:268eecf317b3a702",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25580,11 +24720,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "8c0dd833-81a2-4b11-8fed-dff3ffbe5ba1",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25618,7 +24763,7 @@
     "signal_id": "sig:5566ee19c08e68cd",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25630,11 +24775,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "812f933c-4a18-4cc6-b337-426f32f96187",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25667,8 +24817,8 @@
     "observation_id": "obs:8af9d6af7ce336ed",
     "signal_id": "sig:11a01dfd11b0e45e",
     "recurrence_count": 2,
-    "consecutive_scans": 2,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
@@ -25685,11 +24835,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "sighting"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "0c23b9b1-986c-4a84-8edc-08b67099c9f0",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": true,
     "legacy_promotion": false
   },
@@ -25722,8 +24877,8 @@
     "observation_id": "obs:b24095696fba84f6",
     "signal_id": "sig:af46b634cb508212",
     "recurrence_count": 2,
-    "consecutive_scans": 2,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
@@ -25740,11 +24895,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "sighting"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "64318e03-f6aa-45cc-8132-981211664183",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": true,
     "legacy_promotion": false
   },
@@ -25778,7 +24938,7 @@
     "signal_id": "sig:a25ef2cc5e52bf8b",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25790,11 +24950,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "6667dc11-e79f-40db-b163-e7005e296cbb",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25828,7 +24993,7 @@
     "signal_id": "sig:ac787eb01908acec",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25840,11 +25005,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "01ab0110-e99f-4996-895c-dd5fc068370d",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25878,7 +25048,7 @@
     "signal_id": "sig:556db6b48d14ea0f",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25890,11 +25060,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "52801db5-241a-44ac-97fe-488ba75719e4",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25928,7 +25103,7 @@
     "signal_id": "sig:0aa64e18811d52d3",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25940,11 +25115,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "873bdafb-9e20-47c4-a785-76b2f72c6dba",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25978,7 +25158,7 @@
     "signal_id": "sig:99151dbeea9bbbee",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -25990,11 +25170,16 @@
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "4b7e37e7-c74a-48a4-bfd9-edd09828c23f",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33203,19 +32388,24 @@
     "observation_id": "obs:3d790f251997c891",
     "signal_id": "sig:058bd8ec06475fe9",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "0fe49f12-7c3e-4d0e-b41c-4310da742ba2",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33248,19 +32438,24 @@
     "observation_id": "obs:aa1c2f95832d151e",
     "signal_id": "sig:f882756f1b7c1a88",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "85c4f45b-baf7-4f49-8ac9-8b6e623e29fb",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33293,19 +32488,24 @@
     "observation_id": "obs:f0d2868d93584fc8",
     "signal_id": "sig:aefbcef55cb2ae36",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "8dbb8956-a4ad-4c94-b68f-c46b4b67c1c6",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33338,19 +32538,24 @@
     "observation_id": "obs:f1136274e0294b68",
     "signal_id": "sig:f2fb164970c7cf3e",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "0e9f268e-5d22-4226-849d-aea29ebdc36a",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33383,19 +32588,24 @@
     "observation_id": "obs:807c05bbc1c12658",
     "signal_id": "sig:add5a6d42ced292d",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "bc33dbe3-9b39-47d4-8073-044ce584815d",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33428,19 +32638,24 @@
     "observation_id": "obs:fcd04fce6fe8ec71",
     "signal_id": "sig:a441be06d788ca14",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "a7f57f50-0521-4969-9e2c-d99a26b145ae",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33473,19 +32688,24 @@
     "observation_id": "obs:0bfb81f4ff5fa75b",
     "signal_id": "sig:33afc06b8e09e2e4",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "fd1f9a68-41c9-4b4e-8a89-9f10779570d6",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33518,19 +32738,24 @@
     "observation_id": "obs:c323678d7823ad49",
     "signal_id": "sig:c620184c8052d52b",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "e00790fa-1b0a-41b4-9494-dd5eab4df01a",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33563,19 +32788,24 @@
     "observation_id": "obs:ffac19eabc1b12e4",
     "signal_id": "sig:87cd0ed351381239",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "d3e981cb-064a-48f7-851b-7e19d4468aff",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33608,19 +32838,24 @@
     "observation_id": "obs:c56759d9283f42ce",
     "signal_id": "sig:15f597cc917dc8ef",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "0831b145-5ecd-4372-a0bc-5d1b33f6cdad",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33653,19 +32888,24 @@
     "observation_id": "obs:f1910807367796a9",
     "signal_id": "sig:95de8d7eb1f670c1",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "c64d3816-417a-4308-9e3f-d364ca329c1e",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33698,19 +32938,24 @@
     "observation_id": "obs:96906458d3c65156",
     "signal_id": "sig:7b9c27277c37b019",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "d52deeb3-7a61-4cbd-befd-1547f3cb2c50",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33743,19 +32988,1734 @@
     "observation_id": "obs:8570824016094dcd",
     "signal_id": "sig:07f71c36e345128a",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
         "timestamp": "2026-12-18T11:20:34.696353",
         "event": "held"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "0b3f6b29-cfec-4276-a0a3-de2a5f911aa4",
-    "updated_at": "2026-12-18T11:20:34.696353",
-    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:b605221b023c5294": {
+    "source_id": "src:51cf7a5d35f1ba0a",
+    "signal": {
+      "source_id": "src:51cf7a5d35f1ba0a",
+      "observation_id": "obs:1d8e079bded0b68c",
+      "signal_id": "sig:b605221b023c5294",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxNcnhpS2VGdDFJbTRmY2pmTUtBQmZGVnYtUEZWZWNyZUJ4MGxxQTVLUGt3RXdxa0JIOEJTUS1IRFBteFZnck1yQ2lnbHZpa01oTmZmTU9zVkdqOFVYRnJnWTdKTjRxSFdyMk9NZlhKQnY5dWdPX1ZkNUEyUzVkaEQ1R0pkLUN4LUU3ZFVXMEpkcFhqUTNYODRJT1F4N2U1STJ5cmM1M9IBqgFBVV95cUxNMVNwTm9Lb0MwcXlsYVdyVjlIemladzMzMHhHd3doLUJwX2ZyV3JrdUQ5V3NObVJ5dWhpZ3VfbjJSY1JEXzVmTjRLd3NWVDFuLWtZZWNnRExEUnl5VEJLekp0a05jYVVjdEtFemNkWkZOcE5SNWVUZjc0QlJ1Vm8wWFVwTnpTbkRmVHNGYVN1NkJPejJ5RWdZYUVzQmRhTGRodXJPZmVVdG",
+      "title": "Anthropic, OpenAI, Meta, SpaceX, Alphabet sued by four states over safety concerns - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcnhpS2VGdDFJbTRmY2pmTUtBQmZGVnYtUEZWZWNyZUJ4MGxxQTVLUGt3RXdxa0JIOEJTUS1IRFBteFZnck1yQ2lnbHZpa01oTmZmTU9zVkdqOFVYRnJnWTdKTjRxSFdyMk9NZlhKQnY5dWdPX1ZkNUEyUzVkaEQ1R0pkLUN4LUU3ZFVXMEpkcFhqUTNYODRJT1F4N2U1STJ5cmM1M9IBqgFBVV95cUxNMVNwTm9Lb0MwcXlsYVdyVjlIemladzMzMHhHd3doLUJwX2ZyV3JrdUQ5V3NObVJ5dWhpZ3VfbjJSY1JEXzVmTjRLd3NWVDFuLWtZZWNnRExEUnl5VEJLekp0a05jYVVjdEtFemNkWkZOcE5SNWVUZjc0QlJ1Vm8wWFVwTnpTbkRmVHNGYVN1NkJPejJ5RWdZYUVzQmRhTGRodXJPZmVVdGJaZw?oc=5",
+      "raw_velocity": 0.7207,
+      "relevance_score": 0.202,
+      "velocity_score": 0.6473,
+      "cluster_id": "c:b5f7f9b0dbf9",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:51cf7a5d35f1ba0a",
+      "content_hash": "5620ff6797e1e0655931f454734099d5f431710c03d51c1ef123e09d8ce29035",
+      "novelty_score": 0.202,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "OpenAI",
+        "Anthropic",
+        "Meta",
+        "SpaceX"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:1d8e079bded0b68c",
+    "signal_id": "sig:b605221b023c5294",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "951ce904-624e-4f01-a01a-44d7ae3fe001",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:05263eaece84de9e": {
+    "source_id": "src:e8023fa793efa9ac",
+    "signal": {
+      "source_id": "src:e8023fa793efa9ac",
+      "observation_id": "obs:87e78a548e57f955",
+      "signal_id": "sig:05263eaece84de9e",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE40S2g1SXdxX0xjalc5bXNNdU84dFVvbnk3WUp2eUlMWlRnMF9jenNURHRJUWxnaDRKYkhQMS1Hb2gxcnlOempKRnhiN204RWh4b2ptbVYwa2tjQU5laHo1MUZ4a044Uy1LVzNsUVFXekpJbW5mSkM5djZGOHFqYWfSAYQBQVVfeXFMUHZLNkxZeERpbHJlYTRrOEdjQ0dIREpQZTNBWGh5cTBIZzdNNjRjVUhjVjRyU0JlYmRVM0hJeGZRWnEwdEVHWi1ZN2ROSnZVVUZZQ1NFaGNWb1g1RlhzWElTVXFuYV9TVkJlNjMwLXdxaDBxVXJVVFZ6bVZRN09WSFh4TXB2?oc=5\" target=\"_blank\">OpenAI's Altman, Brockman try to shape DC's AI regulation push</a>&nbsp;&nb",
+      "title": "OpenAI's Altman, Brockman try to shape DC's AI regulation push - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE40S2g1SXdxX0xjalc5bXNNdU84dFVvbnk3WUp2eUlMWlRnMF9jenNURHRJUWxnaDRKYkhQMS1Hb2gxcnlOempKRnhiN204RWh4b2ptbVYwa2tjQU5laHo1MUZ4a044Uy1LVzNsUVFXekpJbW5mSkM5djZGOHFqYWfSAYQBQVVfeXFMUHZLNkxZeERpbHJlYTRrOEdjQ0dIREpQZTNBWGh5cTBIZzdNNjRjVUhjVjRyU0JlYmRVM0hJeGZRWnEwdEVHWi1ZN2ROSnZVVUZZQ1NFaGNWb1g1RlhzWElTVXFuYV9TVkJlNjMwLXdxaDBxVXJVVFZ6bVZRN09WSFh4TXB2?oc=5",
+      "raw_velocity": 0.5892,
+      "relevance_score": 0.202,
+      "velocity_score": 0.2441,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:e8023fa793efa9ac",
+      "content_hash": "175fc7bb94353ec064e3ddf927c720653b41af682537962ddfef13578439e5f6",
+      "novelty_score": 0.202,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "OpenAI"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:87e78a548e57f955",
+    "signal_id": "sig:05263eaece84de9e",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "8b3fe995-aa54-4a29-bcb6-d70f4f5c8661",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:ba033e4e674fe22d": {
+    "source_id": "src:b9bc444fdb6ae758",
+    "signal": {
+      "source_id": "src:b9bc444fdb6ae758",
+      "observation_id": "obs:ab8ae052b10f5b6a",
+      "signal_id": "sig:ba033e4e674fe22d",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxORDdfdzlqRDJOYUJYSTN1RVUtTzc2SWg4b0RJa0FURUMxRTEyYUdFN1VORmhtX21FYnRCeVZvSDV0Z0NnYkhQaXFnT1FqTjBCUXNuWTZWVVNwbXFseXRKYlNENzE2d2ZEZXF4UHBJQ3Q2QkFleEdkR3ZfRE80Qm9mTFRNRDM0Wll1a2I5eXJoVjlFbkFrSi1YTm1lM3RxempObVZVS2lIaC1pZW00dENNVXhsM1c?oc=5\" target=\"_blank\">AWS discloses role in OpenAI containment testing amid broader push to secure agents</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">GeekWire</font>",
+      "title": "AWS discloses role in OpenAI containment testing amid broader push to secure agents - GeekWire",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORDdfdzlqRDJOYUJYSTN1RVUtTzc2SWg4b0RJa0FURUMxRTEyYUdFN1VORmhtX21FYnRCeVZvSDV0Z0NnYkhQaXFnT1FqTjBCUXNuWTZWVVNwbXFseXRKYlNENzE2d2ZEZXF4UHBJQ3Q2QkFleEdkR3ZfRE80Qm9mTFRNRDM0Wll1a2I5eXJoVjlFbkFrSi1YTm1lM3RxempObVZVS2lIaC1pZW00dENNVXhsM1c?oc=5",
+      "raw_velocity": 0.9016,
+      "relevance_score": 0.202,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:b9bc444fdb6ae758",
+      "content_hash": "c1cc025b77f1fb5468301a3eb51af46750cdaece9b396f5888542f422ce99a7d",
+      "novelty_score": 0.202,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Google",
+        "OpenAI"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:ab8ae052b10f5b6a",
+    "signal_id": "sig:ba033e4e674fe22d",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "8021ae7d-2f95-4b73-8846-39c1b6ab2ee2",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:72e2208b2d739a63": {
+    "source_id": "src:22a39a2d7544bcc8",
+    "signal": {
+      "source_id": "src:22a39a2d7544bcc8",
+      "observation_id": "obs:98cc337f18750ca6",
+      "signal_id": "sig:72e2208b2d739a63",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRkVPZVNBbklBa1JYN0lxSldjeG1FVmx2RjQ4c2FURFphUng0UjRXSFhDSXJrMkJ0MFE0OElDZDB1TG5KZ0ZueW1YRGJtUmc2WEljc0pwcW5OZ0MtR2N4RHk0UlNIRUlyRUl6SG1yUUZjOUJ3VjJVYU51Q2ZOZFk5elpZS095ZW9mZWlEM0w4REtaY3dDVGpNc2hvRzFJajhZc1NOOUJaRE1nRURyY1pibEpTemFmNzY5ZjZWXzg2UEhRZEFwX3Y1MHRyUDVGTDRKMUR2N082RVlfdw?oc=5\" target=\"_blank\">Physical Intelligence unveils a new robot brain as OpenAI\u2019s Skydive fuels talk of a \u2018ChatGPT moment\u2019 for robotics</a>&nbsp;&nbsp;<fon",
+      "title": "Physical Intelligence unveils a new robot brain as OpenAI\u2019s Skydive fuels talk of a \u2018ChatGPT moment\u2019 for robotics - Fortune",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRkVPZVNBbklBa1JYN0lxSldjeG1FVmx2RjQ4c2FURFphUng0UjRXSFhDSXJrMkJ0MFE0OElDZDB1TG5KZ0ZueW1YRGJtUmc2WEljc0pwcW5OZ0MtR2N4RHk0UlNIRUlyRUl6SG1yUUZjOUJ3VjJVYU51Q2ZOZFk5elpZS095ZW9mZWlEM0w4REtaY3dDVGpNc2hvRzFJajhZc1NOOUJaRE1nRURyY1pibEpTemFmNzY5ZjZWXzg2UEhRZEFwX3Y1MHRyUDVGTDRKMUR2N082RVlfdw?oc=5",
+      "raw_velocity": 0.736,
+      "relevance_score": 0.1732,
+      "velocity_score": 0.6942,
+      "cluster_id": "c:7fa5d61bf410",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:22a39a2d7544bcc8",
+      "content_hash": "dad35d510b8ce018061507369ccf344ae094779c17ad1f7dde2ea91c33953377",
+      "novelty_score": 0.1732,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:98cc337f18750ca6",
+    "signal_id": "sig:72e2208b2d739a63",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "d8937ec3-d9a6-4961-beb9-86166e60ac13",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:3a2bdde4c1d34ee7": {
+    "source_id": "src:5e1a55d2cf8e04ec",
+    "signal": {
+      "source_id": "src:5e1a55d2cf8e04ec",
+      "observation_id": "obs:b704dc51aca2c7ab",
+      "signal_id": "sig:3a2bdde4c1d34ee7",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxNcEMxUzliU1ZraC12T0dmZ1pCNTJGLWMxLXBOZmpLaHdrNmtWV1lFQ2hVQS1ndlRKUmk3UFNvUGwwOVQtb29YMzVYeUJEaDVRYm1TcUVqTE55VF9VSlJlZUVaQ1VoOUN2NG1vWEQ3ZzJXYWowWkpsdjdKT1B2SGJwdVNzUlVTMXBnUGNJdk9RMlJRaG10cW5iSEE3bGQweWxt?oc=5\" target=\"_blank\">OpenAI fires back at Anthropic with Skydive, its bold new tool</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "title": "OpenAI fires back at Anthropic with Skydive, its bold new tool - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcEMxUzliU1ZraC12T0dmZ1pCNTJGLWMxLXBOZmpLaHdrNmtWV1lFQ2hVQS1ndlRKUmk3UFNvUGwwOVQtb29YMzVYeUJEaDVRYm1TcUVqTE55VF9VSlJlZUVaQ1VoOUN2NG1vWEQ3ZzJXYWowWkpsdjdKT1B2SGJwdVNzUlVTMXBnUGNJdk9RMlJRaG10cW5iSEE3bGQweWxt?oc=5",
+      "raw_velocity": 0.8196,
+      "relevance_score": 0.1732,
+      "velocity_score": 0.9505,
+      "cluster_id": "c:806019bc4133",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:5e1a55d2cf8e04ec",
+      "content_hash": "2aca039f3e39ae0a4b2ab40441a7ec4e91519949d7ddf776df9de4e6d3081380",
+      "novelty_score": 0.1732,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:b704dc51aca2c7ab",
+    "signal_id": "sig:3a2bdde4c1d34ee7",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "dac59328-fc9c-4857-a532-db431cd464a7",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:457ad2a4bb744f6c": {
+    "source_id": "src:3f6a011db029c3fe",
+    "signal": {
+      "source_id": "src:3f6a011db029c3fe",
+      "observation_id": "obs:f9749ad2e89b1f39",
+      "signal_id": "sig:457ad2a4bb744f6c",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxNMXZfVjZCOHNGaVM5UmxJMFFUMlhrbGlMbjU3MkNoWkEyWHd5WVExSWQ3TmxCRVBZQ0puaGtzeENDR3h0RWd0S2lqYWFMS0haVHIwMW9mX05iVE05bFdKY0FVeUE4QkFIdUU2SUlIbVFpWnpvQW5RMDMtZDM1eU9LYk0zaFFPVEpzWkVoaTlPVG1qM0tqbUxma2wwd3Nnd0lVb1E?oc=5\" target=\"_blank\">Powerful new OpenAI model raises questions about security</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NBC News</font>",
+      "title": "Powerful new OpenAI model raises questions about security - NBC News",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMXZfVjZCOHNGaVM5UmxJMFFUMlhrbGlMbjU3MkNoWkEyWHd5WVExSWQ3TmxCRVBZQ0puaGtzeENDR3h0RWd0S2lqYWFMS0haVHIwMW9mX05iVE05bFdKY0FVeUE4QkFIdUU2SUlIbVFpWnpvQW5RMDMtZDM1eU9LYk0zaFFPVEpzWkVoaTlPVG1qM0tqbUxma2wwd3Nnd0lVb1E?oc=5",
+      "raw_velocity": 0.9436,
+      "relevance_score": 0.1732,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:3f6a011db029c3fe",
+      "content_hash": "a2cc00a61dd95e6cf6f8edcbfeb396d49dc6d7231cd9331ab14dd95bf6ef3052",
+      "novelty_score": 0.1732,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Google",
+        "OpenAI"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:f9749ad2e89b1f39",
+    "signal_id": "sig:457ad2a4bb744f6c",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "631d42ce-53c8-4cbf-8d91-9c15bf6f09d0",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:72180492102d6038": {
+    "source_id": "src:f025b97bc1c955e0",
+    "signal": {
+      "source_id": "src:f025b97bc1c955e0",
+      "observation_id": "obs:9ebc28a4ec0d236b",
+      "signal_id": "sig:72180492102d6038",
+      "plane": "tech",
+      "content": "<p>Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.</p>",
+      "title": "PerfectTed is making AI everyone\u2019s advantage",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "raw_velocity": 0.7896,
+      "relevance_score": 0.1154,
+      "velocity_score": 0.8585,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:f025b97bc1c955e0",
+      "content_hash": "1a4333110ec4983760ac1a3a6e13cc695116151009a88194c1bc44bb01df5e20",
+      "novelty_score": 0.2354,
+      "velocity_spike": false,
+      "entity_first_seen": [
+        "openai api"
+      ],
+      "entity_boost": 0.12,
+      "matched_entities": [
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:9ebc28a4ec0d236b",
+    "signal_id": "sig:72180492102d6038",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "977c18e9-ac23-4f96-a875-24e463014e87",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:93e202e46a1bc216": {
+    "source_id": "src:02072ba994e41cc2",
+    "signal": {
+      "source_id": "src:02072ba994e41cc2",
+      "observation_id": "obs:a907dedcd6bb5cad",
+      "signal_id": "sig:93e202e46a1bc216",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxQcWZJeHpQbjZzNUdBZ3h0VWQ3MlhLZmpmSkJweUpiWXlGRWVSZkZUVGpTdEZtUnNDb0NyY2VUTEtlblpEM1Fzb1VJcUtlMlkydkYzNDMycjdOaEk0amVoZmRBYTV3ZFY5eUNsQXlOVGZ1UTNhZFVxUzNLMlVaTXBBNllyekJKQUs0UmozVjVma291bmNCVzRzUXZ2aGRPeHhSOVJMX1dxVDV6bTFf?oc=5\" target=\"_blank\">OpenAI Holds Onto The Secrets You Tell ChatGPT</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bloomberg</font>",
+      "title": "OpenAI Holds Onto The Secrets You Tell ChatGPT - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcWZJeHpQbjZzNUdBZ3h0VWQ3MlhLZmpmSkJweUpiWXlGRWVSZkZUVGpTdEZtUnNDb0NyY2VUTEtlblpEM1Fzb1VJcUtlMlkydkYzNDMycjdOaEk0amVoZmRBYTV3ZFY5eUNsQXlOVGZ1UTNhZFVxUzNLMlVaTXBBNllyekJKQUs0UmozVjVma291bmNCVzRzUXZ2aGRPeHhSOVJMX1dxVDV6bTFf?oc=5",
+      "raw_velocity": 0.9952,
+      "relevance_score": 0.202,
+      "velocity_score": 1.0,
+      "cluster_id": "c:be2037ef5567",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:02072ba994e41cc2",
+      "content_hash": "4abdf315742a6dbdc87f0fde65ce92a01af030a5b20b53cfb4effeea5d8491ad",
+      "novelty_score": 0.202,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Google",
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:a907dedcd6bb5cad",
+    "signal_id": "sig:93e202e46a1bc216",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "0dc568db-06b9-4507-8e03-01594e46ecc0",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:2d3d781a393497cd": {
+    "source_id": "src:5751957fc888a54b",
+    "signal": {
+      "source_id": "src:5751957fc888a54b",
+      "observation_id": "obs:e3f54a09d66eec65",
+      "signal_id": "sig:2d3d781a393497cd",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxPY3RIVnJ5dV92STFjVUVsRFJsVXlELXJQQWU5WnZxUWtYTWlYb2dNTDRmblhlQXg0dHpiZDZVZnJKSDc4RU9ldklRQU5pb2d1MWd5NU1Ya1BDSjcxVF9vZllHMlZpQWVzdWxvYWdlVEtxMVV0M1g1NWgtd3lZZ3lMU3plLWlkeklhYVI3WHhBTmpVSWs?oc=5\" target=\"_blank\">ChatGPT Comes to Apple Watch, But Only to Talk to Dot AI Agents</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">PCMag</font>",
+      "title": "ChatGPT Comes to Apple Watch, But Only to Talk to Dot AI Agents - PCMag",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY3RIVnJ5dV92STFjVUVsRFJsVXlELXJQQWU5WnZxUWtYTWlYb2dNTDRmblhlQXg0dHpiZDZVZnJKSDc4RU9ldklRQU5pb2d1MWd5NU1Ya1BDSjcxVF9vZllHMlZpQWVzdWxvYWdlVEtxMVV0M1g1NWgtd3lZZ3lMU3plLWlkeklhYVI3WHhBTmpVSWs?oc=5",
+      "raw_velocity": 0.998,
+      "relevance_score": 0.1732,
+      "velocity_score": 1.0,
+      "cluster_id": "c:cdb26168576d",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:5751957fc888a54b",
+      "content_hash": "3e48aa3010d69eff647a540f28843a3bcfa0654fb3447ce5ee7f6414cb5d2e10",
+      "novelty_score": 0.1732,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Google",
+        "ChatGPT"
+      ],
+      "track": "high",
+      "cluster_probability": 0.814,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:e3f54a09d66eec65",
+    "signal_id": "sig:2d3d781a393497cd",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "f3bf7f97-3edf-42b5-b0c5-f251b4fae1cf",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:f152a2e89642b73b": {
+    "source_id": "src:f3a111b20be1b8e0",
+    "signal": {
+      "source_id": "src:f3a111b20be1b8e0",
+      "observation_id": "obs:985a86939fcf0574",
+      "signal_id": "sig:f152a2e89642b73b",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMi9AFBVV95cUxOUXBaRmhmbC01U0dEYnNfZC1TUnNqSkdvMWdIcUxtTkVXV3hNY1lLNmZsdjFnRmp6NGNvX1VadHM0Y0FiN3ByOU1xaTJ4RHlIQWxIRXp4SkdQM21DUkNLM1NIbXBlcjEwUUFQbUZINUprcDJpQUtWQWZpYXNxTHVQZUowTk1GSlVsRThkM1Nua1MzeTktZ0NmVDJTOXhkWmxPeGdmMW56WFBhUkl0SlpSd0hIbTdXZWU3Y3ZtTnM5Q3hvSTEtTDNtSFFxWC1yeEVpT1EzWllhSkNkUER1Y28wWTU1Zk9NRDl5MTdFRF9VLVBlbVpx?oc=5\" target=\"_blank\">New ChatGPT model reconstructs shredded documents -- including a Social Security card and an IRS fo",
+      "title": "New ChatGPT model reconstructs shredded documents -- including a Social Security card and an IRS form -- raising security alarms - New York Post",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOUXBaRmhmbC01U0dEYnNfZC1TUnNqSkdvMWdIcUxtTkVXV3hNY1lLNmZsdjFnRmp6NGNvX1VadHM0Y0FiN3ByOU1xaTJ4RHlIQWxIRXp4SkdQM21DUkNLM1NIbXBlcjEwUUFQbUZINUprcDJpQUtWQWZpYXNxTHVQZUowTk1GSlVsRThkM1Nua1MzeTktZ0NmVDJTOXhkWmxPeGdmMW56WFBhUkl0SlpSd0hIbTdXZWU3Y3ZtTnM5Q3hvSTEtTDNtSFFxWC1yeEVpT1EzWllhSkNkUER1Y28wWTU1Zk9NRDl5MTdFRF9VLVBlbVpx?oc=5",
+      "raw_velocity": 0.7712,
+      "relevance_score": 0.1732,
+      "velocity_score": 0.8021,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:f3a111b20be1b8e0",
+      "content_hash": "ae4cfe1ae54b6cef73931d8aea01f0258265fe9c7d3bc8fe2ecccf28b18893ce",
+      "novelty_score": 0.1732,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "ChatGPT"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:985a86939fcf0574",
+    "signal_id": "sig:f152a2e89642b73b",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "694cf180-c316-4cd0-8207-42c1bacb660d",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:481d5d2d6cc4dda2": {
+    "source_id": "src:02566bd74fa4da80",
+    "signal": {
+      "source_id": "src:02566bd74fa4da80",
+      "observation_id": "obs:516fdf0291e964b9",
+      "signal_id": "sig:481d5d2d6cc4dda2",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMixwFBVV95cUxNMmk3SGxQTkt3TTJJbm1wVmpJNjVCZTNzTXljNGJjSi1BMVlrOG5fWDlBWG13N1dQRWE1M3h6bFN6UjIyemFDR2luTnNaLVozdlR6UW5mdzl1OEk4VHRfa1ZnSkJhTWJMWGhOU2RMc1RFdnlDVmZxV3pXV0Ezd00tOEdXdl91S0xmcXo1LTlqcW8yTWkySXJULVVIZmN6cWZkQVAxeV8zLXFOaThPVEhDNnFmRllBRXRQb1RaVExzcWRMek80UHJn?oc=5\" target=\"_blank\">Trump says Amazon, Microsoft will be allowed to sign White House Accord</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "title": "Trump says Amazon, Microsoft will be allowed to sign White House Accord - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMmk3SGxQTkt3TTJJbm1wVmpJNjVCZTNzTXljNGJjSi1BMVlrOG5fWDlBWG13N1dQRWE1M3h6bFN6UjIyemFDR2luTnNaLVozdlR6UW5mdzl1OEk4VHRfa1ZnSkJhTWJMWGhOU2RMc1RFdnlDVmZxV3pXV0Ezd00tOEdXdl91S0xmcXo1LTlqcW8yTWkySXJULVVIZmN6cWZkQVAxeV8zLXFOaThPVEhDNnFmRllBRXRQb1RaVExzcWRMek80UHJn?oc=5",
+      "raw_velocity": 0.7934,
+      "relevance_score": 0.0577,
+      "velocity_score": 0.8701,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:02566bd74fa4da80",
+      "content_hash": "8aaccc9caa3ea9f6b0f9850e053902be2093f766c4cc0828b14d968ac72e118e",
+      "novelty_score": 0.0577,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:516fdf0291e964b9",
+    "signal_id": "sig:481d5d2d6cc4dda2",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "ae15be7e-d115-4e79-b48f-9bf6e54bd4ee",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:119d1bcfdb4214e6": {
+    "source_id": "src:f432d0daa70a7681",
+    "signal": {
+      "source_id": "src:f432d0daa70a7681",
+      "observation_id": "obs:b8bf07a420ecbcaf",
+      "signal_id": "sig:119d1bcfdb4214e6",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMi5gFBVV95cUxQQVloamZEM2p1Z1VjX01JZ3ZuZkpWbTB0c2JwYmhIbENNRE9hbVNELXdwLXNUVUw2QWZOWnczTkxRU1J6NVFaa0JvdDZwTmxwNTRkQ2xIWGQxZWN5X0xKVHl3dGU5QnI4dF9rTmJSTEZVbElmX1F1OTJKSUQxU21vTWRfd0RyNXVSczVPaWhLSE4tZ0V6NFliT2RlNGlhbjZiOGFLQXhGZVZ0Y2IzQm5iOF8tM0N5S3NwWlo3eWk0dTI5QWN5RkltLUxCSHp2a0tobGpNZ1JvaTl0OHFPRnBiZDBjUzZYdw?oc=5\" target=\"_blank\">Imagine IT Launches Free 60-Minute Workshop to Get Businesses Ready for Microsoft 365 Copilot</a>&nbsp;&nbsp;<font co",
+      "title": "Imagine IT Launches Free 60-Minute Workshop to Get Businesses Ready for Microsoft 365 Copilot - Akron Beacon Journal",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQQVloamZEM2p1Z1VjX01JZ3ZuZkpWbTB0c2JwYmhIbENNRE9hbVNELXdwLXNUVUw2QWZOWnczTkxRU1J6NVFaa0JvdDZwTmxwNTRkQ2xIWGQxZWN5X0xKVHl3dGU5QnI4dF9rTmJSTEZVbElmX1F1OTJKSUQxU21vTWRfd0RyNXVSczVPaWhLSE4tZ0V6NFliT2RlNGlhbjZiOGFLQXhGZVZ0Y2IzQm5iOF8tM0N5S3NwWlo3eWk0dTI5QWN5RkltLUxCSHp2a0tobGpNZ1JvaTl0OHFPRnBiZDBjUzZYdw?oc=5",
+      "raw_velocity": 0.995,
+      "relevance_score": 0.0577,
+      "velocity_score": 1.0,
+      "cluster_id": "c:4193c8fc9253",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:f432d0daa70a7681",
+      "content_hash": "d38faef79b98ea9bd2d0cd52219518424cf4b4ddc5cce9428789d5a13d242572",
+      "novelty_score": 0.0577,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.9628,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:b8bf07a420ecbcaf",
+    "signal_id": "sig:119d1bcfdb4214e6",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "43026ee2-7b09-4a9c-a1ea-eecd38d5bf85",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:53d9b4e1a173c1ec": {
+    "source_id": "src:edc243b2a49f2f84",
+    "signal": {
+      "source_id": "src:edc243b2a49f2f84",
+      "observation_id": "obs:79656585d301573a",
+      "signal_id": "sig:53d9b4e1a173c1ec",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxPckg3Q2tybWRGN1pSc0NJOW8zSDVPTW9tM0RJV1RPdDZhcGlUNVJPZG9uTk1nbXlwYnk4WXN2dGd2UnUza0psTTFvV05xT1ZSZGh6dl9LLTl0eFRYa05PMXR1aUF6SXFHd0dxRkItYzhLOW03UkxDTDI3OThmN09weHpZWUYyR3V3cEV6Ny1HNEJjd2dqbGRjVUp1RHhid01vUWhmRkRtcUtTeC1ySlJsOWZMU2M?oc=5\" target=\"_blank\">CSU students turn AI innovation into real-world impact through Microsoft partnership</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Colorado State University</font>",
+      "title": "CSU students turn AI innovation into real-world impact through Microsoft partnership - Colorado State University",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPckg3Q2tybWRGN1pSc0NJOW8zSDVPTW9tM0RJV1RPdDZhcGlUNVJPZG9uTk1nbXlwYnk4WXN2dGd2UnUza0psTTFvV05xT1ZSZGh6dl9LLTl0eFRYa05PMXR1aUF6SXFHd0dxRkItYzhLOW03UkxDTDI3OThmN09weHpZWUYyR3V3cEV6Ny1HNEJjd2dqbGRjVUp1RHhid01vUWhmRkRtcUtTeC1ySlJsOWZMU2M?oc=5",
+      "raw_velocity": 0.641,
+      "relevance_score": 0.1154,
+      "velocity_score": 0.4029,
+      "cluster_id": "c:c44faf8742e7",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:edc243b2a49f2f84",
+      "content_hash": "dcd082efff86b1e38ca57cd3079deed86b23d6e9e8ac8d65066f0a5ddef94139",
+      "novelty_score": 0.1154,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:79656585d301573a",
+    "signal_id": "sig:53d9b4e1a173c1ec",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "12744471-4b3f-4e05-be04-ab2de0ed7bef",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:4d25eaba3b0dc982": {
+    "source_id": "src:c0e9ca4d051c77ae",
+    "signal": {
+      "source_id": "src:c0e9ca4d051c77ae",
+      "observation_id": "obs:6d74ccdd21882489",
+      "signal_id": "sig:4d25eaba3b0dc982",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBUd1dDQ3pLb1JST012RzRadGl4c2NlNl94S2lvUHQ2dl9kTWRpRVE0QjBZQVFHcTZCSFh5d09UOWpKMEhnMDZPZFk1S1VuSF9jYXVHYjJXWXl1OWo4SXl6VlluYkVzenBGQWM5eHFVendqRVdCaXJCaE5vNE1tZkk?oc=5\" target=\"_blank\">Amazon and Microsoft join the White House voluntary AI safety accord</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CASRAI</font>",
+      "title": "Amazon and Microsoft join the White House voluntary AI safety accord - CASRAI",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBUd1dDQ3pLb1JST012RzRadGl4c2NlNl94S2lvUHQ2dl9kTWRpRVE0QjBZQVFHcTZCSFh5d09UOWpKMEhnMDZPZFk1S1VuSF9jYXVHYjJXWXl1OWo4SXl6VlluYkVzenBGQWM5eHFVendqRVdCaXJCaE5vNE1tZkk?oc=5",
+      "raw_velocity": 0.861,
+      "relevance_score": 0.1443,
+      "velocity_score": 1.0,
+      "cluster_id": "c:817b11b8d081",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:c0e9ca4d051c77ae",
+      "content_hash": "a824135b6c19bd37f9b473b58cdf346c804dddedef24943bf253ab9627f17e30",
+      "novelty_score": 0.1443,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.9549,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:6d74ccdd21882489",
+    "signal_id": "sig:4d25eaba3b0dc982",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "0ede9a4f-28d2-41b5-8f74-4b9f3522abd6",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:f746ba25b24e7b6c": {
+    "source_id": "src:9afe7a8afc1a270c",
+    "signal": {
+      "source_id": "src:9afe7a8afc1a270c",
+      "observation_id": "obs:9c3cfeab042136aa",
+      "signal_id": "sig:f746ba25b24e7b6c",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxNa3Z1aVNvOTM5VzQyU3BxN3lvYkNnWEQxNEgtaFRtT0FXUjlxbnliTGN0ck91bzBiSWNyQ1ZueXR1eVhsZTBPNHNFcEJsUTFIbkFwUnJ3M3JtVkRXRWx3MjNOTV9PeDZ4bS1OcDdjZ1VPbmMyVVA2aVY5NW4yWEhsdHozb2wwZTgtdUFubGJOaVR5eFlOQTlaUWZOVUZ6UnRYUno4ZE9n?oc=5\" target=\"_blank\">Why Microsoft stock is becoming a Wall Street favourite for 2027</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Invezz</font>",
+      "title": "Why Microsoft stock is becoming a Wall Street favourite for 2027 - Invezz",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNa3Z1aVNvOTM5VzQyU3BxN3lvYkNnWEQxNEgtaFRtT0FXUjlxbnliTGN0ck91bzBiSWNyQ1ZueXR1eVhsZTBPNHNFcEJsUTFIbkFwUnJ3M3JtVkRXRWx3MjNOTV9PeDZ4bS1OcDdjZ1VPbmMyVVA2aVY5NW4yWEhsdHozb2wwZTgtdUFubGJOaVR5eFlOQTlaUWZOVUZ6UnRYUno4ZE9n?oc=5",
+      "raw_velocity": 0.9888,
+      "relevance_score": 0.1443,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:21:39.407233",
+      "source": "src:9afe7a8afc1a270c",
+      "content_hash": "d9c912a65f497948ca87dad0de0515bedca6cfe6301cbdeb137596b8dc922cf6",
+      "novelty_score": 0.1443,
+      "velocity_spike": true,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "last_seen_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "observation_id": "obs:9c3cfeab042136aa",
+    "signal_id": "sig:f746ba25b24e7b6c",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "b1ba3762-9104-4f64-a742-4fb7431fdb3d",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:d41d2ccde4cf7c2c:f93ab919-2487-4001-8587-ad32a2ae9560": {
+    "source_id": "src:0365ac01683a2094",
+    "signal": {
+      "source_id": "src:0365ac01683a2094",
+      "observation_id": "obs:c57eea72f95ecc40",
+      "signal_id": "sig:d41d2ccde4cf7c2c",
+      "plane": "tech",
+      "content": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxQS3NtTjlXV1ZLd25TWm4zSVVYeko4VXdfRnN3WlZvRC05cXN4MEVYZzhXdllHelBER2ZEMGhRQ3A5RXRLMFdSVjl2QnJ4U2Q5MndFYUZmQjQzbVVtMktVeGlLcHlZQ2lkYlVQYWFOREQ2U2pPczNEZUFJR2RsSWNvb0J3ZXpCa1pwOGFHWWJJSGR0aENQQTFGeWI4SnFVMVhWaS10aVY5Vk5PWW5lZzZWY0pmQkZSSmhpOVE?oc=5\" target=\"_blank\">Google Knew Schools And Parents Wouldn't Like Gemini Being Forced On Kids, Report Says</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Engadget</font></li><li><a href=\"https://new",
+      "title": "Google Knew Schools And Parents Wouldn't Like Gemini Being Forced On Kids, Report Says - Engadget",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQS3NtTjlXV1ZLd25TWm4zSVVYeko4VXdfRnN3WlZvRC05cXN4MEVYZzhXdllHelBER2ZEMGhRQ3A5RXRLMFdSVjl2QnJ4U2Q5MndFYUZmQjQzbVVtMktVeGlLcHlZQ2lkYlVQYWFOREQ2U2pPczNEZUFJR2RsSWNvb0J3ZXpCa1pwOGFHWWJJSGR0aENQQTFGeWI4SnFVMVhWaS10aVY5Vk5PWW5lZzZWY0pmQkZSSmhpOVE?oc=5",
+      "raw_velocity": 0.9595,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:0365ac01683a2094",
+      "content_hash": "647ba2a728195a1b6d930ac31b8019762e37565af2b1298943ae2084ff6072ff",
+      "novelty_score": 0.1852,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:c57eea72f95ecc40",
+    "signal_id": "sig:d41d2ccde4cf7c2c",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "f93ab919-2487-4001-8587-ad32a2ae9560",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:da091f09779d9992:1b08ca6d-c6f9-478f-a2c5-e8ec9bd2e758": {
+    "source_id": "src:367968513cfc41c5",
+    "signal": {
+      "source_id": "src:367968513cfc41c5",
+      "observation_id": "obs:e5ceb92a17143e98",
+      "signal_id": "sig:da091f09779d9992",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxPLWJTVmdNMWZTM01GNnlYR0Y4LW15Y0JDLW13RExGOW04N205VGZDZEVRLVlvZmRfQktSUGpybDBTc1Y0OVQ3Nm5QNTI1VU1jeHczZ0JlOWY4SHpwS0xYYzFKRWtTSTJyLTdLQnRkb2RNZExvckhmM0REY0JqUkZtTm4zNmdSSkFCYU9PbzJZWHZGV3R4eUIxN2dB?oc=5\" target=\"_blank\">Galaxy S27 could show special Live Updates for 20 AI agent apps, including Gemini and Claude (Updated)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Android Authority</font>",
+      "title": "Galaxy S27 could show special Live Updates for 20 AI agent apps, including Gemini and Claude (Updated) - Android Authority",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLWJTVmdNMWZTM01GNnlYR0Y4LW15Y0JDLW13RExGOW04N205VGZDZEVRLVlvZmRfQktSUGpybDBTc1Y0OVQ3Nm5QNTI1VU1jeHczZ0JlOWY4SHpwS0xYYzFKRWtTSTJyLTdLQnRkb2RNZExvckhmM0REY0JqUkZtTm4zNmdSSkFCYU9PbzJZWHZGV3R4eUIxN2dB?oc=5",
+      "raw_velocity": 0.8915,
+      "relevance_score": 0.1852,
+      "velocity_score": 0.9396,
+      "cluster_id": "c:9530215af24e",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:367968513cfc41c5",
+      "content_hash": "51330f5b23a0a9266847e407f70980494c0d2332eb01d95d39214090e2ecd67f",
+      "novelty_score": 0.1852,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini",
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:e5ceb92a17143e98",
+    "signal_id": "sig:da091f09779d9992",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "1b08ca6d-c6f9-478f-a2c5-e8ec9bd2e758",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:621df93fa6df0641:99fd8824-035d-43bf-b7bb-5c4cc20c8862": {
+    "source_id": "src:20e19d1c4b168a6b",
+    "signal": {
+      "source_id": "src:20e19d1c4b168a6b",
+      "observation_id": "obs:243efe8d42c635f1",
+      "signal_id": "sig:621df93fa6df0641",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE9XUjRTQWVhYVd0NUJ2UFJqdGlFSzRDQVpURFVTYXA0V1J4OTI3YzRWQVRLbzhYZFU3NWt2UmV1WS1wU1pBZ3BDRW1IZFJITEVLOXBRbUt1cVg0dms1LUtpU1NuVzJYMm12NHJhYTRvUQ?oc=5\" target=\"_blank\">Gemini Titanium: Frontier AI for Penetration Testing</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">wiz.io</font>",
+      "title": "Gemini Titanium: Frontier AI for Penetration Testing - wiz.io",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9XUjRTQWVhYVd0NUJ2UFJqdGlFSzRDQVpURFVTYXA0V1J4OTI3YzRWQVRLbzhYZFU3NWt2UmV1WS1wU1pBZ3BDRW1IZFJITEVLOXBRbUt1cVg0dms1LUtpU1NuVzJYMm12NHJhYTRvUQ?oc=5",
+      "raw_velocity": 0.7682,
+      "relevance_score": 0.1543,
+      "velocity_score": 0.7824,
+      "cluster_id": "c:ad2141b32d6b",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:20e19d1c4b168a6b",
+      "content_hash": "077d227f6d25fb26ad57c95c44487adbc204554b6224d578f2f172bbb394dcf3",
+      "novelty_score": 0.1543,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:243efe8d42c635f1",
+    "signal_id": "sig:621df93fa6df0641",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "99fd8824-035d-43bf-b7bb-5c4cc20c8862",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:d9f94b725240d6f2:ddb0e7ec-294b-4e49-902b-b6d303e1203b": {
+    "source_id": "src:accbfba340d787a0",
+    "signal": {
+      "source_id": "src:accbfba340d787a0",
+      "observation_id": "obs:f56fa531fec4530d",
+      "signal_id": "sig:d9f94b725240d6f2",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTE9hTTlhcnZLdE9vOWJzYlZSVUtFdXF1cUV5aVRRUEtIdTFYV2hxR0pDQXZHT00xbWdGSFNsdzEzNDZQM0k5Y1BYaWV1elJnYktWWC1MWXJIRE90VklTSExQdjgzS1ZfSXRDUGZkZHlsMXB2bUxoQlZB0gF8QVVfeXFMUGY1LVRyZlU2bnlGd2hKWHd4M0dRYjBkb0xqVVJrbnRPNGxMbFlfZTB1WkVSVThmRXVubS1qRWVYMExjUlBhbWlvUlFhcEhoWk1KZVNQYVRyUkVkVUNZSEJZOURybDg1Q1BNS3Y4d3lfZ3R2QU1qZ1Njd0JQcA?oc=5\" target=\"_blank\">Google overhauls its Gemini AI agent to better compete with Muse and Dots</a>&nbsp;&nbsp;<font co",
+      "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hTTlhcnZLdE9vOWJzYlZSVUtFdXF1cUV5aVRRUEtIdTFYV2hxR0pDQXZHT00xbWdGSFNsdzEzNDZQM0k5Y1BYaWV1elJnYktWWC1MWXJIRE90VklTSExQdjgzS1ZfSXRDUGZkZHlsMXB2bUxoQlZB0gF8QVVfeXFMUGY1LVRyZlU2bnlGd2hKWHd4M0dRYjBkb0xqVVJrbnRPNGxMbFlfZTB1WkVSVThmRXVubS1qRWVYMExjUlBhbWlvUlFhcEhoWk1KZVNQYVRyUkVkVUNZSEJZOURybDg1Q1BNS3Y4d3lfZ3R2QU1qZ1Njd0JQcA?oc=5",
+      "raw_velocity": 0.4884,
+      "relevance_score": 0.1543,
+      "velocity_score": 0.4256,
+      "cluster_id": "c:fea71c10efef",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:accbfba340d787a0",
+      "content_hash": "e974d0b863049a4f88cf68d67c65d4d1f0e901ef52b90dc4a53de99c0d4dce93",
+      "novelty_score": 0.1543,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:f56fa531fec4530d",
+    "signal_id": "sig:d9f94b725240d6f2",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "ddb0e7ec-294b-4e49-902b-b6d303e1203b",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:34a31c0b1e0343d0:aacbdb96-3189-4cb9-893b-7075c16b1d97": {
+    "source_id": "src:f70f9bd790f1e84d",
+    "signal": {
+      "source_id": "src:f70f9bd790f1e84d",
+      "observation_id": "obs:cdc7d70c19dae2b7",
+      "signal_id": "sig:34a31c0b1e0343d0",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxQdC1fWmNDX0FLbl9ic3Q2aHdrZVRkUGFmWjlUQlp5M1NDbEZEQ3Z2b2k0azVBWnV2UWtTMU9qTFpoZkU2bDlHT1VHZUthVEpFWTEtWjFNakt6emp2WG9fTC1mSW1tSXJRV1A0UFNNeUlUcldlM2pSc3YwMHo4MmFFVzNnWjZFNDR4ZjZVR2QtYw?oc=5\" target=\"_blank\">Google\u2019s new Gemini agent takes on Muse and Instinct</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">TechCrunch</font>",
+      "title": "Google\u2019s new Gemini agent takes on Muse and Instinct - TechCrunch",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdC1fWmNDX0FLbl9ic3Q2aHdrZVRkUGFmWjlUQlp5M1NDbEZEQ3Z2b2k0azVBWnV2UWtTMU9qTFpoZkU2bDlHT1VHZUthVEpFWTEtWjFNakt6emp2WG9fTC1mSW1tSXJRV1A0UFNNeUlUcldlM2pSc3YwMHo4MmFFVzNnWjZFNDR4ZjZVR2QtYw?oc=5",
+      "raw_velocity": 0.4884,
+      "relevance_score": 0.1543,
+      "velocity_score": 0.4256,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:f70f9bd790f1e84d",
+      "content_hash": "f539d17d3fdc77d9e733216e5e71b8a1c6d697c29d720ae966985ebce30d1087",
+      "novelty_score": 0.1543,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:cdc7d70c19dae2b7",
+    "signal_id": "sig:34a31c0b1e0343d0",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "aacbdb96-3189-4cb9-893b-7075c16b1d97",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:6ce0aaab1ea5720b:fa282337-8a18-45cd-93ce-5731f327b299": {
+    "source_id": "src:56b9890a1e0b8bf4",
+    "signal": {
+      "source_id": "src:56b9890a1e0b8bf4",
+      "observation_id": "obs:2b1215705c100387",
+      "signal_id": "sig:6ce0aaab1ea5720b",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5\" target=\"_blank\">Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours</",
+      "title": "Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours - VentureBeat",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5",
+      "raw_velocity": 0.7682,
+      "relevance_score": 0.216,
+      "velocity_score": 0.7824,
+      "cluster_id": "c:5f458fe7bf37",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:56b9890a1e0b8bf4",
+      "content_hash": "83e1d623290713fecacc892a24f0282d0515d3cd53a95e220b3a3a9de32447a9",
+      "novelty_score": 0.216,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:2b1215705c100387",
+    "signal_id": "sig:6ce0aaab1ea5720b",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "fa282337-8a18-45cd-93ce-5731f327b299",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:fb29b74419a9c156:d555266c-d39d-4513-b84a-3f818351d1d8": {
+    "source_id": "src:574a2bd72e70317f",
+    "signal": {
+      "source_id": "src:574a2bd72e70317f",
+      "observation_id": "obs:0766407d6633b7ec",
+      "signal_id": "sig:fb29b74419a9c156",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxQcklwR1FlNXdybE9WSkRueUJ2ckdhMnlpV0dsY0dJQ2VOajl3RGUyVTdOWV8xdFJNR0NXZlBQMUJQQmMwTVhfOEZEakxibmZ1cXZvVDA4cmhLQnFnT2tQaW5GRHRpeDE0cEVhQ1BaVHFNZDVsbi1Sd3lqT3V0VzVxZUNlNjhhRUh2dm5OeU5meVdvZw?oc=5\" target=\"_blank\">Google's new Gemini AI agent is betting on a killer advantage over Meta's Muse</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Business Insider</font>",
+      "title": "Google's new Gemini AI agent is betting on a killer advantage over Meta's Muse - Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcklwR1FlNXdybE9WSkRueUJ2ckdhMnlpV0dsY0dJQ2VOajl3RGUyVTdOWV8xdFJNR0NXZlBQMUJQQmMwTVhfOEZEakxibmZ1cXZvVDA4cmhLQnFnT2tQaW5GRHRpeDE0cEVhQ1BaVHFNZDVsbi1Sd3lqT3V0VzVxZUNlNjhhRUh2dm5OeU5meVdvZw?oc=5",
+      "raw_velocity": 0.4884,
+      "relevance_score": 0.216,
+      "velocity_score": 0.4256,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:574a2bd72e70317f",
+      "content_hash": "2463f547409ed78ec4ed4b6b75b4da8abd68aa216c55bd797a9df02bc156c1fb",
+      "novelty_score": 0.216,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini",
+        "Meta"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:0766407d6633b7ec",
+    "signal_id": "sig:fb29b74419a9c156",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "d555266c-d39d-4513-b84a-3f818351d1d8",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:d6ab3c67dd8cd879:a6a5c181-ac06-4436-8e81-ceda19427713": {
+    "source_id": "src:fc112b65ae7766b7",
+    "signal": {
+      "source_id": "src:fc112b65ae7766b7",
+      "observation_id": "obs:6c7e83c040f85d6b",
+      "signal_id": "sig:d6ab3c67dd8cd879",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxQR3JxNzNvVEc4Z2hGS2lUM1ZWSDNubTRoSVFveVd1YlJ3VF9GRXpBT3d2aGowTGVLS3M3b3JIdDJxSkJvRzBfZ1E4UDBScjBtWVRGQVNnTU0xdTF1OGp5bnFKRDNrQkRjckxhajFEZWU3LU9BZkJYSWpTVGM4SWx4QjlfcXBET0kzZUlxRUs0em9NYmJMM21IVU9OZFNyZkdqTUwtZlZBRjM0bHNJX0Iw?oc=5\" target=\"_blank\">Google Launches Gemini AI Agent to Compete With Meta, OpenAI</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bloomberg.com</font>",
+      "title": "Google Launches Gemini AI Agent to Compete With Meta, OpenAI - Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQR3JxNzNvVEc4Z2hGS2lUM1ZWSDNubTRoSVFveVd1YlJ3VF9GRXpBT3d2aGowTGVLS3M3b3JIdDJxSkJvRzBfZ1E4UDBScjBtWVRGQVNnTU0xdTF1OGp5bnFKRDNrQkRjckxhajFEZWU3LU9BZkJYSWpTVGM4SWx4QjlfcXBET0kzZUlxRUs0em9NYmJMM21IVU9OZFNyZkdqTUwtZlZBRjM0bHNJX0Iw?oc=5",
+      "raw_velocity": 0.4884,
+      "relevance_score": 0.216,
+      "velocity_score": 0.4256,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:fc112b65ae7766b7",
+      "content_hash": "921eaba410a71185c189b59b04ff9423c70a0c46c8d45a0b95dbbc490a8e8c04",
+      "novelty_score": 0.216,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini",
+        "OpenAI",
+        "Meta"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:6c7e83c040f85d6b",
+    "signal_id": "sig:d6ab3c67dd8cd879",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "a6a5c181-ac06-4436-8e81-ceda19427713",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:eb88e1a19535c5b2:140c6ad3-f489-4c22-b7bd-0b7c51a38bb7": {
+    "source_id": "src:59bfaeb2c2b5427f",
+    "signal": {
+      "source_id": "src:59bfaeb2c2b5427f",
+      "observation_id": "obs:313b7e52424c3219",
+      "signal_id": "sig:eb88e1a19535c5b2",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQZVBDQy1RbWZUSG41dlhaNFQ3QnRJMTBhOWYyRVRoWGZsX1l2dW5rT0pyc2FOM1pONXNMaVpzVWl6SWxoZ2c5cnNkLWx1S1ZFY2k2N2EzUmZIanRra3dLSXpIR2ZMWHh5cnRPMUlIbGJQVmVMNDhwU0lGZFQ3YlA1d3RJQ0o0RW5TeThRMV9vNjZGTWFOWV9EaUlIeloyYzlET2hGc2o4ZWNYX0FVT0E?oc=5\" target=\"_blank\">Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">WSJ</font>",
+      "title": "Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZVBDQy1RbWZUSG41dlhaNFQ3QnRJMTBhOWYyRVRoWGZsX1l2dW5rT0pyc2FOM1pONXNMaVpzVWl6SWxoZ2c5cnNkLWx1S1ZFY2k2N2EzUmZIanRra3dLSXpIR2ZMWHh5cnRPMUlIbGJQVmVMNDhwU0lGZFQ3YlA1d3RJQ0o0RW5TeThRMV9vNjZGTWFOWV9EaUlIeloyYzlET2hGc2o4ZWNYX0FVT0E?oc=5",
+      "raw_velocity": 0.778,
+      "relevance_score": 0.1543,
+      "velocity_score": 0.7949,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:59bfaeb2c2b5427f",
+      "content_hash": "5d90ce5867d98c3a4be509cebd596e66ffceddabda5e6b4c63e5b9f34e845a65",
+      "novelty_score": 0.1543,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:313b7e52424c3219",
+    "signal_id": "sig:eb88e1a19535c5b2",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "140c6ad3-f489-4c22-b7bd-0b7c51a38bb7",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:23c6cd4d92acefdf:c3d5a484-7d3d-4763-a322-451ac7791152": {
+    "source_id": "src:9913f307bb3550e3",
+    "signal": {
+      "source_id": "src:9913f307bb3550e3",
+      "observation_id": "obs:53251640ec20d14f",
+      "signal_id": "sig:23c6cd4d92acefdf",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxNdkJVODNidlFHdWlqN2RYTlFXTjdJenp3RXJ1bExvdlZpMFNMb3BTSkNsVUw4bnAzVjN6aDgyXzNaZlZyNFRudmNQeE93b2N5aWhTT01hcHo0NWFRcEI2SnU4X3RsSWlkaEJIOTJqTG83Z1ZfY1NTSE5CTVlLeTNIUXhBSnBYQnRBN2c3czVNOWpvbEllYk1PSzVKZ1o0Wi1QMEcta0hOc9IBrAFBVV95cUxNQzAtOEg1d1pBdUJFdTYyX29XeGxmSmhJUmF5UW5hamN1aXVUOHFCWnR0YldURUY3eUFlTy1rajNvXzlKS1FrN0tVRE10cnFUWjB1WHNyM2JrOGdQQ0hMeHo3WUZVdEFQbWJQV3hPVFVaNWVsVHR4ZXVpaERyaVNqZXpLWURTRmNGT293NHZjblhsMGV6TUhUWmFMQjQ1b1VtcGQxeF",
+      "title": "Google Gemini for Mac makes computer use free for personal accounts - MacDailyNews",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdkJVODNidlFHdWlqN2RYTlFXTjdJenp3RXJ1bExvdlZpMFNMb3BTSkNsVUw4bnAzVjN6aDgyXzNaZlZyNFRudmNQeE93b2N5aWhTT01hcHo0NWFRcEI2SnU4X3RsSWlkaEJIOTJqTG83Z1ZfY1NTSE5CTVlLeTNIUXhBSnBYQnRBN2c3czVNOWpvbEllYk1PSzVKZ1o0Wi1QMEcta0hOc9IBrAFBVV95cUxNQzAtOEg1d1pBdUJFdTYyX29XeGxmSmhJUmF5UW5hamN1aXVUOHFCWnR0YldURUY3eUFlTy1rajNvXzlKS1FrN0tVRE10cnFUWjB1WHNyM2JrOGdQQ0hMeHo3WUZVdEFQbWJQV3hPVFVaNWVsVHR4ZXVpaERyaVNqZXpLWURTRmNGT293NHZjblhsMGV6TUhUWmFMQjQ1b1VtcGQxeFIxMzJvWGIw?oc=5",
+      "raw_velocity": 0.9259,
+      "relevance_score": 0.1543,
+      "velocity_score": 0.9835,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:9913f307bb3550e3",
+      "content_hash": "bf9321a5dd72a9ad4f84568669e0b12e386888fa7e583832230b8ede1ffe3f46",
+      "novelty_score": 0.1543,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Google",
+        "Gemini"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:53251640ec20d14f",
+    "signal_id": "sig:23c6cd4d92acefdf",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "c3d5a484-7d3d-4763-a322-451ac7791152",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:cd17623fa95f1330:c080049c-c8ca-4201-9a32-0f2de1736df5": {
+    "source_id": "src:c0df0952098e0bdb",
+    "signal": {
+      "source_id": "src:c0df0952098e0bdb",
+      "observation_id": "obs:b0c5aa0dc38d4d38",
+      "signal_id": "sig:cd17623fa95f1330",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxOSExHNGJWLVgwR2lwY1Z1MjdVQ3dWbzdjQU04YVVrb3lxVmRIQndMVndsREstV2ZxNFBkZmpkTXlWQVUxMHlKaVNkM1NSZGY3bWFyeExjbVNuMnhQV2ttcmljMjlJbnp2Nk9XTTlESEhHSWstMWRNSUJlVXJySEtlMEVRN0MzSm03UGtkSFlqX3U1Nmd5S3lYMXZ0Y2lrdmpOcURzZkMzT2ZBZkZ1Ri1FdEhad3NhNHVLc0IyMFMxZWtwdjZxOEpSUmpBUEU3NFE?oc=5\" target=\"_blank\">What Amazon and Microsoft Signing the White House Superintelligence Accord Commits Them To</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">24/7 Wall St.</font>",
+      "title": "What Amazon and Microsoft Signing the White House Superintelligence Accord Commits Them To - 24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSExHNGJWLVgwR2lwY1Z1MjdVQ3dWbzdjQU04YVVrb3lxVmRIQndMVndsREstV2ZxNFBkZmpkTXlWQVUxMHlKaVNkM1NSZGY3bWFyeExjbVNuMnhQV2ttcmljMjlJbnp2Nk9XTTlESEhHSWstMWRNSUJlVXJySEtlMEVRN0MzSm03UGtkSFlqX3U1Nmd5S3lYMXZ0Y2lrdmpOcURzZkMzT2ZBZkZ1Ri1FdEhad3NhNHVLc0IyMFMxZWtwdjZxOEpSUmpBUEU3NFE?oc=5",
+      "raw_velocity": 0.8876,
+      "relevance_score": 0.0617,
+      "velocity_score": 0.9347,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:c0df0952098e0bdb",
+      "content_hash": "6b8a80daa5d96ba70cd26af85f70fae12fb2d2a091346a87a6aa3963c7883c16",
+      "novelty_score": 0.0617,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:b0c5aa0dc38d4d38",
+    "signal_id": "sig:cd17623fa95f1330",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "c080049c-c8ca-4201-9a32-0f2de1736df5",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:cccc42afa210c5d8:fa945a7d-eaa2-4f75-83c0-0e682d48ca74": {
+    "source_id": "src:b09bc775ba30509f",
+    "signal": {
+      "source_id": "src:b09bc775ba30509f",
+      "observation_id": "obs:36fd994d445944b5",
+      "signal_id": "sig:cccc42afa210c5d8",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxQQjlIamhUWlNkdjh0bFluSW1iWU8wT3lzUlA0cHdUSnZjYk1hQ0VFdEw4WTFIeDBHQmJJdUtwbjZyOXlwLW5WYV9LbTgyMlpzZmUwVmcyOHNUR0QwSzUwR1BEZkpPbXpsZmZWRC0xbVVacGxtRVdobUI2dXA2aWJLdkliazRqRUhxdmpVNGlNYnZUUGRPaDZRUTBtMEZrR1U0U3c?oc=5\" target=\"_blank\">Microsoft Withheld Copilot Figure After Seat Growth Slowed Sharply</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Information</font>",
+      "title": "Microsoft Withheld Copilot Figure After Seat Growth Slowed Sharply - The Information",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQjlIamhUWlNkdjh0bFluSW1iWU8wT3lzUlA0cHdUSnZjYk1hQ0VFdEw4WTFIeDBHQmJJdUtwbjZyOXlwLW5WYV9LbTgyMlpzZmUwVmcyOHNUR0QwSzUwR1BEZkpPbXpsZmZWRC0xbVVacGxtRVdobUI2dXA2aWJLdkliazRqRUhxdmpVNGlNYnZUUGRPaDZRUTBtMEZrR1U0U3c?oc=5",
+      "raw_velocity": 0.9188,
+      "relevance_score": 0.1235,
+      "velocity_score": 0.9745,
+      "cluster_id": "c:054acf57abbf",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:b09bc775ba30509f",
+      "content_hash": "968a00c3e91d32b09508b9db1ba0d690da2514fab434b8f978da8e493411d643",
+      "novelty_score": 0.1235,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.6667,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:36fd994d445944b5",
+    "signal_id": "sig:cccc42afa210c5d8",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "fa945a7d-eaa2-4f75-83c0-0e682d48ca74",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:11a4a1e82f575073:cf8c93c1-d307-4541-9d84-00cecf22937d": {
+    "source_id": "src:da97baff39690359",
+    "signal": {
+      "source_id": "src:da97baff39690359",
+      "observation_id": "obs:20aa2ddb5aa6a635",
+      "signal_id": "sig:11a4a1e82f575073",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3N6NUJ6X3I5eVEzbTVDUTYxY2JKN01GaXpoRVJNNXE3TEg0T0RMWWJkQWRpQURtVEQwQTExcVNwTFNXNGZTd1lfUkdPYnREN1VaM1dkVDh1M0R2SWNacjBhUkZYU3VWSlZWcE1NOG03SV9ZUTlsMklsdFVuUWlQTEtqR1hGdFhtc3NlSEUzbm4yb3o5TXRMOW05Tjg0NjhwcmMxZHZIQTVlVzlzaVhRcVlmNGtlRk5zekpEeA?oc=5\" target=\"_blank\">Microsoft 365 Copilot quarterly subscriber growth slows sharply, The Information reports</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "title": "Microsoft 365 Copilot quarterly subscriber growth slows sharply, The Information reports - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3N6NUJ6X3I5eVEzbTVDUTYxY2JKN01GaXpoRVJNNXE3TEg0T0RMWWJkQWRpQURtVEQwQTExcVNwTFNXNGZTd1lfUkdPYnREN1VaM1dkVDh1M0R2SWNacjBhUkZYU3VWSlZWcE1NOG03SV9ZUTlsMklsdFVuUWlQTEtqR1hGdFhtc3NlSEUzbm4yb3o5TXRMOW05Tjg0NjhwcmMxZHZIQTVlVzlzaVhRcVlmNGtlRk5zekpEeA?oc=5",
+      "raw_velocity": 0.9253,
+      "relevance_score": 0.0617,
+      "velocity_score": 0.9827,
+      "cluster_id": "c:fbe9c1035e94",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:da97baff39690359",
+      "content_hash": "7cff5bd211c296cc20b31a5cc76988a4773a53d3527619c955dcdd7dba973c4e",
+      "novelty_score": 0.0617,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.9309,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:20aa2ddb5aa6a635",
+    "signal_id": "sig:11a4a1e82f575073",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "cf8c93c1-d307-4541-9d84-00cecf22937d",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:754ed7529dbd61c8:554b9d76-9828-433c-8681-9dbc433a8e17": {
+    "source_id": "src:521d24be83fab89b",
+    "signal": {
+      "source_id": "src:521d24be83fab89b",
+      "observation_id": "obs:350d40ec16031d0d",
+      "signal_id": "sig:754ed7529dbd61c8",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQT3RSbl9FRThlMGNvcnNmTUd5YnVuckpNU055SlFYQXRGMi1iWHBRYW11S2hOejgzc2xMMVVOWElPZzRNdUtTeDI2UzMxRzhvajNoamdQY2JHd0FuOE15YlRVZXFGbGo0SGxaZXVScm01aW9xTVlob19kNzZORWlyOW1Vc3NuTHNjSHlCWFNZOGJFQ3o2YXJXVzhUdWVrV0VRS2JGaE90X0ZMUTUwSUxMMw?oc=5\" target=\"_blank\">Microsoft\u2019s AI Copilot Passes 80 Million Active Weekly Users</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Bloomberg.com</font>",
+      "title": "Microsoft\u2019s AI Copilot Passes 80 Million Active Weekly Users - Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQT3RSbl9FRThlMGNvcnNmTUd5YnVuckpNU055SlFYQXRGMi1iWHBRYW11S2hOejgzc2xMMVVOWElPZzRNdUtTeDI2UzMxRzhvajNoamdQY2JHd0FuOE15YlRVZXFGbGo0SGxaZXVScm01aW9xTVlob19kNzZORWlyOW1Vc3NuTHNjSHlCWFNZOGJFQ3o2YXJXVzhUdWVrV0VRS2JGaE90X0ZMUTUwSUxMMw?oc=5",
+      "raw_velocity": 0.6503,
+      "relevance_score": 0.1235,
+      "velocity_score": 0.632,
+      "cluster_id": "c:2be911529574",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:521d24be83fab89b",
+      "content_hash": "32aec62368cd532cfbd1fc3a1f6b674e8f6c87f7456f53cd93e50d6698929b42",
+      "novelty_score": 0.1235,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:350d40ec16031d0d",
+    "signal_id": "sig:754ed7529dbd61c8",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "554b9d76-9828-433c-8681-9dbc433a8e17",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "__terminal__:sig:ee6304d98fba88c1:0fb5c1d7-204f-4838-9f18-6bd28d2728f0": {
+    "source_id": "src:052bf0607b324ce9",
+    "signal": {
+      "source_id": "src:052bf0607b324ce9",
+      "observation_id": "obs:b702fb8fb6cebbb9",
+      "signal_id": "sig:ee6304d98fba88c1",
+      "plane": "tech",
+      "content": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxONVlFRG92UlN2WnRnbkdwajhTMXZHMlZoN3RDTU5sUTNOa214b21NVEgwUWRlVWl2bi0yYllIMzIycTQzOTBVY19FSjJmWjBybGtGT3g4ZGNySjUxTlpXRXpHU2RpZ2RqaTFOdEFkWGIwaEZjMzRKSm01WFd6XzBfU1U0bWZGNGJQLXhENTRBbG12eEk3OTFKbWdpZWlkSXBkb254cFd6QlI?oc=5\" target=\"_blank\">Microsoft Copilot growth slowed sharply in September quarter: report (MSFT)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Seeking Alpha</font>",
+      "title": "Microsoft Copilot growth slowed sharply in September quarter: report (MSFT) - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONVlFRG92UlN2WnRnbkdwajhTMXZHMlZoN3RDTU5sUTNOa214b21NVEgwUWRlVWl2bi0yYllIMzIycTQzOTBVY19FSjJmWjBybGtGT3g4ZGNySjUxTlpXRXpHU2RpZ2RqaTFOdEFkWGIwaEZjMzRKSm01WFd6XzBfU1U0bWZGNGJQLXhENTRBbG12eEk3OTFKbWdpZWlkSXBkb254cFd6QlI?oc=5",
+      "raw_velocity": 0.9224,
+      "relevance_score": 0.0926,
+      "velocity_score": 0.9791,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T06:57:22.302393",
+      "source": "src:052bf0607b324ce9",
+      "content_hash": "3e875fa0e8bf9f16c973145b383df7a600b8b9ad4a0069cc2349b86081aa03aa",
+      "novelty_score": 0.0926,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Microsoft",
+        "Microsoft Copilot",
+        "Google"
+      ],
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "last_seen_scan": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "observation_id": "obs:b702fb8fb6cebbb9",
+    "signal_id": "sig:ee6304d98fba88c1",
+    "recurrence_count": 1,
+    "consecutive_scans": 0,
+    "missed_scans": 3,
+    "status": "EXPIRED",
+    "observations": [
+      {
+        "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+        "timestamp": "2026-12-18T06:57:38.022675",
+        "event": "held"
+      },
+      {
+        "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+        "timestamp": "2026-12-18T11:19:50.814860",
+        "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
+      },
+      {
+        "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
+        "timestamp": "2026-12-18T11:21:52.254653",
+        "event": "missed"
+      }
+    ],
+    "lifecycle_id": "0fb5c1d7-204f-4838-9f18-6bd28d2728f0",
+    "updated_at": "2026-12-18T11:21:52.254653",
+    "last_processed_scan": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "review_due": false,
     "legacy_promotion": false
   }
