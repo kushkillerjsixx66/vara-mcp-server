@@ -21855,7 +21855,7 @@
     "signal_id": "sig:d41d2ccde4cf7c2c",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -21867,11 +21867,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "f93ab919-2487-4001-8587-ad32a2ae9560",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -21910,7 +21915,7 @@
     "signal_id": "sig:da091f09779d9992",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -21922,11 +21927,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "1b08ca6d-c6f9-478f-a2c5-e8ec9bd2e758",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -21964,7 +21974,7 @@
     "signal_id": "sig:621df93fa6df0641",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -21976,11 +21986,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "99fd8824-035d-43bf-b7bb-5c4cc20c8862",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22018,7 +22033,7 @@
     "signal_id": "sig:d9f94b725240d6f2",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22030,11 +22045,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "ddb0e7ec-294b-4e49-902b-b6d303e1203b",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22072,7 +22092,7 @@
     "signal_id": "sig:34a31c0b1e0343d0",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22084,11 +22104,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "aacbdb96-3189-4cb9-893b-7075c16b1d97",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22126,7 +22151,7 @@
     "signal_id": "sig:6ce0aaab1ea5720b",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22138,11 +22163,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "fa282337-8a18-45cd-93ce-5731f327b299",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22181,7 +22211,7 @@
     "signal_id": "sig:fb29b74419a9c156",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22193,11 +22223,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "d555266c-d39d-4513-b84a-3f818351d1d8",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22237,7 +22272,7 @@
     "signal_id": "sig:d6ab3c67dd8cd879",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22249,11 +22284,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "a6a5c181-ac06-4436-8e81-ceda19427713",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22291,7 +22331,7 @@
     "signal_id": "sig:eb88e1a19535c5b2",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22303,11 +22343,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "140c6ad3-f489-4c22-b7bd-0b7c51a38bb7",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22345,7 +22390,7 @@
     "signal_id": "sig:23c6cd4d92acefdf",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22357,11 +22402,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "c3d5a484-7d3d-4763-a322-451ac7791152",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22399,7 +22449,7 @@
     "signal_id": "sig:cd17623fa95f1330",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22411,11 +22461,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "c080049c-c8ca-4201-9a32-0f2de1736df5",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22453,7 +22508,7 @@
     "signal_id": "sig:cccc42afa210c5d8",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22465,11 +22520,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "fa945a7d-eaa2-4f75-83c0-0e682d48ca74",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22507,7 +22567,7 @@
     "signal_id": "sig:11a4a1e82f575073",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22519,11 +22579,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "cf8c93c1-d307-4541-9d84-00cecf22937d",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22561,7 +22626,7 @@
     "signal_id": "sig:754ed7529dbd61c8",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22573,11 +22638,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "554b9d76-9828-433c-8681-9dbc433a8e17",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -22616,7 +22686,7 @@
     "signal_id": "sig:ee6304d98fba88c1",
     "recurrence_count": 1,
     "consecutive_scans": 0,
-    "missed_scans": 1,
+    "missed_scans": 2,
     "status": "HELD",
     "observations": [
       {
@@ -22628,11 +22698,16 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "missed"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "0fb5c1d7-204f-4838-9f18-6bd28d2728f0",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25192,19 +25267,24 @@
     "observation_id": "obs:19c7870e7eb4b800",
     "signal_id": "sig:64467f8c82e536e2",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "7901c53d-7ecb-4cdf-9529-0b991fd94ffc",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25237,19 +25317,24 @@
     "observation_id": "obs:ebd2676c8bf86a24",
     "signal_id": "sig:30018c54489a4b72",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "321d4e33-57fe-456b-9d4c-1f3d3cedac1d",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25282,19 +25367,24 @@
     "observation_id": "obs:c811e60d629fd42d",
     "signal_id": "sig:4ce993a0a43474f1",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "e5683189-0981-48b4-9a47-e3c63056c788",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25327,19 +25417,24 @@
     "observation_id": "obs:a2be60f0acbb4ff4",
     "signal_id": "sig:34aca04f56783121",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "8ea24096-4820-4d0d-bba8-205ddaf307de",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25372,19 +25467,24 @@
     "observation_id": "obs:6b99c0df996653a0",
     "signal_id": "sig:e47a83fcdca1896d",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "f5eafd00-0168-45db-8cbc-3c5c74aa2c43",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25417,19 +25517,24 @@
     "observation_id": "obs:3246c4d302cd5dcf",
     "signal_id": "sig:2ba139e091e5e2d7",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "34030b1a-766b-4df6-8d25-b78ce066ed4c",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25462,19 +25567,24 @@
     "observation_id": "obs:62a72cada9e7a0f4",
     "signal_id": "sig:268eecf317b3a702",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "8c0dd833-81a2-4b11-8fed-dff3ffbe5ba1",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25507,19 +25617,24 @@
     "observation_id": "obs:dcc5cd079e32c821",
     "signal_id": "sig:5566ee19c08e68cd",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "812f933c-4a18-4cc6-b337-426f32f96187",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25538,7 +25653,7 @@
       "velocity_score": 1.0,
       "cluster_id": null,
       "feed_tier": "main",
-      "retrieved_at": "2026-12-18T11:19:37.924106",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
       "source": "src:69dfb4b0f8ca0416",
       "content_hash": "301953f1404dbe71b738be7221dde5c60f048d4d7e1fea644c2fc1f825f46e1a",
       "novelty_score": 0.1852,
@@ -25548,11 +25663,11 @@
       "cluster_state": "noise"
     },
     "first_seen_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
-    "last_seen_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "observation_id": "obs:8af9d6af7ce336ed",
     "signal_id": "sig:11a01dfd11b0e45e",
-    "recurrence_count": 1,
-    "consecutive_scans": 1,
+    "recurrence_count": 2,
+    "consecutive_scans": 2,
     "missed_scans": 0,
     "status": "HELD",
     "observations": [
@@ -25560,12 +25675,22 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "review_due"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "sighting"
       }
     ],
     "lifecycle_id": "0c23b9b1-986c-4a84-8edc-08b67099c9f0",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
-    "review_due": false,
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": true,
     "legacy_promotion": false
   },
   "sig:af46b634cb508212": {
@@ -25581,23 +25706,23 @@
       "raw_velocity": 0.9623,
       "relevance_score": 0.2778,
       "velocity_score": 1.0,
-      "cluster_id": "c:9340d4b0ae81",
+      "cluster_id": null,
       "feed_tier": "main",
-      "retrieved_at": "2026-12-18T11:19:37.924106",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
       "source": "src:7a4fe297093d6e9d",
       "content_hash": "9a74bb608913dae0f873a5e20f200687911fde38cbc4ac6321398907c120204c",
       "novelty_score": 0.2778,
       "velocity_spike": true,
       "track": "high",
-      "cluster_probability": 1.0,
-      "cluster_state": "clustered"
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
     },
     "first_seen_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
-    "last_seen_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "observation_id": "obs:b24095696fba84f6",
     "signal_id": "sig:af46b634cb508212",
-    "recurrence_count": 1,
-    "consecutive_scans": 1,
+    "recurrence_count": 2,
+    "consecutive_scans": 2,
     "missed_scans": 0,
     "status": "HELD",
     "observations": [
@@ -25605,12 +25730,22 @@
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "review_due"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "sighting"
       }
     ],
     "lifecycle_id": "64318e03-f6aa-45cc-8132-981211664183",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
-    "review_due": false,
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": true,
     "legacy_promotion": false
   },
   "sig:a25ef2cc5e52bf8b": {
@@ -25642,19 +25777,24 @@
     "observation_id": "obs:bd08eb24e674e21e",
     "signal_id": "sig:a25ef2cc5e52bf8b",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "6667dc11-e79f-40db-b163-e7005e296cbb",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25687,19 +25827,24 @@
     "observation_id": "obs:5ffd31f6afdb0a39",
     "signal_id": "sig:ac787eb01908acec",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "01ab0110-e99f-4996-895c-dd5fc068370d",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25732,19 +25877,24 @@
     "observation_id": "obs:7a68be6bd15a0a1a",
     "signal_id": "sig:556db6b48d14ea0f",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "52801db5-241a-44ac-97fe-488ba75719e4",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25777,19 +25927,24 @@
     "observation_id": "obs:0db9493a6a77ac5e",
     "signal_id": "sig:0aa64e18811d52d3",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "873bdafb-9e20-47c4-a785-76b2f72c6dba",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -25822,19 +25977,24 @@
     "observation_id": "obs:5189a3dcbfe17254",
     "signal_id": "sig:99151dbeea9bbbee",
     "recurrence_count": 1,
-    "consecutive_scans": 1,
-    "missed_scans": 0,
+    "consecutive_scans": 0,
+    "missed_scans": 1,
     "status": "HELD",
     "observations": [
       {
         "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
         "timestamp": "2026-12-18T11:19:50.814860",
         "event": "held"
+      },
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "missed"
       }
     ],
     "lifecycle_id": "4b7e37e7-c74a-48a4-bfd9-edd09828c23f",
-    "updated_at": "2026-12-18T11:19:50.814860",
-    "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   },
@@ -33011,6 +33171,591 @@
     "lifecycle_id": "legacy:e1def489-b10c-4a9b-8df8-6b30ccf97e36",
     "updated_at": "2026-12-18T11:19:50.814860",
     "last_processed_scan": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:058bd8ec06475fe9": {
+    "source_id": "src:a17ab1a8cad292fe",
+    "signal": {
+      "source_id": "src:a17ab1a8cad292fe",
+      "observation_id": "obs:3d790f251997c891",
+      "signal_id": "sig:058bd8ec06475fe9",
+      "plane": "scientific",
+      "content": "arXiv:2612.28783v1 Announce Type: new \nAbstract: A growing line of work lets large language model (LLM) agents communicate through latent signals such as KV-caches, hidden states, embeddings, or fused caches, rather than text, reporting large speedups and accuracy gains over text-based multi-agent systems (MAS) and single agents. The case rests on a \"lossless\" intuition: passing continuous state preserves information that text serialization discards, so it should escape the information bottlenec",
+      "title": "Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs",
+      "url": "https://arxiv.org/abs/2612.28783",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": "c:a028be5064eb",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:a17ab1a8cad292fe",
+      "content_hash": "d84f9e6419d2805852f644a4ff71eaf2639e3ce72037b1fb33b1ee2d5e17a4b7",
+      "novelty_score": 0.1852,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.7394,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:3d790f251997c891",
+    "signal_id": "sig:058bd8ec06475fe9",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "0fe49f12-7c3e-4d0e-b41c-4310da742ba2",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:f882756f1b7c1a88": {
+    "source_id": "src:7a3b670baae9d154",
+    "signal": {
+      "source_id": "src:7a3b670baae9d154",
+      "observation_id": "obs:aa1c2f95832d151e",
+      "signal_id": "sig:f882756f1b7c1a88",
+      "plane": "scientific",
+      "content": "arXiv:2612.28786v1 Announce Type: new \nAbstract: Multi-bit LLM watermarking and linguistic steganography rely on sampler hooks that vanish when open-weight checkpoints ship as plain parameters. Prior weight-internalized methods embed zero-bit fingerprints or per-token vocabulary buckets that fail blind gating, hurt reasoning, break under edits, and trigger neural classifiers. We present KeySpec, a dual-key covert channel compiled into plain FP16/BF16 weights with zero hooks. KeySpec separates se",
+      "title": "KeySpec: Weight-Internalized Dual-Key Covert Channels in Open-Weight LLMs via Mid-Spectrum Coding and Attention Relay",
+      "url": "https://arxiv.org/abs/2612.28786",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:7a3b670baae9d154",
+      "content_hash": "ce2d3bfd326f921860c14396b16213b83047f2b1c5638d163da15d52c134c795",
+      "novelty_score": 0.1852,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:aa1c2f95832d151e",
+    "signal_id": "sig:f882756f1b7c1a88",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "85c4f45b-baf7-4f49-8ac9-8b6e623e29fb",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:aefbcef55cb2ae36": {
+    "source_id": "src:b52f08579bf720f7",
+    "signal": {
+      "source_id": "src:b52f08579bf720f7",
+      "observation_id": "obs:f0d2868d93584fc8",
+      "signal_id": "sig:aefbcef55cb2ae36",
+      "plane": "scientific",
+      "content": "arXiv:2612.28790v1 Announce Type: new \nAbstract: ITSM tickets contain heterogeneous information combining textual, categorical, and numerical data. In this study, we investigate the use of real data to predict SLA violations and ticket resolution time of tickets. We adapt the MMoTE multi-task model to our use case and combine it with Dual Embedding Architecture, then we study the impact of time binning to time predection. Finally we evaluate the proposed approach on two real-world datasets from ",
+      "title": "Prediction of SLA Violation and Resolution Time in ITSM: Multi-Task Learning and Time Binning",
+      "url": "https://arxiv.org/abs/2612.28790",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": "c:45f862e02e79",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:b52f08579bf720f7",
+      "content_hash": "d1a46491e516e90ce46711c0952b50cfedfc3501ec3d1c50d96975bca0a2ddf9",
+      "novelty_score": 0.1852,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.7311,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:f0d2868d93584fc8",
+    "signal_id": "sig:aefbcef55cb2ae36",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "8dbb8956-a4ad-4c94-b68f-c46b4b67c1c6",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:f2fb164970c7cf3e": {
+    "source_id": "src:1b8cad3a3f0fd8fb",
+    "signal": {
+      "source_id": "src:1b8cad3a3f0fd8fb",
+      "observation_id": "obs:f1136274e0294b68",
+      "signal_id": "sig:f2fb164970c7cf3e",
+      "plane": "scientific",
+      "content": "arXiv:2612.28797v1 Announce Type: new \nAbstract: Large language model (LLM) generated text is increasingly difficult to distinguish from human writing. However, many existing text watermarking schemes remain vulnerable to paraphrasing and other meaning-preserving transformations. To address this limitation, we propose, to the best of our knowledge, the first discourse-level watermarking framework grounded in Rhetorical Structure Theory (RST). Rather than relying on lexical choices, our approach ",
+      "title": "Discourse-Level Watermarking using Rhetorical Structure Theory",
+      "url": "https://arxiv.org/abs/2612.28797",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:1b8cad3a3f0fd8fb",
+      "content_hash": "c102e40240f7f62ba65ee2769e80395c61fddf1311297b055bbac3b4440faa71",
+      "novelty_score": 0.1852,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:f1136274e0294b68",
+    "signal_id": "sig:f2fb164970c7cf3e",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "0e9f268e-5d22-4226-849d-aea29ebdc36a",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:add5a6d42ced292d": {
+    "source_id": "src:972beeb4f1d01e23",
+    "signal": {
+      "source_id": "src:972beeb4f1d01e23",
+      "observation_id": "obs:807c05bbc1c12658",
+      "signal_id": "sig:add5a6d42ced292d",
+      "plane": "scientific",
+      "content": "arXiv:2612.28806v1 Announce Type: new \nAbstract: Flow-based policies can represent expressive action distributions and have recently shown strong performance in reinforcement learning. However, enforcing safety constraints for flow-based policies remains challenging. Most flow-policy optimization methods optimize surrogate objectives defined over the internal flow process, such as flow-matching or path-space objectives, rather than the deployed endpoint policy directly. This creates a surrogate-",
+      "title": "Flow-Lag: Sensitivity-Aware Primal-Dual Optimization for Safe Flow Policies",
+      "url": "https://arxiv.org/abs/2612.28806",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:972beeb4f1d01e23",
+      "content_hash": "0dff05469eb2cb58adda3afecc0129435f99e6133ede1811637b7a6ddd1a6850",
+      "novelty_score": 0.1852,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:807c05bbc1c12658",
+    "signal_id": "sig:add5a6d42ced292d",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "bc33dbe3-9b39-47d4-8073-044ce584815d",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:a441be06d788ca14": {
+    "source_id": "src:12aca6d70aedab21",
+    "signal": {
+      "source_id": "src:12aca6d70aedab21",
+      "observation_id": "obs:fcd04fce6fe8ec71",
+      "signal_id": "sig:a441be06d788ca14",
+      "plane": "scientific",
+      "content": "arXiv:2612.28813v1 Announce Type: new \nAbstract: While Conformer-Transducers offer state-of-the-art ASR performance, their excessive memory footprints create a bottleneck for on-device deployment. Conventional integer quantization is fundamentally constrained by a discrete grid, imposing a structural lower bound of 1 bit per parameter. To address this challenge, we propose LittleASR, a mixed-precision framework based on variable-rank binary decomposition. Guided by a gradient-aware sensitivity m",
+      "title": "Pushing the Limits of Compression: Sub-1-Bit Conformer via Variable-Rank Binary Decomposition",
+      "url": "https://arxiv.org/abs/2612.28813",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.2778,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:12aca6d70aedab21",
+      "content_hash": "0b3d9be9867cf4c7e1adc368241e53980cc682eb09bfdd6c98425cf677eb344c",
+      "novelty_score": 0.2778,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:fcd04fce6fe8ec71",
+    "signal_id": "sig:a441be06d788ca14",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "a7f57f50-0521-4969-9e2c-d99a26b145ae",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:33afc06b8e09e2e4": {
+    "source_id": "src:a8de4df6c8a0ded0",
+    "signal": {
+      "source_id": "src:a8de4df6c8a0ded0",
+      "observation_id": "obs:0bfb81f4ff5fa75b",
+      "signal_id": "sig:33afc06b8e09e2e4",
+      "plane": "scientific",
+      "content": "arXiv:2612.28822v1 Announce Type: new \nAbstract: Regional weather forecasting is crucial for many domains such as transportation, energy and disaster prevention. Existing data-driven methods typically perform global forecasting directly or build weather forecasting systems tailored to specific regions. However these paradigms present two key limitations: (1) generalization across regions with different geographical locations and spatial extents, and (2) filtering relevant global information to g",
+      "title": "ARGO: A Regional-Global Joint Method for Region-Flexible Weather Forecasting",
+      "url": "https://arxiv.org/abs/2612.28822",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.2778,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:a8de4df6c8a0ded0",
+      "content_hash": "9ea887a4e4ea5ff01aaf9d6ade6c342c6bfe52469bd4c097222ec59f652805b4",
+      "novelty_score": 0.2778,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:0bfb81f4ff5fa75b",
+    "signal_id": "sig:33afc06b8e09e2e4",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "fd1f9a68-41c9-4b4e-8a89-9f10779570d6",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:c620184c8052d52b": {
+    "source_id": "src:aaac98f63992343a",
+    "signal": {
+      "source_id": "src:aaac98f63992343a",
+      "observation_id": "obs:c323678d7823ad49",
+      "signal_id": "sig:c620184c8052d52b",
+      "plane": "scientific",
+      "content": "arXiv:2612.28833v1 Announce Type: new \nAbstract: Self-evolving agents accumulate lessons and exceptions in reusable skills. SkillZip compresses repeated instructions within a skill, and SkillZip Pro extends this approach to progressively loaded file bundles while preserving loading paths and public entries. However, fewer tokens do not always mean less real billing cost. To turn these token reductions into serving cost savings, a compiler must also preserve input that the inference cache can reu",
+      "title": "SkillZip Pro Max: Bridging the Last Gap from Skill Compression to Real Billing Cost Savings for Self-Evolving Agents",
+      "url": "https://arxiv.org/abs/2612.28833",
+      "raw_velocity": 0.9623,
+      "relevance_score": 0.1852,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:28.074174",
+      "source": "src:aaac98f63992343a",
+      "content_hash": "4ef283e7b3d5344491e859a65d25392cb2717c0ac127125376280682302066c1",
+      "novelty_score": 0.1852,
+      "velocity_spike": true,
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:c323678d7823ad49",
+    "signal_id": "sig:c620184c8052d52b",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "e00790fa-1b0a-41b4-9494-dd5eab4df01a",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:87cd0ed351381239": {
+    "source_id": "src:d3093274001073ab",
+    "signal": {
+      "source_id": "src:d3093274001073ab",
+      "observation_id": "obs:ffac19eabc1b12e4",
+      "signal_id": "sig:87cd0ed351381239",
+      "plane": "tech",
+      "content": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
+      "title": "Mistral takes aim at China\u2019s open AI dominance with two new models",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "raw_velocity": 0.8997,
+      "relevance_score": 0.093,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:25.941424",
+      "source": "src:d3093274001073ab",
+      "content_hash": "d5fd4916602fe171a98579693701efaee13612a00c95be679bb337837d6b459b",
+      "novelty_score": 0.093,
+      "velocity_spike": true,
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:ffac19eabc1b12e4",
+    "signal_id": "sig:87cd0ed351381239",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "d3e981cb-064a-48f7-851b-7e19d4468aff",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:15f597cc917dc8ef": {
+    "source_id": "src:fdb807e5377bdc3d",
+    "signal": {
+      "source_id": "src:fdb807e5377bdc3d",
+      "observation_id": "obs:c56759d9283f42ce",
+      "signal_id": "sig:15f597cc917dc8ef",
+      "plane": "tech",
+      "content": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores.",
+      "title": "Lovable now lets you vibe-code native iOS and Android apps",
+      "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+      "raw_velocity": 0.8977,
+      "relevance_score": 0.093,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:25.941424",
+      "source": "src:fdb807e5377bdc3d",
+      "content_hash": "820f9330b311c1e2859a4af96b62be64c5a3b81d40cbe882c8b3b48d46c4760a",
+      "novelty_score": 0.093,
+      "velocity_spike": true,
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:c56759d9283f42ce",
+    "signal_id": "sig:15f597cc917dc8ef",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "0831b145-5ecd-4372-a0bc-5d1b33f6cdad",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:95de8d7eb1f670c1": {
+    "source_id": "src:71e991d78c380026",
+    "signal": {
+      "source_id": "src:71e991d78c380026",
+      "observation_id": "obs:f1910807367796a9",
+      "signal_id": "sig:95de8d7eb1f670c1",
+      "plane": "tech",
+      "content": "The same model powering Muse's voice interactions is now available to developers.",
+      "title": "Meta\u2019s Muse wants to be the voice of your app",
+      "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+      "raw_velocity": 0.8968,
+      "relevance_score": 0.093,
+      "velocity_score": 1.0,
+      "cluster_id": "c:02624581c91e",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:25.941424",
+      "source": "src:71e991d78c380026",
+      "content_hash": "7ac33dfcf375438a2658abb437f8899c9084057a140ddb1aba8304bb6b2df962",
+      "novelty_score": 0.093,
+      "velocity_spike": false,
+      "track": "weak",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:f1910807367796a9",
+    "signal_id": "sig:95de8d7eb1f670c1",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "c64d3816-417a-4308-9e3f-d364ca329c1e",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:7b9c27277c37b019": {
+    "source_id": "src:b14bcdc624d52d43",
+    "signal": {
+      "source_id": "src:b14bcdc624d52d43",
+      "observation_id": "obs:96906458d3c65156",
+      "signal_id": "sig:7b9c27277c37b019",
+      "plane": "tech",
+      "content": "Claude can also now live translate a conversation with another person",
+      "title": "Claude will now let you trigger tasks and write emails by voice",
+      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+      "raw_velocity": 0.8968,
+      "relevance_score": 0.093,
+      "velocity_score": 1.0,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:25.941424",
+      "source": "src:b14bcdc624d52d43",
+      "content_hash": "adeaace07d0dd4a9e709aceb00be9ac8b116d990b420ff64b6bc104197bd4d3d",
+      "novelty_score": 0.093,
+      "velocity_spike": false,
+      "track": "weak",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:96906458d3c65156",
+    "signal_id": "sig:7b9c27277c37b019",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "d52deeb3-7a61-4cbd-befd-1547f3cb2c50",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "review_due": false,
+    "legacy_promotion": false
+  },
+  "sig:07f71c36e345128a": {
+    "source_id": "src:fa35768898b421d6",
+    "signal": {
+      "source_id": "src:fa35768898b421d6",
+      "observation_id": "obs:8570824016094dcd",
+      "signal_id": "sig:07f71c36e345128a",
+      "plane": "tech",
+      "content": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
+      "title": "Frontier labs aren\u2019t opening up AI chatbots for user safety testing",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "raw_velocity": 0.881,
+      "relevance_score": 0.093,
+      "velocity_score": 1.0,
+      "cluster_id": "c:b090451c50a7",
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-18T11:20:25.941424",
+      "source": "src:fa35768898b421d6",
+      "content_hash": "960c0832a6c1f2424de30644524d9de89f8826ae541f26b0075c496149a45acb",
+      "novelty_score": 0.093,
+      "velocity_spike": false,
+      "track": "weak",
+      "cluster_probability": 1.0,
+      "cluster_state": "clustered"
+    },
+    "first_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "last_seen_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+    "observation_id": "obs:8570824016094dcd",
+    "signal_id": "sig:07f71c36e345128a",
+    "recurrence_count": 1,
+    "consecutive_scans": 1,
+    "missed_scans": 0,
+    "status": "HELD",
+    "observations": [
+      {
+        "scan_id": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
+        "timestamp": "2026-12-18T11:20:34.696353",
+        "event": "held"
+      }
+    ],
+    "lifecycle_id": "0b3f6b29-cfec-4276-a0a3-de2a5f911aa4",
+    "updated_at": "2026-12-18T11:20:34.696353",
+    "last_processed_scan": "74cec07f-1660-401f-a1e7-bc2b2f41f72e",
     "review_due": false,
     "legacy_promotion": false
   }
