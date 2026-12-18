@@ -17,6 +17,7 @@ def test_native_mcp_registers_all_tools():
         "vara_veil_review_queue",
         "vara_veil_decide",
         "vara_veil_compact",
+        "vara_veil_restore",
         "vara_generate_fir",
     }
 

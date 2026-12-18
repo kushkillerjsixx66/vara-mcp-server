@@ -14,7 +14,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Optional, List
 
 from vara_sentinel import run_sentinel, sentinel_to_vault_handoff
-from vara_veil_vault import run_veil
+from vara_veil_vault import VeilReport, run_veil
 
 logger = logging.getLogger("vara.scan")
 
@@ -71,6 +71,14 @@ class VaraConfig:
     embedding_backend: str = "lightweight"
     embedding_dimensions: int = 256
     enable_incremental_lineage: bool = True
+    # Veil scope flag (Veil #1 repair, 2026-12-18): only FIR-cycle scans
+    # advance Veil state. Default False (fail closed): a scan that does
+    # not explicitly opt in — targeted, diagnostic, or ad-hoc — must
+    # never advance missed-scan TTL or create holds. When False,
+    # run_vara_scan skips run_veil entirely. Deliberately NOT part of
+    # compute_hash: the hash pins the harvest instrument, and veil
+    # advance is a state-scope flag, not a harvest parameter.
+    veil_advance: bool = False
 
     def compute_hash(self) -> str:
         payload = json.dumps(
@@ -127,6 +135,10 @@ class VaraScanReport:
     # which are absent from `signals` (output only). Marked, not dropped.
     all_signals: Optional[list] = None
     acquisition: Optional[dict] = None
+    # Veil scope flag as run (Veil #1 repair, 2026-12-18): False means
+    # run_veil was skipped entirely and Veil state is untouched by
+    # this scan; True means the scan advanced Veil state as a FIR cycle.
+    veil_advance: bool = False
     # Clustering status (F-07, 2026-12-12): report-visible, so a scan
     # whose clustering backend failed is distinguishable from a scan
     # that genuinely found zero clusters. Shape: {"status": ok |
@@ -838,6 +850,55 @@ def compose_output_signals(passed: list, veil_report) -> list:
     return list(passed or [])
 
 
+def _skipped_veil_report(scan_id: str) -> "VeilReport":
+    """Veil report for a scan that must not advance Veil state.
+
+    Veil #1 repair (2026-12-18): when ``veil_advance`` is False,
+    run_veil is never called — no missed-scan TTL accrues, no holds
+    are created, nothing expires. The report still carries the current
+    held entries (read, not advanced) so routing counts reflect the
+    untouched hold instead of an empty one.
+    """
+    from vara_veil_vault import load_veil_hold
+
+    hold = load_veil_hold()
+    held = [
+        asdict(entry)
+        for key, entry in hold.items()
+        if not str(key).startswith("__terminal__:") and entry.status == "HELD"
+    ]
+    return VeilReport(
+        veil_id=str(uuid.uuid4()),
+        scan_id=scan_id,
+        timestamp=datetime.datetime.utcnow().isoformat(),
+        held_incoming=0,
+        promoted=0,
+        held_over=len(held),
+        expired=0,
+        promoted_signals=[],
+        held_entries=held,
+        review_due_signals=[],
+    )
+
+
+def _advance_veil(deferred: list, scan_id: str, config: VaraConfig, acquisition: dict, requested_planes: list):
+    """Run Veil only when this scan is a FIR cycle (veil_advance=True).
+
+    Fail closed: any caller that does not explicitly opt in gets the
+    skipped report above, and Veil state on disk is untouched.
+    """
+    if not bool(getattr(config, "veil_advance", False)):
+        return _skipped_veil_report(scan_id)
+    return run_veil(
+        deferred, scan_id,
+        unobserved_planes=acquisition.get("failed_planes", []),
+        observed_planes=[
+            p for p in requested_planes
+            if p not in set(acquisition.get("failed_planes", []))
+        ],
+    )
+
+
 def run_vara_scan(config: VaraConfig) -> VaraScanReport:
     scan_id = str(uuid.uuid4())
     timestamp = datetime.datetime.utcnow().isoformat()
@@ -884,6 +945,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
             drift_log=[], null_result=True,
             error="; ".join(intake_errors) if intake_errors else None,
             acquisition=acquisition,
+            veil_advance=bool(getattr(config, "veil_advance", False)),
             clustering=_clustering_status(
                 config, "not_run", "no signals harvested; clustering did not run"
             ),
@@ -940,6 +1002,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
                 ),
                 all_signals=[],
                 acquisition=acquisition,
+                veil_advance=bool(getattr(config, "veil_advance", False)),
                 clustering=_clustering_status(
                     config,
                     "not_run",
@@ -966,13 +1029,8 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         handoff_weak = sentinel_to_vault_handoff(sentinel_weak)
         passed = handoff_high["passed_signals"] + handoff_weak["passed_signals"]
         deferred = handoff_high["deferred_signals"] + handoff_weak["deferred_signals"]
-        veil_report = run_veil(
-            deferred, scan_id,
-            unobserved_planes=acquisition.get("failed_planes", []),
-            observed_planes=[
-                p for p in requested_planes
-                if p not in set(acquisition.get("failed_planes", []))
-            ],
+        veil_report = _advance_veil(
+            deferred, scan_id, config, acquisition, requested_planes,
         )
         output_signals = compose_output_signals(
             handoff_high["passed_signals"] + handoff_weak["passed_signals"], veil_report
@@ -990,13 +1048,8 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         sentinel_report = run_sentinel(clustered, scan_id)
         sentinel_reports = [sentinel_report]
         handoff = sentinel_to_vault_handoff(sentinel_report)
-        veil_report = run_veil(
-            handoff["deferred_signals"], scan_id,
-            unobserved_planes=acquisition.get("failed_planes", []),
-            observed_planes=[
-                p for p in requested_planes
-                if p not in set(acquisition.get("failed_planes", []))
-            ],
+        veil_report = _advance_veil(
+            handoff["deferred_signals"], scan_id, config, acquisition, requested_planes,
         )
         output_signals = compose_output_signals(handoff["passed_signals"], veil_report)
         sentinel_summary = {
@@ -1103,6 +1156,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         weak_signals=weak_out if config.enable_dual_track else None,
         all_signals=all_harvested,
         acquisition=acquisition,
+        veil_advance=bool(getattr(config, "veil_advance", False)),
         error="; ".join(intake_errors) if intake_errors else None,
         clustering=clustering_status,
     )

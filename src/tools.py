@@ -159,6 +159,11 @@ def vara_run_scan(arguments: dict) -> dict:
         "sweep_depth_hours": sweep,
         "active_planes": planes,
         "scan_label": label,
+        # Veil #1 repair (2026-12-18): veil_advance defaults False (fail
+        # closed) — only a caller that explicitly opts in advances Veil
+        # state. FIR cycles opt in via the pinned client; every other
+        # caller (targeted, diagnostic, ad-hoc) gets no Veil advance.
+        "veil_advance": bool(arguments.get("veil_advance", False)),
     }
     for key in (
         "enable_dual_track", "high_novelty_floor", "weak_novelty_floor",
@@ -295,6 +300,10 @@ def vara_run_scan(arguments: dict) -> dict:
         result = report
     else:
         result = {"raw": str(report)}
+
+    # Veil #1 repair: record the scope flag on the result itself, so a
+    # scan report is self-describing about whether it advanced Veil.
+    result["veil_advance"] = bool(arguments.get("veil_advance", False))
 
     # Defect C: stamp per-signal provenance (source / retrieved_at /
     # disposition / content_hash), build all_signals + signal_lineage, then
@@ -735,6 +744,41 @@ def vara_veil_compact(arguments: dict) -> dict:
     return result
 
 
+# ─── TOOL: vara_veil_restore ─────────────────────────────────────────────────
+# Governed Veil #1 repair (2026-12-18). Re-holds EXPIRED tombstones
+# killed by the Dec 18 diagnostic scans and purges diagnostic-origin
+# holds, in the decide()/compact_tombstones() pattern: reviewer +
+# reason required, dry-run by default (writes nothing), decision
+# ledger written BEFORE state in execute mode, fail-closed on any
+# mismatch with live tombstones. The 183 legacy PROMOTED tombstones
+# are never touched. Execution itself happens later, after merge +
+# redeploy, via dry-run first and a fresh gate + operator ruling.
+
+def vara_veil_restore(arguments: dict) -> dict:
+    from .veil_promotion import restore_veil
+
+    config.ensure_writable_data_root()
+    durable.hydrate_from_durable()
+    signal_ids = arguments.get("signal_ids")
+    if signal_ids is None:
+        signal_ids = arguments.get("explicit_signal_ids")
+    result = restore_veil(
+        hold_path=str(config.VEIL_HOLD_PATH),
+        decisions_path=str(config.VARA_DATA_ROOT / "veil_promotion_decisions.json"),
+        reviewer=str(arguments.get("reviewer") or ""),
+        reason=str(arguments.get("reason") or ""),
+        diagnostic_scan_ids=list(arguments.get("diagnostic_scan_ids") or []),
+        dry_run=bool(arguments.get("dry_run", True)),
+        explicit_signal_ids=list(signal_ids) if signal_ids is not None else None,
+    )
+    if not result.get("dry_run"):
+        try:
+            durable.persist_state_files()
+        except Exception:
+            pass
+    return result
+
+
 # ─── TOOL: vara_generate_fir ─────────────────────────────────────────────────
 
 def _render_fir_from_report(report: dict, arguments: dict) -> str:
@@ -915,6 +959,7 @@ TOOL_HANDLERS = {
     "vara_veil_review_queue": vara_veil_review_queue,
     "vara_veil_decide": vara_veil_decide,
     "vara_veil_compact": vara_veil_compact,
+    "vara_veil_restore": vara_veil_restore,
     "vara_generate_fir": vara_generate_fir,
 }
 

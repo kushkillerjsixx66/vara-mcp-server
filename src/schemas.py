@@ -26,6 +26,7 @@ TOOLS = [
                 "use_firecrawl": {"type": "boolean", "default": False},
                 "enable_priority_harvesters": {"type": "boolean", "default": True, "description": "Run the wired priority-API enrichment harvesters (arXiv + GitHub agent topics) after plane intake. Failure-isolated per source; a source failure never fails the scan."},
                 "enable_differential_harvest": {"type": "boolean", "default": True, "description": "Run the wired differential lab-page watch enrichment (OpenAI blog, Anthropic news, DeepMind blog, Meta AI blog). State is routed through the durable data root; without a durable backend it is instance-local."},
+                "veil_advance": {"type": "boolean", "default": False, "description": "Advance Veil state from this scan. Default False (fail closed): only FIR-cycle scans set this True. Targeted, diagnostic, and ad-hoc scans must leave it False, or their misses advance TTL and expire holds."},
                 "generate_fir": {"type": "boolean", "default": False},
                 "extra_rss_feeds": {"type": "array", "items": {"type": "string"}, "description": "Caller-supplied RSS/Atom feed URLs. SSRF-guarded: public http(s) only, private/link-local/loopback destinations rejected at validation and at connect time, redirect hops re-validated, optional VARA_FEED_HOST_ALLOWLIST enforced."},
                 "extra_substacks": {"type": "array", "items": {"type": "string"}, "description": "Caller-supplied Substack base URLs (the /feed path is appended). Same SSRF guard as extra_rss_feeds."},

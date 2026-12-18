@@ -162,6 +162,7 @@ def vara_run_scan(
     use_firecrawl: Annotated[bool, Field(description="Use Firecrawl to fetch pages that need rendering.")] = False,
     enable_priority_harvesters: Annotated[bool, Field(description="Run the wired priority-API enrichment harvesters (arXiv + GitHub agent topics).")] = True,
     enable_differential_harvest: Annotated[bool, Field(description="Run the wired differential lab-page watch enrichment.")] = True,
+    veil_advance: Annotated[bool, Field(description="Advance Veil state (missed-scan TTL, holds, expiries) from this scan. Default False (fail closed): only FIR-cycle scans set this True, via the pinned client. Targeted, diagnostic, and ad-hoc scans must leave it False.")] = False,
     generate_fir: Annotated[bool, Field(description="Also generate a Field Intel Report from the scan.")] = False,
     extra_rss_feeds: Annotated[list[str], Field(max_length=50, description="Extra RSS feed URLs to include in the scan (SSRF-guarded).")] | None = None,
     extra_substacks: Annotated[list[str], Field(max_length=50, description="Extra Substack publications to include in the scan.")] | None = None,
@@ -186,6 +187,7 @@ def vara_run_scan(
         "use_firecrawl": use_firecrawl,
         "enable_priority_harvesters": enable_priority_harvesters,
         "enable_differential_harvest": enable_differential_harvest,
+        "veil_advance": veil_advance,
         "generate_fir": generate_fir,
         # Caller-supplied feeds: SSRF-guarded at the tool boundary and at
         # the vendor fetch site (private/link-local destinations rejected,
@@ -402,6 +404,45 @@ def vara_veil_compact(
 ) -> Any:
     arguments = {"reviewer": reviewer, "reason": reason, "confirm": confirm}
     return _call("vara_veil_compact", {k: v for k, v in arguments.items() if v is not None})
+
+
+@mcp.tool(
+    title="Restore Veil diagnostic expiries",
+    description=(
+        "Governed Veil #1 repair (2026-12-18): re-hold EXPIRED tombstones "
+        "killed by diagnostic scans and purge diagnostic-origin holds. "
+        "Dry-run by default (writes nothing, returns the exact "
+        "would-restore / would-purge sets with recomputed counters, "
+        "enumerated server-side from the tombstones). Execute mode "
+        "requires a named reviewer and reason, fails closed on any "
+        "mismatch with live tombstones, and writes the decision record "
+        "to the ledger before state. The 183 legacy PROMOTED tombstones "
+        "are never touched, and the 412 entries expired by the Dec 13 "
+        "targeted scans (rule working as designed) are never restored. "
+        "TTL stays 3; this never promotes anything."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=True,
+        idempotent_hint=False,
+        open_world_hint=False,
+    ),
+)
+def vara_veil_restore(
+    reviewer: Annotated[str, Field(description="Named reviewer / authority making this decision (required).")],
+    reason: Annotated[str, Field(description="Why this restore is being made (required).")],
+    diagnostic_scan_ids: Annotated[list[str], Field(description="The diagnostic scan ids whose misses expired the tombstones to restore (e.g. the three Dec 18 diagnostic scans).")],
+    dry_run: Annotated[bool, Field(description="True (default) lists what would be restored/purged and writes nothing; False executes the restore.")] = True,
+    signal_ids: Annotated[list[str] | None, Field(description="Optional explicit signal ids to restore; execute mode aborts if any is not a matching restore candidate.")] = None,
+) -> Any:
+    arguments = {
+        "reviewer": reviewer,
+        "reason": reason,
+        "diagnostic_scan_ids": diagnostic_scan_ids,
+        "dry_run": dry_run,
+        "signal_ids": signal_ids,
+    }
+    return _call("vara_veil_restore", {k: v for k, v in arguments.items() if v is not None})
 
 
 @mcp.tool(
@@ -669,6 +710,10 @@ async def health(request: Request):
             "vara_get_scan",
             "vara_query_signals",
             "vara_get_veil_state",
+            "vara_veil_review_queue",
+            "vara_veil_decide",
+            "vara_veil_compact",
+            "vara_veil_restore",
             "vara_generate_fir",
         ],
         "resources": [

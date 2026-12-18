@@ -372,6 +372,369 @@ def decide(
     return record
 
 
+# ─── Veil #1 restore (2026-12-18) ──────────────────────────────────────────
+# Governed repair for the diagnostic-scan expiry (diagnosis
+# ~/workspace/fir-032-diag/veil-merge-semantics-2026-12-18.md, R1–R3):
+# three Dec 18 diagnostic scans advanced Veil state as if they were FIR
+# cycles and expired 171 HELD entries that were at missed_scans=2 after
+# FIR-031. The first diagnostic scan landed the killing miss (2 → 3);
+# the other two never touched them (run_veil skips terminal keys).
+#
+# restore_veil() is the ONLY way those tombstones come back, and it is
+# a governed transition in the decide()/compact_tombstones() pattern:
+# reviewer + reason required, one decision record per execution, and
+# the decision ledger is written BEFORE the state file — a crash cannot
+# leave a state change without its record. Dry-run is the default and
+# writes nothing; it enumerates tombstones server-side from the hold
+# file (no 100-entry read-tool cap), so it is the authority for the
+# entries a client-side read cannot enumerate.
+#
+# Selector (never hardcoded counts — the tool computes them from live
+# tombstones):
+#   restore — EXPIRED tombstones under
+#     __terminal__:<signal_id>:<lifecycle_id>
+#     whose observations end with a missed observation on one of the
+#     caller-supplied diagnostic scan ids, whose pre-diagnostic
+#     missed_scans was exactly 2, and whose last_processed_scan is a
+#     diagnostic scan. Restored state: status HELD, keyed by signal_id,
+#     missed_scans=2, last_processed_scan=FIR-031, plus a "restored"
+#     observation recording the ruling. The 412 entries expired by the
+#     Dec 13 targeted scans are NOT restored — their last miss is on a
+#     non-diagnostic scan, so the selector never matches them, and the
+#     rule that expired them was working as designed.
+#   purge — HELD entries whose first_seen_scan is one of the diagnostic
+#     scans (diagnostic-origin holds, never FIR deferrals — including
+#     the 2 HELD review-due entries, which are diagnostic artifacts).
+#     Purged entries are removed from the active hold; their full
+#     payloads are recorded in the decision ledger (reversibility).
+#   never touched — legacy PROMOTED / GOVERNED_PROMOTED tombstones
+#     (the 183). The selector excludes them by status, and execute
+#     mode aborts if one ever appears in either set.
+# TTL stays 3 (VEIL_MISSED_SCAN_TTL, mirrored from
+# vendor/vara/vara_veil_vault.py). The evidence-only Veil rule is
+# unchanged: restore_veil never promotes anything; run_veil still
+# never promotes.
+
+FIR031_SCAN_ID = "aea77cfc-e36c-4439-a753-3ef9562741fb"
+RESTORED_MISSED_SCANS = 2
+VEIL_MISSED_SCAN_TTL = 3
+
+
+def _trailing_diagnostic_misses(observations: list, diagnostic_scan_ids: set) -> int:
+    """Consecutive missed observations on diagnostic scans, from the end."""
+    count = 0
+    for obs in reversed(observations or []):
+        if (
+            isinstance(obs, dict)
+            and obs.get("event") == "missed"
+            and str(obs.get("scan_id") or "") in diagnostic_scan_ids
+        ):
+            count += 1
+        else:
+            break
+    return count
+
+
+def _classify_restore(hold: dict, diagnostic_scan_ids: set) -> dict:
+    """Compute the restore / purge sets from live hold state.
+
+    Returns restore summaries, purge summaries, mismatches (terminal
+    EXPIRED entries that look diagnostic-adjacent but fail a selector
+    check — execute mode refuses to run while any exist), and
+    recomputed counters. No state is written here.
+    """
+    restore: list[dict] = []
+    purge: list[dict] = []
+    mismatches: list[dict] = []
+    legacy_untouched = 0
+    expired_not_restored = 0
+    held_before = 0
+
+    for key, entry in hold.items():
+        if not isinstance(entry, dict):
+            continue
+        status = str(entry.get("status") or "")
+        if status in {"PROMOTED", "GOVERNED_PROMOTED"} or bool(entry.get("legacy_promotion")):
+            legacy_untouched += 1
+            continue
+        if str(key).startswith("__terminal__"):
+            if status != "EXPIRED":
+                continue
+            expired_not_restored += 1
+            sid = str(entry.get("signal_id") or "")
+            lifecycle = str(entry.get("lifecycle_id") or "")
+            observations = list(entry.get("observations") or [])
+            trailing = _trailing_diagnostic_misses(observations, diagnostic_scan_ids)
+            missed = int(entry.get("missed_scans") or 0)
+            pre_missed = missed - trailing
+            pre_obs = observations[: len(observations) - trailing] if trailing else observations
+            problems: list[str] = []
+            if trailing < 1:
+                problems.append("last observation is not a diagnostic miss")
+            if pre_missed != RESTORED_MISSED_SCANS:
+                problems.append(
+                    f"pre-diagnostic missed_scans={pre_missed} != {RESTORED_MISSED_SCANS}"
+                )
+            if str(entry.get("last_processed_scan") or "") not in diagnostic_scan_ids:
+                problems.append("last_processed_scan is not a diagnostic scan")
+            if str(entry.get("first_seen_scan") or "") in diagnostic_scan_ids:
+                problems.append("first_seen_scan is a diagnostic scan")
+            if str(key) != f"__terminal__:{sid}:{lifecycle}":
+                problems.append("tombstone key does not match signal_id:lifecycle_id")
+            if len(pre_obs) != pre_missed or any(
+                not isinstance(o, dict)
+                or o.get("event") != "missed"
+                or str(o.get("scan_id") or "") in diagnostic_scan_ids
+                for o in pre_obs
+            ):
+                problems.append(
+                    "pre-diagnostic observations are not all non-diagnostic misses"
+                )
+            if problems:
+                # Only diagnostic-adjacent failures are mismatches: a
+                # tombstone whose last miss is on a non-diagnostic scan
+                # (e.g. the 412 from the Dec 13 targeted scans) is an
+                # expected exclusion, not a mismatch.
+                if trailing >= 1 or str(entry.get("last_processed_scan") or "") in diagnostic_scan_ids:
+                    mismatches.append(
+                        {
+                            "signal_id": sid,
+                            "tombstone_key": str(key),
+                            "problems": problems,
+                        }
+                    )
+                continue
+            expired_not_restored -= 1
+            restore.append(
+                {
+                    "signal_id": sid,
+                    "lifecycle_id": lifecycle,
+                    "tombstone_key": str(key),
+                    "plane": (entry.get("signal") or {}).get("plane") or "",
+                    "missed_scans_before_restore": missed,
+                    "missed_scans_restored": RESTORED_MISSED_SCANS,
+                    "last_processed_scan_restored": "",
+                    "first_seen_scan": entry.get("first_seen_scan") or "",
+                    "observations_kept": pre_obs,
+                }
+            )
+        elif status == "HELD":
+            held_before += 1
+            if str(entry.get("first_seen_scan") or "") in diagnostic_scan_ids:
+                purge.append(
+                    {
+                        "signal_id": str(entry.get("signal_id") or ""),
+                        "first_seen_scan": entry.get("first_seen_scan") or "",
+                        "plane": (entry.get("signal") or {}).get("plane") or "",
+                        "review_due": bool(entry.get("review_due")),
+                    }
+                )
+
+    return {
+        "restore": restore,
+        "purge": purge,
+        "mismatches": mismatches,
+        "legacy_untouched": legacy_untouched,
+        "expired_not_restored": expired_not_restored,
+        "held_before": held_before,
+    }
+
+
+def restore_veil(
+    *,
+    hold_path: str | os.PathLike,
+    decisions_path: str | os.PathLike,
+    reviewer: str,
+    reason: str,
+    diagnostic_scan_ids: list,
+    dry_run: bool = True,
+    explicit_signal_ids: list | None = None,
+    fir031_scan_id: str = FIR031_SCAN_ID,
+) -> dict:
+    """Governed Veil #1 restore: re-hold diagnostic-expired tombstones,
+    purge diagnostic-origin holds. Dry-run (default) writes nothing.
+
+    Execute mode fails closed: it aborts with no partial application
+    if any entry mismatches the live tombstones, if an explicitly
+    named signal is not a matching restore candidate, if a restore
+    signal already has an active HELD entry, or if a legacy PROMOTED
+    tombstone ever appears in either set. The decision record — with
+    the full original tombstone payloads for restored entries and the
+    full payloads for purged entries — is written to the ledger BEFORE
+    the state file is written.
+    """
+    if not str(reviewer or "").strip():
+        raise ValueError("reviewer is required: a Veil restore is a governed transition, not an anonymous act")
+    if not str(reason or "").strip():
+        raise ValueError("reason is required: a governed transition must state why")
+    diagnostic = {str(s) for s in (diagnostic_scan_ids or [])}
+    if not diagnostic:
+        raise ValueError("diagnostic_scan_ids is required: the restore selector is defined by the diagnostic scans")
+    if not str(fir031_scan_id or "").strip():
+        raise ValueError("fir031_scan_id is required: restored entries return to the last FIR-cycle scan")
+
+    hold = load_hold(hold_path)
+    classified = _classify_restore(hold, diagnostic)
+    restore = classified["restore"]
+    purge = classified["purge"]
+    mismatches = classified["mismatches"]
+
+    not_found: list[str] = []
+    if explicit_signal_ids is not None:
+        wanted = {str(s) for s in explicit_signal_ids}
+        found = {item["signal_id"] for item in restore}
+        not_found = sorted(wanted - found)
+        restore = [item for item in restore if item["signal_id"] in wanted]
+
+    for item in restore:
+        item["last_processed_scan_restored"] = str(fir031_scan_id)
+
+    counts = {
+        "held_before": classified["held_before"],
+        "held_after_restore": classified["held_before"] - len(purge) + len(restore),
+        "expired_before": sum(
+            1
+            for entry in hold.values()
+            if isinstance(entry, dict) and str(entry.get("status") or "") == "EXPIRED"
+        ),
+        "expired_after_restore": 0,
+        "legacy_promoted_untouched": classified["legacy_untouched"],
+        "review_due_held_purged": sum(1 for item in purge if item["review_due"]),
+        "expired_not_restored": classified["expired_not_restored"],
+    }
+    counts["expired_after_restore"] = counts["expired_before"] - len(restore)
+
+    result: dict[str, Any] = {
+        "dry_run": bool(dry_run),
+        "reviewer": str(reviewer).strip(),
+        "reason": str(reason).strip(),
+        "diagnostic_scan_ids": sorted(diagnostic),
+        "fir031_scan_id": str(fir031_scan_id),
+        "ttl": VEIL_MISSED_SCAN_TTL,
+        "counts": counts,
+        "mismatches": mismatches,
+        "explicit_signal_ids_not_found": not_found,
+    }
+    if dry_run:
+        result["would_restore_count"] = len(restore)
+        result["would_purge_count"] = len(purge)
+        result["would_restore"] = restore
+        result["would_purge"] = purge
+        return result
+
+    # Execute: fail closed, no partial application.
+    if mismatches:
+        raise ValueError(
+            "restore aborted: live tombstones mismatch the selector: "
+            + "; ".join(
+                f"{m['signal_id']}: {', '.join(m['problems'])}" for m in mismatches
+            )
+        )
+    if not_found:
+        raise ValueError(
+            "restore aborted: explicit signal_ids not matching restore candidates: "
+            + ", ".join(not_found)
+        )
+    if not restore and not purge:
+        raise ValueError("restore aborted: selector found nothing to restore or purge")
+    restore_ids = {item["signal_id"] for item in restore}
+    purge_ids = {item["signal_id"] for item in purge}
+    if restore_ids & purge_ids:
+        raise ValueError(
+            "restore aborted: restore/purge overlap: " + ", ".join(sorted(restore_ids & purge_ids))
+        )
+    active_keys = {
+        str(key) for key, entry in hold.items()
+        if isinstance(entry, dict) and not str(key).startswith("__terminal__:")
+    }
+    collisions = sorted(restore_ids & active_keys)
+    if collisions:
+        raise ValueError(
+            "restore aborted: signal already has an active HELD entry: " + ", ".join(collisions)
+        )
+
+    timestamp = datetime.datetime.utcnow().isoformat()
+    decision_id = str(uuid.uuid4())
+    restored_from: list[dict] = []
+    purged: list[dict] = []
+    new_hold: dict = dict(hold)
+    restored: list[dict] = []
+    for item in restore:
+        original = hold[item["tombstone_key"]]
+        restored_from.append(dict(original))
+        entry = dict(original)
+        entry["status"] = "HELD"
+        entry["missed_scans"] = RESTORED_MISSED_SCANS
+        entry["consecutive_scans"] = 0
+        entry["review_due"] = False
+        entry["legacy_promotion"] = False
+        entry["last_processed_scan"] = str(fir031_scan_id)
+        entry["updated_at"] = timestamp
+        entry["observations"] = list(item["observations_kept"]) + [
+            {
+                "scan_id": "",
+                "timestamp": timestamp,
+                "event": "restored",
+                "decision_id": decision_id,
+                "diagnostic_scan_ids": sorted(diagnostic),
+                "restored_from": item["tombstone_key"],
+            }
+        ]
+        new_hold.pop(item["tombstone_key"], None)
+        new_hold[item["signal_id"]] = entry
+        restored.append(
+            {
+                **item,
+                "missed_scans_restored": RESTORED_MISSED_SCANS,
+                "last_processed_scan_restored": str(fir031_scan_id),
+            }
+        )
+    for item in purge:
+        key, entry = _find_entry(hold, item["signal_id"])
+        if entry is None:
+            raise ValueError(
+                f"restore aborted: purge entry {item['signal_id']!r} not found in live hold"
+            )
+        purged.append(dict(entry))
+        new_hold.pop(key, None)
+
+    record: dict[str, Any] = {
+        "decision_id": decision_id,
+        "timestamp": timestamp,
+        "decision": "veil_restore",
+        "reviewer": str(reviewer).strip(),
+        "reason": str(reason).strip(),
+        "diagnostic_scan_ids": sorted(diagnostic),
+        "fir031_scan_id": str(fir031_scan_id),
+        "ttl": VEIL_MISSED_SCAN_TTL,
+        "restore_count": len(restored),
+        "purge_count": len(purged),
+        "restored_signal_ids": [item["signal_id"] for item in restored],
+        "purged_signal_ids": [item["signal_id"] for item in purged],
+        # Full payloads, so the repair is reversible from the ledger
+        # alone: restored entries from their original tombstones, purged
+        # entries as they stood in the active hold.
+        "restored_from": restored_from,
+        "purged": purged,
+        "counts": counts,
+    }
+
+    # Ledger BEFORE state, mirroring decide(): a state change never
+    # exists without its record.
+    decisions = load_decisions(decisions_path)
+    decisions.append(record)
+    save_decisions(decisions, decisions_path)
+    save_hold(new_hold, hold_path)
+
+    result["dry_run"] = False
+    result["decision_id"] = decision_id
+    result["restore_count"] = len(restored)
+    result["purge_count"] = len(purged)
+    result["restored"] = restored
+    result["purged"] = purged
+    return result
+
+
 # ─── Tombstone compaction ────────────────────────────────────────────────────
 
 def compact_tombstones(
