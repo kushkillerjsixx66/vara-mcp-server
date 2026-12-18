@@ -11,12 +11,9 @@ import datetime
 from pathlib import Path
 from typing import Any, Optional
 
-from . import budget as budget_mod
 from . import config
 from . import durable
-from . import governance as governance_mod
 from . import lineage as lineage_mod
-from . import request_context
 from . import ssrf_guard
 from .canonical_vara import govern_operational_report
 from .canonical_veil import CanonicalVeilBoundaryAdapter
@@ -42,56 +39,6 @@ def _save_json(path: Path, data: Any) -> None:
         json.dump(data, f, indent=2, default=str)
 
 
-def _budget_exhausted_payload(tier: str, decision: dict) -> dict:
-    """Graceful refusal when the day's scan budget is spent.
-
-    The refusal is itself a product surface: reads stay free, so the
-    payload carries the current Veil watch list and the most recent scan
-    — the caller leaves with intelligence, not a dead end — plus the
-    route to full-depth access.
-    """
-    veil_snapshot: dict = {}
-    try:
-        veil = vara_get_veil_state({"include_trajectories": False})
-        veil_snapshot = {
-            "held_count": veil.get("held_count"),
-            "held_entries": (veil.get("held_entries") or [])[:10],
-        }
-    except Exception:
-        veil_snapshot = {}
-    latest_scan = None
-    try:
-        listing = vara_list_scans({"limit": 1})
-        if listing.get("scans"):
-            latest_scan = listing["scans"][0]
-    except Exception:
-        latest_scan = None
-    return {
-        "error": (
-            f"Scan budget exhausted for the {tier} tier today "
-            f"({decision['used']}/{decision['limit']} used, "
-            f"{decision['scope']} limit; resets at the next UTC midnight). "
-            "Reads remain free and unlimited: vara_list_scans, vara_get_scan, "
-            "vara_query_signals, vara_get_veil_state. Full-depth scans "
-            "(168h sweep, all planes) run on a Full-Depth Key "
-            f"($99/mo): {config.KEY_PURCHASE_URL} — keys are issued by the "
-            f"operator after checkout ({config.BUDGET_CONTACT})."
-        ),
-        "scan_budget": {
-            "tier": tier,
-            "exhausted": True,
-            "binding_scope": decision["scope"],
-            "used_today": decision["used"],
-            "daily_limit": decision["limit"],
-            "date": decision["date"],
-            "resets_at": f"{decision['date']}T24:00:00Z (next UTC midnight)",
-        },
-        "veil_state": veil_snapshot,
-        "latest_scan": latest_scan,
-        "published_reports": "https://liminaljermo.substack.com",
-    }
-
-
 # ─── TOOL: vara_run_scan ─────────────────────────────────────────────────────
 
 def vara_run_scan(arguments: dict) -> dict:
@@ -100,7 +47,7 @@ def vara_run_scan(arguments: dict) -> dict:
         from vara_scan import run_vara_scan, VaraConfig
     except ImportError as e:
         return {
-            "error": f"Cannot import operational Vara package: {e}",
+            "error": f"Cannot import operational Vara package from {config.VARA_PACKAGE_PATH}: {e}",
             "hint": "Set VARA_PACKAGE_PATH to the directory containing vara_scan.py",
         }
 
@@ -164,7 +111,6 @@ def vara_run_scan(arguments: dict) -> dict:
         "enable_dual_track", "high_novelty_floor", "weak_novelty_floor",
         "plane_bind_floor",
         "enable_multi_timescale", "use_firecrawl",
-        "enable_priority_harvesters", "enable_differential_harvest",
         "extra_rss_feeds", "extra_substacks",
     ):
         if key in arguments:
@@ -188,33 +134,6 @@ def vara_run_scan(arguments: dict) -> dict:
         ]
         cfg_kwargs["target_entities"] = target_entities
 
-    # Scan budget (operator ruling 2026-11-27): the harvest is the one
-    # expensive operation, so it is the one gated operation. Tier caps are
-    # applied (and announced) here, after all caller input is validated —
-    # a request rejected above never consumes budget. See src/budget.py.
-    budget_ctx = None
-    budget_notices: list[str] = []
-    if config.SCAN_BUDGET_ENABLED:
-        resolved = budget_mod.resolve_tier(request_context.current_api_key())
-        caller_id = budget_mod.caller_id_for(request_context.current_caller_ip())
-        budget_planes = list(planes)
-        if cfg_kwargs.get("use_firecrawl") and "firecrawl" not in budget_planes:
-            budget_planes.append("firecrawl")
-        sweep, planes, budget_notices = budget_mod.apply_caps(
-            resolved["tier"], sweep, budget_planes
-        )
-        cfg_kwargs["sweep_depth_hours"] = sweep
-        cfg_kwargs["active_planes"] = planes
-        # Firecrawl is an acquisition plane for budget accounting too. If
-        # the tier cap drops it, do not let the separate toggle append it
-        # again downstream and bypass the plane limit.
-        if cfg_kwargs.get("use_firecrawl"):
-            cfg_kwargs["use_firecrawl"] = "firecrawl" in planes
-        decision = budget_mod.reserve(resolved["tier"], resolved["key_id"], caller_id)
-        if not decision["allowed"]:
-            return _budget_exhausted_payload(resolved["tier"], decision)
-        budget_ctx = {**resolved, "caller_id": caller_id}
-
     try:
         cfg = VaraConfig(**cfg_kwargs)
     except TypeError:
@@ -235,7 +154,6 @@ def vara_run_scan(arguments: dict) -> dict:
     import vara_scan as vs
     import vara_veil_vault as vvv
     import entity_watchlist as ew
-    import differential_harvest as dh
 
     # Ensure writable state root exists and is seeded from the package tree.
     # On Vercel /var/task is read-only; Veil/Vault/output must live under /tmp.
@@ -252,7 +170,6 @@ def vara_run_scan(arguments: dict) -> dict:
         "veil": getattr(vvv, "VEIL_HOLD_PATH", "veil_hold.json"),
         "watchlist": getattr(ew, "WATCHLIST_PATH", "entity_watchlist_state.json"),
         "drift": getattr(vs, "DRIFT_LOG_PATH", "vara_drift_log.json"),
-        "differential": getattr(dh, "DIFFERENTIAL_STATE_PATH", "differential_state.json"),
     }
     vs.OUTPUT_DIR = str(config.OUTPUT_DIR)
     vvv.VAULT_PATH = str(config.VAULT_SIGNALS_PATH)
@@ -262,31 +179,15 @@ def vara_run_scan(arguments: dict) -> dict:
     # vara_scan.DRIFT_LOG_PATH; retarget it with the other state paths or
     # drift history silently never persists on read-only deployments.
     vs.DRIFT_LOG_PATH = str(config.VARA_DATA_ROOT / "vara_drift_log.json")
-    # Wired enrichment harvesters (transition record
-    # ~/workspace/lattice/transition-vara-wire-harvesters-2026-12-12.md):
-    # the differential watch state lives on the same data root, so a
-    # cold instance hydrates it from the durable backend instead of
-    # re-reporting every watched URL as changed.
-    dh.set_state_path(str(config.DIFFERENTIAL_STATE_PATH))
 
     try:
         report = run_vara_scan(cfg)
-    except Exception:
-        # The harvest never ran — the reservation is returned so a broken
-        # scan does not burn the caller's day. (A scan that runs and
-        # completes keeps its reservation even if its result is null.)
-        if budget_ctx is not None:
-            budget_mod.refund(
-                budget_ctx["tier"], budget_ctx["key_id"], budget_ctx["caller_id"]
-            )
-        raise
     finally:
         vs.OUTPUT_DIR = original_paths["output"]
         vvv.VAULT_PATH = original_paths["vault"]
         vvv.VEIL_HOLD_PATH = original_paths["veil"]
         ew.WATCHLIST_PATH = original_paths["watchlist"]
         vs.DRIFT_LOG_PATH = original_paths["drift"]
-        dh.set_state_path(original_paths["differential"])
 
     if hasattr(report, "__dataclass_fields__"):
         from dataclasses import asdict
@@ -300,34 +201,7 @@ def vara_run_scan(arguments: dict) -> dict:
     # disposition / content_hash), build all_signals + signal_lineage, then
     # govern — governance projects the signal lineage into canonical form.
     result = lineage_mod.enrich_report(result)
-    # Runtime governance stage (operator diagnosis 2026-12-10): evaluate
-    # every harvested signal against G1/G2/G3 in the runtime, before the
-    # canonical projection. Disposition records, governed clusters, and
-    # the attention-budget accounting travel with the report; the vendor
-    # routing disposition is preserved as provenance, not as the verdict.
-    result = governance_mod.govern_signals(result)
-    # Promotion is a real check now, reachable only through a recorded
-    # governed decision (operator ruling 2026-12-12, evidence-only Veil
-    # rule): the ledger path is passed so promotion_allowed can consult
-    # it. Without a recorded decision it stays False.
-    result = govern_operational_report(
-        result,
-        lineage,
-        promotion_decisions_path=str(
-            config.VARA_DATA_ROOT / "veil_promotion_decisions.json"
-        ),
-    )
-    # Gate honesty (audit F-04): the Dec 8 adapter and Dec 10 governance
-    # stage run AFTER scan output is fixed. They are annotation layers,
-    # not gates — they do not veto, re-decide, or re-gate Veil or
-    # Sentinel dispositions. The report says so explicitly, so their
-    # presence cannot be misread as gating. Moving a real gate before
-    # output_signals is fixed is a separate architectural change.
-    result["canonical_conformance"] = result.setdefault("canonical_conformance", {})
-    result["canonical_conformance"]["governance_stage"] = (
-        "annotation_only: runs after scan output is fixed; "
-        "does not gate, veto, or re-decide Veil or Sentinel dispositions"
-    )
+    result = govern_operational_report(result, lineage)
     if supervisor_identity and supervisor_runtime:
         veil = CanonicalVeilBoundaryAdapter()
         valid, errors = veil.validate(supervisor_identity, supervisor_runtime)
@@ -357,31 +231,8 @@ def vara_run_scan(arguments: dict) -> dict:
                 "authority": "canonical_veil",
             }
 
-    if budget_ctx is not None:
-        result["scan_budget"] = {
-            **budget_mod.status(
-                budget_ctx["tier"], budget_ctx["key_id"], budget_ctx["caller_id"]
-            ),
-            "notices": budget_notices,
-        }
-    elif not config.SCAN_BUDGET_ENABLED:
-        # The gate can be disabled by configuration, but never silently
-        # (audit 2026-12-03): every ungated scan result says so.
-        result["scan_budget"] = {
-            "enabled": False,
-            "notices": [
-                "scan budget gate DISABLED by configuration "
-                "(VARA_SCAN_BUDGET_ENABLED=0); this scan was not budget-gated"
-            ],
-        }
-
     if arguments.get("generate_fir"):
-        # A scan run inside the free tier reports back as an FFIR — the
-        # free report shape travels with the tier that produced the scan.
-        if budget_ctx is not None and budget_ctx["tier"] == "anonymous":
-            result["field_intel_report"] = _render_ffir_from_report(result, arguments)
-        else:
-            result["field_intel_report"] = _render_fir_from_report(result, arguments)
+        result["field_intel_report"] = _render_fir_from_report(result, arguments)
 
     # Dual-write: local /tmp is hot cache; durable backend (Blob preferred) is the archive.
     try:
@@ -468,43 +319,25 @@ def vara_get_scan(arguments: dict) -> dict:
         return {"error": "scan_id is required"}
 
     include_signals = arguments.get("include_signals", True)
+    prefix = scan_id[:8]
 
-    # Verified resolution (audit 2026-12-03): a prefix is a search key,
-    # never a proof of identity. Every candidate's own scan_id is checked
-    # against the requested ID; an exact match wins; a unique prefix match
-    # resolves; multiple matches are an ambiguity error, never a silent
-    # first-hit return.
-    def _verified_local_matches() -> list[dict]:
-        matches: list[dict] = []
-        if not config.OUTPUT_DIR.exists():
-            return matches
-        prefix = scan_id[:8]
-        paths = list(config.OUTPUT_DIR.glob(f"scan_{prefix}*.json"))
-        if not paths:
-            paths = list(config.OUTPUT_DIR.glob("scan_*.json"))
-        for path in paths:
+    candidates = list(config.OUTPUT_DIR.glob(f"scan_{prefix}*.json")) if config.OUTPUT_DIR.exists() else []
+    if not candidates and config.OUTPUT_DIR.exists():
+        for path in config.OUTPUT_DIR.glob("scan_*.json"):
             try:
                 with open(path, "r", encoding="utf-8") as f:
-                    loaded = json.load(f)
+                    data = json.load(f)
+                if data.get("scan_id", "").startswith(scan_id) or data.get("scan_id") == scan_id:
+                    candidates = [path]
+                    break
             except Exception:
                 continue
-            rid = str(loaded.get("scan_id") or "")
-            if rid == scan_id:
-                return [loaded]
-            if rid.startswith(scan_id):
-                matches.append(loaded)
-        return matches
 
-    local_matches = _verified_local_matches()
-    if len(local_matches) > 1:
-        return {
-            "error": f"Ambiguous scan_id '{scan_id}': matches "
-                     f"{len(local_matches)} scans; supply the full ID",
-            "candidates": [str(m.get("scan_id")) for m in local_matches],
-        }
-
-    data = local_matches[0] if local_matches else None
-    if data is None:
+    data = None
+    if candidates:
+        with open(candidates[0], "r", encoding="utf-8") as f:
+            data = json.load(f)
+    else:
         data = durable.fetch_durable_scan(scan_id)
         if data and data.get("scan_id"):
             # Cache into /tmp for subsequent local reads
@@ -515,15 +348,9 @@ def vara_get_scan(arguments: dict) -> dict:
                 pass
 
     if not data:
-        durable_ids = durable.find_durable_scan_ids(scan_id)
-        if len(durable_ids) > 1:
-            return {
-                "error": f"Ambiguous scan_id '{scan_id}': matches "
-                         f"{len(durable_ids)} archived scans; supply the full ID",
-                "candidates": durable_ids,
-            }
         return {
             "error": f"No scan found matching '{scan_id}'",
+            "searched": str(config.OUTPUT_DIR),
             "durable_enabled": durable.enabled(),
         }
 
@@ -595,143 +422,18 @@ def vara_get_veil_state(arguments: dict) -> dict:
     plane = arguments.get("plane")
     signal_id = arguments.get("signal_id")
 
-    all_entries = list(hold.values()) if isinstance(hold, dict) else []
-    lifecycle_counts = {
-        "HELD": sum(1 for entry in all_entries if entry.get("status", "HELD") == "HELD"),
-        "PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "PROMOTED"),
-        "GOVERNED_PROMOTED": sum(1 for entry in all_entries if entry.get("status") == "GOVERNED_PROMOTED"),
-        "EXPIRED": sum(1 for entry in all_entries if entry.get("status") == "EXPIRED"),
-    }
-    # Legacy auto-promotions: promoted under the retired rule, awaiting
-    # disposition through the review queue — never grandfathered.
-    legacy_count = sum(
-        1 for entry in all_entries
-        if entry.get("legacy_promotion") or entry.get("status") == "PROMOTED"
-    )
-    entries = [entry for entry in all_entries if entry.get("status", "HELD") == "HELD"]
+    entries = list(hold.values()) if isinstance(hold, dict) else []
     if plane:
-        entries = [entry for entry in entries if (entry.get("signal") or {}).get("plane") == plane]
+        entries = [e for e in entries if (e.get("signal") or {}).get("plane") == plane]
     if signal_id:
-        entries = [entry for entry in entries if entry.get("signal_id") == signal_id or entry.get("source_id") == signal_id]
+        entries = [e for e in entries if e.get("signal_id") == signal_id or e.get("source_id") == signal_id]
 
-    from .veil_promotion import state_source
-
-    source = state_source(hold if isinstance(hold, dict) else {})
     result = {
         "held_count": len(entries),
         "held_entries": entries[:100],
-        "lifecycle_counts": lifecycle_counts,
-        "legacy_promoted_awaiting_review": legacy_count,
-        # F-03 honesty: a seed replay is labelled as one, not presented
-        # as current state. "seeded" means every entry is the August
-        # 2026 package seed; "live" means scans have advanced the state.
-        "state_source": source["source"],
-        "state_source_note": source["note"],
     }
     if arguments.get("include_trajectories", True):
         result["trajectories"] = trajectories
-    return result
-
-
-# ─── TOOL: vara_veil_review_queue ────────────────────────────────────────────
-# Governed promotion path (operator ruling 2026-12-12, first-class
-# deliverable — see src/veil_promotion.py). Read-only: lists held
-# signals due for a governed decision, with full observation history,
-# plus legacy auto-promotions awaiting disposition.
-
-def vara_veil_review_queue(arguments: dict) -> dict:
-    from .veil_promotion import review_queue, state_source
-
-    config.ensure_writable_data_root()
-    durable.hydrate_from_durable()
-    hold = _load_json(config.VEIL_HOLD_PATH, {})
-    hold = hold if isinstance(hold, dict) else {}
-    queue = review_queue(hold)
-    plane = arguments.get("plane")
-    if plane:
-        queue = [item for item in queue if item.get("plane") == plane]
-    signal_id = arguments.get("signal_id")
-    if signal_id:
-        queue = [item for item in queue if item.get("signal_id") == signal_id]
-    source = state_source(hold)
-    return {
-        "review_queue_count": len(queue),
-        "review_queue": queue,
-        "legacy_promoted_awaiting_review": sum(
-            1 for item in queue if item.get("legacy_promotion")
-        ),
-        "state_source": source["source"],
-        "state_source_note": source["note"],
-        "rule": (
-            "Evidence-only Veil (operator ruling 2026-12-12): recurrence "
-            "is a trigger for review, never a promotion. Promotion happens "
-            "only via vara_veil_decide, by explicit governed decision."
-        ),
-    }
-
-
-# ─── TOOL: vara_veil_decide ──────────────────────────────────────────────────
-# The explicit governed transition. One recorded decision per call:
-# promote | demote | expire. Requires a named reviewer, a reason, and
-# confirm=True. No Vault commit is executed here under any decision.
-
-def vara_veil_decide(arguments: dict) -> dict:
-    from .veil_promotion import decide
-
-    if not arguments.get("confirm"):
-        return {
-            "error": (
-                "vara_veil_decide requires confirm=True: a governed Veil "
-                "transition must be an explicit, confirmed act"
-            ),
-            "decision": arguments.get("decision"),
-            "signal_id": arguments.get("signal_id"),
-        }
-    config.ensure_writable_data_root()
-    durable.hydrate_from_durable()
-    record = decide(
-        str(arguments.get("signal_id") or ""),
-        str(arguments.get("decision") or ""),
-        str(arguments.get("reviewer") or ""),
-        str(arguments.get("reason") or ""),
-        hold_path=str(config.VEIL_HOLD_PATH),
-        decisions_path=str(config.VARA_DATA_ROOT / "veil_promotion_decisions.json"),
-        commit_decision=str(arguments.get("commit_decision") or "no_commit"),
-        review_by=arguments.get("review_by"),
-        resume_condition=arguments.get("resume_condition"),
-    )
-    try:
-        durable.persist_state_files()
-    except Exception:
-        pass
-    return {"decision": record, "persisted": True}
-
-
-# ─── TOOL: vara_veil_compact ─────────────────────────────────────────────────
-# Tombstone compaction. Dry-run by default; removal only with
-# confirm=True, a named reviewer, and a reason — and only for terminal
-# tombstones with a recorded disposition decision. Removed entries are
-# archived first (reversibility).
-
-def vara_veil_compact(arguments: dict) -> dict:
-    from .veil_promotion import compact_tombstones
-
-    config.ensure_writable_data_root()
-    durable.hydrate_from_durable()
-    result = compact_tombstones(
-        hold_path=str(config.VEIL_HOLD_PATH),
-        decisions_path=str(config.VARA_DATA_ROOT / "veil_promotion_decisions.json"),
-        archive_path=str(config.VARA_DATA_ROOT / "veil_tombstone_archive.json"),
-        reviewer=str(arguments.get("reviewer") or ""),
-        reason=str(arguments.get("reason") or ""),
-        dry_run=not bool(arguments.get("confirm")),
-        confirm=bool(arguments.get("confirm")),
-    )
-    if not result.get("dry_run"):
-        try:
-            durable.persist_state_files()
-        except Exception:
-            pass
     return result
 
 
@@ -745,14 +447,6 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
     planes = ", ".join(report.get("active_planes") or [])
     signals = report.get("signals") or []
     null = report.get("null_result", False)
-    conformance = report.get("canonical_conformance") or {}
-    lineage_verified = conformance.get("lineage_verified") is True
-    promotion_eligible = (
-        conformance.get("promotion_allowed") is True and lineage_verified
-    )
-    promotion_status = (
-        "ELIGIBLE (NOT EXECUTED)" if promotion_eligible else "BLOCKED"
-    )
 
     lines = [
         f"FIELD INTEL REPORT  ·  SERIES {series}  ·  VARA:SCAN INTELLIGENCE LAYER",
@@ -768,23 +462,6 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         f"  Active planes: {planes}",
         f"  Signals returned: {len(signals)}  |  Null result: {null}",
         f"  Config hash: {report.get('config_hash')}",
-        f"  Caller-supplied lineage: {'VERIFIED' if lineage_verified else ('PRESENT / UNVERIFIED' if conformance.get('lineage_present') else 'MISSING')}",
-        f"  Promotion eligibility: {promotion_status}",
-    ]
-    governance = report.get("governance") or {}
-    if governance:
-        counts = governance.get("counts") or {}
-        budget = governance.get("attention_budget") or {}
-        lines += [
-            f"  Runtime governance ({governance.get('evaluator')}): "
-            f"PASS {counts.get('PASS', 0)} | DEFER {counts.get('DEFER', 0)} | "
-            f"SOFT_BLOCK {counts.get('SOFT_BLOCK', 0)} | BLOCK {counts.get('BLOCK', 0)}",
-            f"  Attention budget: {budget.get('charged')} charged of "
-            f"{budget.get('total')} ({budget.get('remaining')} remaining)",
-            f"  Governed clusters: {len(report.get('governed_clusters') or [])} "
-            "(PASS signals only; deferred/blocked held in named sets)",
-        ]
-    lines += [
         "",
         "SECTION 02 — TARGET NODE DELTA REGISTRY",
         "  (Populate from high-novelty / entity signals in full implementation)",
@@ -795,8 +472,7 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
         title = (s.get("title") or s.get("content") or "")[:120]
         plane = s.get("plane", "?")
         nov = s.get("novelty_score", 0)
-        governed = s.get("governed_disposition") or "UNGOVERNED"
-        lines.append(f"  {i}. [{plane}] nov={nov:.3f} [{governed}]  {title}")
+        lines.append(f"  {i}. [{plane}] nov={nov:.3f}  {title}")
 
     lines += [
         "",
@@ -808,97 +484,18 @@ def _render_fir_from_report(report: dict, arguments: dict) -> str:
     return "\n".join(lines)
 
 
-def _render_ffir_from_report(report: dict, arguments: dict) -> str:
-    """Free Field Intel Report (FFIR) — the free tier's report shape.
-
-    Deliberately bounded: observed signals only, top 8, no inference, no
-    cross-cycle tracking, no contradiction resolution. That restraint is
-    the product boundary — the full FIR's value is the governed
-    interpretation layer, and the FFIR says so on its face.
-    """
-    ts = report.get("timestamp") or datetime.datetime.utcnow().isoformat()
-    planes = ", ".join(report.get("active_planes") or [])
-    signals = report.get("signals") or []
-    null = report.get("null_result", False)
-
-    lines = [
-        "FREE FIELD INTEL REPORT  ·  VARA:SCAN INTELLIGENCE LAYER",
-        "",
-        f"FFIR  ·  Scan {(report.get('scan_id') or '')[:8]}  |  Issued: {ts}",
-        "",
-        "Classification: Free-tier brief. Observed signals only — this "
-        "report lists what one scan found; it does not interpret it.",
-        f"Scan label: {report.get('scan_label')}",
-        f"Active planes: {planes}",
-        f"Signals returned: {len(signals)}  |  Null result: {null}",
-        "",
-        "SECTION 01 — TOP SIGNALS (OBSERVED)",
-    ]
-    for i, s in enumerate(signals[:8], 1):
-        title = (s.get("title") or s.get("content") or "")[:120]
-        plane = s.get("plane", "?")
-        nov = s.get("novelty_score", 0)
-        lines.append(f"  {i}. [{plane}] nov={nov:.3f}  {title}")
-    if len(signals) > 8:
-        lines.append(f"  … and {len(signals) - 8} more signals in the full scan record.")
-    if null:
-        lines.append("  (Null result: the scan completed and observed no qualifying signals.)")
-
-    lines += [
-        "",
-        "SECTION 02 — WHAT THE FULL REPORT ADDS",
-        "  A Field Intel Report (FIR) is built from a full-depth scan "
-        "(168h sweep, all planes) and adds the governed interpretation "
-        "layer: weak-signal identification, confidence and uncertainty, "
-        "contradiction resolution, cross-cycle continuity, and "
-        "evidence-linked conclusions. It is produced per engagement, not "
-        "self-serve.",
-        f"  Full-depth scans run on a Full-Depth Key ($99/mo): {config.KEY_PURCHASE_URL}",
-        f"  Full reports (engagements) and key support: {config.BUDGET_CONTACT}",
-        "  Published examples: https://liminaljermo.substack.com",
-        "",
-        f"VARA:SCAN {(report.get('scan_id') or '')[:8]} · FREE FIELD INTEL REPORT",
-    ]
-    return "\n".join(lines)
-
-
 def vara_generate_fir(arguments: dict) -> dict:
     scan_id = arguments.get("scan_id")
     if not scan_id:
         return {"error": "scan_id is required for FIR generation in this version"}
 
     report = vara_get_scan({"scan_id": scan_id, "include_signals": True})
-    # Successful scan reports carry an "error": None field, so presence of
-    # the key is not an error signal — check the value. (The presence check
-    # made this tool return the full scan report instead of the FIR.)
-    if report.get("error"):
+    if "error" in report:
         return report
-
-    # Tier boundary (operator ruling 2026-11-27): the free tier's report
-    # is the FFIR. Anonymous callers receive the FFIR whatever format
-    # they ask for — with a notice when they asked for the full format —
-    # while keyed callers get the format they requested.
-    requested = arguments.get("format") or "operator_tier"
-    resolved = budget_mod.resolve_tier(request_context.current_api_key())
-    if resolved["tier"] == "anonymous" and requested != "lightweight":
-        out = {
-            "format": "free",
-            "scan_id": report.get("scan_id"),
-            "markdown": _render_ffir_from_report(report, arguments),
-        }
-        if requested == "operator_tier":
-            out["format_notice"] = (
-                "The full operator_tier FIR is the keyed/engagement tier. "
-                "This is a Free Field Intel Report (FFIR): observed signals "
-                "only, no interpretation layer. Full-Depth Key ($99/mo): "
-                f"{config.KEY_PURCHASE_URL}. Full reports: "
-                f"{config.BUDGET_CONTACT}."
-            )
-        return out
 
     markdown = _render_fir_from_report(report, arguments)
     return {
-        "format": requested,
+        "format": arguments.get("format") or "operator_tier",
         "scan_id": report.get("scan_id"),
         "markdown": markdown,
     }
@@ -912,9 +509,6 @@ TOOL_HANDLERS = {
     "vara_get_scan": vara_get_scan,
     "vara_query_signals": vara_query_signals,
     "vara_get_veil_state": vara_get_veil_state,
-    "vara_veil_review_queue": vara_veil_review_queue,
-    "vara_veil_decide": vara_veil_decide,
-    "vara_veil_compact": vara_veil_compact,
     "vara_generate_fir": vara_generate_fir,
 }
 

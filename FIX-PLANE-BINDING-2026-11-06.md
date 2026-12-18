@@ -377,3 +377,20 @@ count whenever `target_entities` is set — consumers comparing
 instrument blocks across cycles must add `entity_dropped` for intake
 totals (when the stage did not run, the field is absent and
 `harvested` is the full intake, as in the snapshot semantics).
+
+---
+
+## Live re-run evidence — 2026-11-06 (post-deploy)
+
+FIR-025 re-run on the deployed fix (scan d05bc1a5, pinned client,
+instrument PASS): entity_filter pre 3,478 → kept 2,060 / dropped 1,418
+(dropped identical to the pre-fix scan of record d5d6a6c5). Bound: 135,
+all tech. **Plane-bind-floor admissions: 0** — every non-tech survivor
+(53 signals) entered a track (kept == harvested per plane) and was then
+pruned downstream at Sentinel/Veil. The §5 residual — floor triggers on
+zero-track, not zero-bound — is therefore the observed production case
+for the entity-filtered configuration: the binding constraint sits
+downstream of the track split (G2 budget competition against tech's
+1,945 kept signals), not at the novelty floors. Any remedy (zero-bound
+trigger evaluated post-Veil, or per-plane G2 reservation) is a separate
+operator-ruled change.
