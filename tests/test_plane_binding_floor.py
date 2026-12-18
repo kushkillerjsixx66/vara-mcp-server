@@ -67,15 +67,10 @@ def _run_scan(tmp_path, monkeypatch, planes_signals, active_planes, **cfg_over):
             dict(s) for s in planes_signals.get(plane, [])
         ],
     )
-    # stage_cluster returns (signals, clusters, status) since F-07.
-    monkeypatch.setattr(
-        vara_scan, "stage_cluster",
-        lambda signals, config: (signals, [], {"status": "zero_clusters", "error": None, "clusters": 0}),
-    )
+    monkeypatch.setattr(vara_scan, "stage_cluster", lambda signals, config: (signals, []))
     cfg = vara_scan.VaraConfig(
         keywords=["AI", "agentic", "compute"], sweep_depth_hours=24,
         active_planes=active_planes, scan_label="plane-floor-test",
-        enable_priority_harvesters=False, enable_differential_harvest=False,
         **cfg_over,
     )
     return vara_scan.run_vara_scan(cfg)
@@ -92,26 +87,25 @@ def test_nontech_plane_binds_via_floor(tmp_path, monkeypatch):
     social_out = [s for s in report.signals if s["plane"] == "social"]
     assert len(social_out) == 4
     for sid in ("src:soc1", "src:soc2", "src:soc3", "src:soc4"):
-        assert by_id[sid]["disposition"] == "sentinel_passed"
+        assert by_id[sid]["disposition"] == "vault_bound"
         assert by_id[sid]["plane_bind_floor"] is True
 
     # Planes that place normally are untouched by the floor.
-    assert by_id["src:tech1"]["disposition"] == "sentinel_passed"
-    assert by_id["src:econ1"]["disposition"] == "sentinel_passed"
+    assert by_id["src:tech1"]["disposition"] == "vault_bound"
+    assert by_id["src:econ1"]["disposition"] == "vault_bound"
     assert "plane_bind_floor" not in by_id["src:tech1"]
     assert "plane_bind_floor" not in by_id["src:econ1"]
 
     # Instrument: per-plane flow counts make the rescue visible.
     planes = report.instrument["planes"]
     assert planes["social"] == {
-        "harvested": 4, "kept": 4, "sentinel_passed": 4,
-        "veil_promoted": 0, "veil_review_due": 0, "vault_committed": 0, "canonized": 0,
+        "harvested": 4, "kept": 4, "bound": 4,
         "pruned": 0, "blocked": 0, "veil_held": 0, "plane_bind_floor": 4,
     }
     assert planes["tech"]["harvested"] == 2
-    assert planes["tech"]["sentinel_passed"] == 2
+    assert planes["tech"]["bound"] == 2
     assert planes["tech"]["plane_bind_floor"] == 0
-    assert planes["economic"]["sentinel_passed"] == 1
+    assert planes["economic"]["bound"] == 1
 
 
 def test_instrument_reports_effective_vocabulary(tmp_path, monkeypatch):
@@ -184,6 +178,6 @@ def test_floor_disabled_binds_nothing_below_floor(tmp_path, monkeypatch):
     )
     planes = report.instrument["planes"]
     assert planes["social"]["harvested"] == 4
-    assert planes["social"]["sentinel_passed"] == 0
+    assert planes["social"]["bound"] == 0
     assert planes["social"]["pruned"] == 4
     assert [s for s in report.signals if s["plane"] == "social"] == []

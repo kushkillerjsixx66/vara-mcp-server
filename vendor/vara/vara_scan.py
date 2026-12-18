@@ -410,6 +410,90 @@ def stage_entity_filter(signals: list, entities: list) -> tuple:
     return kept, stats
 
 
+def _order_track(signals: list, reserve_per_plane: int = 3) -> list:
+    """Reserve leading slots for plane diversity, then restore novelty order."""
+    if not signals:
+        return []
+
+    by_plane: dict = {}
+    for signal in signals:
+        plane = str(signal.get("plane") or "unknown")
+        by_plane.setdefault(plane, []).append(signal)
+
+    reserve = []
+    reserve_ids = set()
+    for plane_signals in by_plane.values():
+        ordered = sorted(
+            plane_signals,
+            key=lambda signal: float(signal.get("novelty_score", 0)),
+            reverse=True,
+        )
+        selected = ordered[:max(0, int(reserve_per_plane))]
+        reserve.extend(selected)
+        reserve_ids.update(id(signal) for signal in selected)
+
+    reserve.sort(
+        key=lambda signal: float(signal.get("novelty_score", 0)),
+        reverse=True,
+    )
+    remainder = [signal for signal in signals if id(signal) not in reserve_ids]
+    remainder.sort(
+        key=lambda signal: float(signal.get("novelty_score", 0)),
+        reverse=True,
+    )
+    return reserve + remainder
+
+
+def _top_dropped_sample(
+    pre_filter_signals: list,
+    kept_signals: list,
+    per_plane: int = 20,
+) -> list:
+    """Return the highest-novelty dropped signal per plane, capped per plane."""
+    kept_ids = {id(signal) for signal in kept_signals}
+    dropped_by_plane: dict = {}
+    for signal in pre_filter_signals:
+        if id(signal) in kept_ids:
+            continue
+        plane = str(signal.get("plane") or "unknown")
+        dropped_by_plane.setdefault(plane, []).append(signal)
+
+    sample = []
+    for plane_signals in dropped_by_plane.values():
+        ordered = sorted(
+            plane_signals,
+            key=lambda signal: float(signal.get("novelty_score", 0)),
+            reverse=True,
+        )
+        selected = [dict(signal) for signal in ordered[:max(0, int(per_plane))]]
+        for signal in selected:
+            signal["disposition"] = "entity_dropped"
+        sample.extend(selected)
+
+    sample.sort(
+        key=lambda signal: float(signal.get("novelty_score", 0)),
+        reverse=True,
+    )
+    return sample
+
+
+def _call_stage_cluster(signals: list, config: VaraConfig) -> tuple:
+    """Call the canonical clustering stage with compatibility for test doubles."""
+    result = stage_cluster(signals, config)
+    if isinstance(result, tuple) and len(result) == 3:
+        return result
+    if isinstance(result, (tuple, list)) and len(result) == 2:
+        clustered, clusters = result
+        status = _clustering_status(
+            config,
+            "ok" if clusters else "zero_clusters",
+            "legacy stage_cluster result",
+        )
+        status["clusters"] = len(clusters)
+        return clustered, clusters, status
+    raise TypeError("stage_cluster must return (signals, clusters[, status])")
+
+
 def stage_dual_track(signals: list, config: VaraConfig) -> tuple:
     """Split into high-novelty and weak-signal tracks.
 
@@ -617,8 +701,7 @@ def stage_cluster(signals: list, config: VaraConfig) -> tuple:
 
 def _empty_plane_entry() -> dict:
     return {
-        "harvested": 0, "kept": 0, "sentinel_passed": 0,
-        "veil_promoted": 0, "veil_review_due": 0, "vault_committed": 0, "canonized": 0,
+        "harvested": 0, "kept": 0, "bound": 0,
         "pruned": 0, "blocked": 0, "veil_held": 0,
         "plane_bind_floor": 0,
     }
@@ -667,6 +750,10 @@ def _build_instrument(
     for sig in all_harvested:
         if not isinstance(sig, dict):
             continue
+        # Enrichment signals are reported in acquisition and provenance;
+        # they are not plane-intake samples for these per-plane flow counts.
+        if sig.get("enrichment_source"):
+            continue
         plane = sig.get("plane") or "unknown"
         entry = planes.setdefault(plane, _empty_plane_entry())
         entry["harvested"] += 1
@@ -676,7 +763,10 @@ def _build_instrument(
             entry["plane_bind_floor"] += 1
         disp = sig.get("disposition", "harvested")
         if disp == "sentinel_passed":
-            entry["sentinel_passed"] += 1
+            entry["bound"] += 1
+            entry["sentinel_passed"] = entry.get("sentinel_passed", 0) + 1
+        elif disp == "vault_bound":
+            entry["bound"] += 1
         elif disp == "veil_held" and sig.get("veil_review_due"):
             entry["veil_review_due"] = entry.get("veil_review_due", 0) + 1
         elif disp == "pruned":
@@ -861,12 +951,14 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
     sentinel_reports: list = []
     if config.enable_dual_track:
         high, weak, below_floor = stage_dual_track(normalized, config)
-        clustered_high, clusters_high, clustering_high = stage_cluster(high, config)
-        clustered_weak, clusters_weak, clustering_weak = stage_cluster(weak, config)
+        clustered_high, clusters_high, clustering_high = _call_stage_cluster(high, config)
+        clustered_weak, clusters_weak, clustering_weak = _call_stage_cluster(weak, config)
         clustering_status = _merge_clustering_statuses(
             [clustering_high, clustering_weak]
         )
         clusters = clusters_high + clusters_weak
+        clustered_high = _order_track(clustered_high)
+        clustered_weak = _order_track(clustered_weak)
         sentinel_high = run_sentinel(clustered_high, scan_id, weak_track=False)
         sentinel_weak = run_sentinel(clustered_weak, scan_id, weak_track=True)
         sentinel_reports = [sentinel_high, sentinel_weak]
@@ -894,7 +986,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         weak_out = clustered_weak
         clustered = clustered_high + clustered_weak
     else:
-        clustered, clusters, clustering_status = stage_cluster(normalized, config)
+        clustered, clusters, clustering_status = _call_stage_cluster(normalized, config)
         sentinel_report = run_sentinel(clustered, scan_id)
         sentinel_reports = [sentinel_report]
         handoff = sentinel_to_vault_handoff(sentinel_report)
@@ -938,7 +1030,7 @@ def run_vara_scan(config: VaraConfig) -> VaraScanReport:
         if not isinstance(sig, dict):
             continue
         if id(sig) in passed_ids:
-            sig["disposition"] = "sentinel_passed"
+            sig["disposition"] = "vault_bound"
         elif id(sig) in deferred_ids:
             sig["disposition"] = "veil_held"
         elif id(sig) in blocked_ids:
