@@ -24,6 +24,7 @@ import feedparser
 import requests
 import datetime
 import hashlib
+import json
 import time
 import logging
 import re
@@ -104,21 +105,10 @@ DOMAIN_KEYWORDS = {
     ],
     "tech": DEFAULT_KEYWORDS,
     "scientific": [
-        # Live list (98d130c) UNION the authored 24-term arXiv register
-        # (FIX-PLANE-BINDING-2026-11-06 addendum, never transplanted):
-        # the 24 alone drop "AI"/"quantum"/"biology", which the MIT
-        # science/robotics feeds need; the union keeps both registers.
         "AI", "machine learning", "robotics", "biology", "biotechnology",
         "bioinformatics", "genomics", "protein design", "materials science",
         "nanotechnology", "quantum", "fusion", "semiconductor",
         "energy storage", "battery", "space technology",
-        "preprint", "transformer", "attention mechanism", "diffusion model",
-        "reinforcement learning", "neural network", "zero-shot", "few-shot",
-        "ablation", "benchmark dataset", "differential privacy",
-        "cryptography", "causal inference", "econometrics", "theorem",
-        "convergence", "generalization", "robustness", "embedding",
-        "tokenizer", "autoregressive", "probabilistic", "language model",
-        "statistical significance",
     ],
     "social": [
         "social movement", "protest", "public opinion", "misinformation",
@@ -197,19 +187,11 @@ RSS_SOURCES = {
         ("https://foreignpolicy.com/feed/", "foreign_policy", "main"),
         ("https://www.bellingcat.com/feed/", "bellingcat", "fringe"),
     ],
-    # Social (2026-12-18): the four Reddit RSS feeds are dead at the
-    # source — www.reddit.com returns 429 (rate-limited, 0 bytes) for
-    # any User-Agent, old.reddit.com 302s, r/worldnews/.rss 404s — so
-    # the plane harvested 0 signals for five consecutive cycles with
-    # no failed-plane error (empty list, not an exception). Replaced
-    # with Mastodon tag RSS (mastodon.social, verified 200, 23–50KB
-    # per tag on 2026-12-18): public-post chatter is what this plane
-    # is for (public opinion / misinformation / movements).
     "social": [
-        ("https://mastodon.social/tags/ai.rss", "mastodon_ai", "main"),
-        ("https://mastodon.social/tags/artificialintelligence.rss", "mastodon_artificialintelligence", "main"),
-        ("https://mastodon.social/tags/technology.rss", "mastodon_technology", "main"),
-        ("https://mastodon.social/tags/machinelearning.rss", "mastodon_machinelearning", "main"),
+        ("https://www.reddit.com/r/worldnews/.rss", "reddit_worldnews", "main"),
+        ("https://www.reddit.com/r/technology/.rss", "reddit_tech", "main"),
+        ("https://www.reddit.com/r/MachineLearning/.rss", "reddit_ml", "main"),
+        ("https://www.reddit.com/r/singularity/.rss", "reddit_sing", "fringe"),
     ],
     "dark": [
         ("https://www.bleepingcomputer.com/feed/", "bleepingcomputer", "main"),
@@ -330,9 +312,32 @@ def _keyword_relevance(text: str, keywords: list) -> float:
 
 
 def _fetch_rss(url: str, timeout: int = 10) -> list:
-    """Fetch and parse an RSS/Atom feed. Returns list of feedparser entries."""
+    """Fetch and parse an RSS/Atom feed. Returns list of feedparser entries.
+
+    The fetch goes through the SSRF guard (ssrf_guard.fetch_bytes): DNS is
+    resolved and validated in the same call that connects, the connection
+    is pinned to the validated IP, every redirect hop is re-validated
+    before it is followed, and the body is size-capped. feedparser only
+    ever parses the guarded bytes — it never resolves or fetches the URL
+    itself, so a feed URL that redirects to a private or link-local
+    address is refused at the hop, not followed. The timeout is the
+    guard's connect/read timeout, so a hung feed cannot hang the scan
+    past it. (Audit 2026-11-27, finding B1: previously feedparser fetched
+    the URL directly and none of the guard applied at fetch time.)
+    caller_supplied=True applies the optional VARA_FEED_HOST_ALLOWLIST
+    uniformly at fetch time, matching the intake validation in the MCP
+    tool layer.
+    """
     try:
-        feed = feedparser.parse(url, request_headers={"User-Agent": "VaraHarvester/1.0"})
+        from ssrf_guard import fetch_bytes
+
+        _status, _headers, body, _final_url = fetch_bytes(
+            url,
+            timeout=float(timeout),
+            caller_supplied=True,
+            headers={"User-Agent": "VaraHarvester/1.0"},
+        )
+        feed = feedparser.parse(body)
         return feed.get("entries", [])
     except Exception as e:
         logger.warning("RSS fetch failed %s: %s", url, e)
@@ -340,23 +345,30 @@ def _fetch_rss(url: str, timeout: int = 10) -> list:
 
 
 def _fetch_hn_top(n: int = 30) -> list:
-    """Fetch top HackerNews stories via the official Firebase API."""
+    """Fetch top HackerNews stories via the official Firebase API.
+
+    Fetches go through the SSRF guard (audit 2026-12-03): the host is a
+    compile-time constant, but requests.get followed redirects with no
+    revalidation; the guard revalidates every hop.
+    """
     try:
-        r = requests.get(
+        from ssrf_guard import fetch_bytes
+
+        _status, _headers, body, _final = fetch_bytes(
             "https://hacker-news.firebaseio.com/v0/topstories.json",
-            timeout=10
+            timeout=10.0,
+            headers={"User-Agent": "VaraHarvester/1.0"},
         )
-        r.raise_for_status()
-        ids = r.json()[:n]
+        ids = json.loads(body.decode("utf-8", errors="replace"))[:n]
         stories = []
         for sid in ids:
             try:
-                sr = requests.get(
+                _s2, _h2, ibody, _f2 = fetch_bytes(
                     f"https://hacker-news.firebaseio.com/v0/item/{sid}.json",
-                    timeout=5,
+                    timeout=5.0,
+                    headers={"User-Agent": "VaraHarvester/1.0"},
                 )
-                sr.raise_for_status()
-                item = sr.json()
+                item = json.loads(ibody.decode("utf-8", errors="replace"))
                 if item and item.get("title"):
                     stories.append(item)
                 time.sleep(0.05)   # polite rate limiting
@@ -385,11 +397,6 @@ def _harvest_rss_plane(
 
     for feed_url, feed_id, tier in sources:
         entries = _fetch_rss(feed_url)
-        # Per-feed intake log (2026-12-18): scientific intake collapsed
-        # 948 -> 28 in FIR-031 with no per-feed record, so the collapse
-        # could not be attributed to a feed. Log fetched vs kept per
-        # feed; a 0-entry feed is a feed failure, not a world fact.
-        _feed_before = len(signals)
         for entry in entries:
             published_parsed = entry.get("published_parsed") or entry.get("updated_parsed")
             if not _within_sweep_window(published_parsed, sweep_hours, now=now):
@@ -399,13 +406,6 @@ def _harvest_rss_plane(
             url     = entry.get("link", "")
             if not url:
                 continue
-            if not title.strip() and content.strip():
-                # Title-less feeds (Mastodon tag RSS has no <title>):
-                # derive one from the plain-text content so the signal
-                # is readable downstream. Strip tags, truncate at 80 chars.
-                import re as _re
-                _plain = _re.sub(r"<[^>]+>", " ", content).strip()
-                title = _plain[:80]
 
             full_text  = f"{title} {content}"
             relevance  = _keyword_relevance(full_text, kw_set + plane_kw)
@@ -426,10 +426,6 @@ def _harvest_rss_plane(
                 relevance_score=relevance,
                 feed_tier=tier,
             ))
-        logger.info(
-            "harvest plane=%s feed=%s fetched=%d kept=%d",
-            plane, feed_id, len(entries), len(signals) - _feed_before,
-        )
 
     return signals
 
@@ -493,6 +489,13 @@ def _harvest_dark(keywords, sweep_hours, **_) -> list:
     return _harvest_rss_plane("dark", keywords, sweep_hours)
 
 
+def _harvest_firecrawl(keywords, sweep_hours, **_) -> list:
+    """Firecrawl search provider; classification remains in Vara's pipeline."""
+    from firecrawl_search_harvester import harvest_firecrawl
+
+    return harvest_firecrawl(keywords=keywords, max_results=15)
+
+
 def _harvest_persons(keywords, sweep_hours, **_) -> list:
     """persons plane — notable individual mentions on HN."""
     hn_stories = _fetch_hn_top(50)
@@ -530,6 +533,7 @@ _PLANE_HARVESTERS = {
     "social":             _harvest_social,
     "dark":               _harvest_dark,
     "persons":            _harvest_persons,
+    "firecrawl":          _harvest_firecrawl,
 }
 
 
@@ -560,25 +564,30 @@ def harvest_plane(
             extra_feeds=[(u, u.split("//")[-1][:20], "main") for u in (extra_rss_feeds or [])],
             extra_substacks=extra_substacks or [],
         )
-        # Convert dataclasses → dicts for downstream consumers
-        return [
-            {
-                "source_id":     s.source_id,
-                "observation_id": s.observation_id,
-                "signal_id":      s.signal_id,
-                "plane":         s.plane,
-                "content":       s.content,
-                "title":         s.title,
-                "url":           s.url,
-                "raw_velocity":  s.raw_velocity,
-                "relevance_score": s.relevance_score,
-                "velocity_score": s.velocity_score,
-                "cluster_id":    s.cluster_id,
-                "feed_tier":     s.feed_tier,
-            }
-            for s in raw
-        ]
+        # Firecrawl already returns normalized dictionaries; RSS/API planes
+        # return HarvestedSignal dataclasses. Normalize both at this boundary.
+        normalized = []
+        for signal in raw:
+            if isinstance(signal, dict):
+                normalized.append(dict(signal))
+            else:
+                normalized.append({
+                    "source_id": signal.source_id,
+                    "observation_id": signal.observation_id,
+                    "signal_id": signal.signal_id,
+                    "plane": signal.plane,
+                    "content": signal.content,
+                    "title": signal.title,
+                    "url": signal.url,
+                    "raw_velocity": signal.raw_velocity,
+                    "relevance_score": signal.relevance_score,
+                    "velocity_score": signal.velocity_score,
+                    "cluster_id": signal.cluster_id,
+                    "feed_tier": signal.feed_tier,
+                })
+        return normalized
     except Exception as e:
-        # V·SIL: harvester failures are logged, not propagated
+        # Preserve the failure boundary so stage_intake can distinguish a
+        # failed acquisition from a successful empty result.
         logger.error("harvest_plane '%s' failed: %s", plane, e, exc_info=True)
-        return []
+        raise
