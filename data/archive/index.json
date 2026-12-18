@@ -1,5 +1,24 @@
 [
   {
+    "scan_id": "b35f7eab-936d-4378-953f-ece7dc849840",
+    "scan_label": "fir-032-diag-filter-off",
+    "timestamp": "2026-12-18T11:19:30.489581",
+    "config_hash": "cc78a4fdfb5865e2",
+    "active_planes": [
+      "tech",
+      "scientific",
+      "social",
+      "economic",
+      "geopolitical",
+      "dark",
+      "adjacent_possible"
+    ],
+    "signal_count": 135,
+    "all_signal_count": 1147,
+    "null_result": false,
+    "file": "scan_b35f7eab.json"
+  },
+  {
     "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
     "scan_label": "fir-031-cycle-2026-12-18",
     "timestamp": "2026-12-18T06:56:58.156345",
