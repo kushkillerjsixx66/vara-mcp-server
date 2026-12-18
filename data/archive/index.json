@@ -1,5 +1,24 @@
 [
   {
+    "scan_id": "aea77cfc-e36c-4439-a753-3ef9562741fb",
+    "scan_label": "fir-031-cycle-2026-12-18",
+    "timestamp": "2026-12-18T06:56:58.156345",
+    "config_hash": "cdca83c991584bf4",
+    "active_planes": [
+      "tech",
+      "scientific",
+      "social",
+      "economic",
+      "geopolitical",
+      "dark",
+      "adjacent_possible"
+    ],
+    "signal_count": 135,
+    "all_signal_count": 1737,
+    "null_result": false,
+    "file": "scan_aea77cfc.json"
+  },
+  {
     "scan_id": "0a5f81f3-4dda-47b8-9b8a-1025dda09075",
     "scan_label": "OpenAI monitor-suppression focused corroboration \u2014 2026-12-13",
     "timestamp": "2026-12-13T20:03:49.570210",
