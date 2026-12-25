@@ -167,17 +167,27 @@ RSS_SOURCES = {
         ("https://spectrum.ieee.org/rss/fulltext", "ieee_spectrum", "main"),
         ("https://venturebeat.com/category/ai/feed/", "venturebeat_ai", "main"),
         ("https://techcrunch.com/category/artificial-intelligence/feed/", "techcrunch_ai", "main"),
-        ("https://www.theverge.com/ai-artificial-intelligence/rss/index.xml", "theverge_ai", "main"),
-        ("https://news.mit.edu/rss/topic/artificial-intelligence", "mit_news_ai", "main"),
+        # theverge_ai: the AI-path RSS 404s (checked 2026-12-18); the main
+        # Verge Atom feed is alive (10 entries) — same source, no AI path.
+        ("https://www.theverge.com/rss/index.xml", "theverge_ai", "main"),
+        # mit_news_ai: the /rss/topic/artificial-intelligence feed 404s
+        # (checked 2026-12-18); the legacy XML file is alive (50 items).
+        ("https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml", "mit_news_ai", "main"),
     ],
     "scientific": [
         ("https://arxiv.org/rss/cs.AI", "arxiv_ai", "main"),
-        ("https://arxiv.org/rss/cs.LG", "arxiv_ml", "main"),
         ("https://arxiv.org/rss/cs.CL", "arxiv_nlp", "main"),
-        ("https://arxiv.org/rss/cs.CR", "arxiv_sec", "main"),
-        ("https://arxiv.org/rss/econ", "arxiv_econ", "main"),
-        ("https://news.mit.edu/rss/topic/science", "mit_news_science", "main"),
-        ("https://news.mit.edu/rss/topic/robotics", "mit_news_robotics", "main"),
+        # arxiv_ml / arxiv_sec / arxiv_econ REMOVED 2026-12-18: arxiv.org/rss
+        # 403s for cs.LG, cs.CR and econ at the origin (cs.AI and cs.CL
+        # still serve 200). Those categories are covered by the arXiv API
+        # priority harvester (export.arxiv.org/api/query, 200) — do not
+        # re-add the RSS URLs without re-checking them live.
+        # mit_news_science: the /rss/topic/science feed 404s and no legacy
+        # science XML exists — replaced with Nature's RSS (200, 76 items).
+        ("https://www.nature.com/nature.rss", "nature_news", "main"),
+        # mit_news_robotics: the /rss/topic/robotics feed 404s; the legacy
+        # XML file is alive (50 items).
+        ("https://news.mit.edu/topic/mitrobotics-rss.xml", "mit_news_robotics", "main"),
     ],
     "adjacent_possible": [
         ("https://www.lesswrong.com/feed.xml", "lesswrong", "fringe"),
@@ -189,7 +199,10 @@ RSS_SOURCES = {
         ("https://www.sec.gov/news/pressreleases.rss", "sec_press", "main"),
         ("https://feeds.bloomberg.com/markets/news.rss", "bloomberg_markets", "main"),
         ("https://www.ft.com/?format=rss", "ft_markets", "main"),
-        ("https://www.wsj.com/xml/rss/3_7031.xml", "wsj_markets", "main"),
+        # wsj_markets REMOVED 2026-12-18: wsj.com/xml/rss/3_7031.xml 401s —
+        # paywalled, and the harvester sends no credentials. Replaced with
+        # CNBC top news RSS (200, 30 items, checked 2026-12-18).
+        ("https://www.cnbc.com/id/100003114/device/rss/rss.html", "cnbc_top", "main"),
         ("https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "et_markets", "main"),
     ],
     "geopolitical": [
@@ -199,11 +212,20 @@ RSS_SOURCES = {
         ("https://foreignpolicy.com/feed/", "foreign_policy", "main"),
         ("https://www.bellingcat.com/feed/", "bellingcat", "fringe"),
     ],
+    # Social (2026-12-18): the four Reddit RSS feeds are dead at the
+    # source — all four 404 with a 266-byte Atom error doc (checked
+    # 2026-12-18, both User-Agents) — so the plane harvested 0 signals
+    # for five consecutive cycles with no failed-plane error (empty list,
+    # not an exception). Replaced with Mastodon tag RSS (mastodon.social,
+    # verified 200, 32–48KB per tag on 2026-12-18): public-post chatter
+    # is what this plane is for (public opinion / misinformation /
+    # movements). Mastodon entries carry no <title> — see the title
+    # fallback in _harvest_rss_plane below.
     "social": [
-        ("https://www.reddit.com/r/worldnews/.rss", "reddit_worldnews", "main"),
-        ("https://www.reddit.com/r/technology/.rss", "reddit_tech", "main"),
-        ("https://www.reddit.com/r/MachineLearning/.rss", "reddit_ml", "main"),
-        ("https://www.reddit.com/r/singularity/.rss", "reddit_sing", "fringe"),
+        ("https://mastodon.social/tags/ai.rss", "mastodon_ai", "main"),
+        ("https://mastodon.social/tags/artificialintelligence.rss", "mastodon_artificialintelligence", "main"),
+        ("https://mastodon.social/tags/technology.rss", "mastodon_technology", "main"),
+        ("https://mastodon.social/tags/machinelearning.rss", "mastodon_machinelearning", "main"),
     ],
     "dark": [
         ("https://www.bleepingcomputer.com/feed/", "bleepingcomputer", "main"),
@@ -424,6 +446,13 @@ def _harvest_rss_plane(
             url     = entry.get("link", "")
             if not url:
                 continue
+            if not title.strip() and content.strip():
+                # Title-less feeds (Mastodon tag RSS has no <title>):
+                # derive one from the plain-text content so the signal
+                # is readable downstream. Strip tags, truncate at 80 chars.
+                import re as _re
+                _plain = _re.sub(r"<[^>]+>", " ", content).strip()
+                title = _plain[:80]
 
             full_text  = f"{title} {content}"
             relevance  = _keyword_relevance(full_text, kw_set + plane_kw)
