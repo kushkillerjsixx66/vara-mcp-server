@@ -331,6 +331,62 @@ def test_blob_state_public_reconcile_keeps_tombstones(monkeypatch):
     assert saved["sig:y"]["status"] == "HELD"
 
 
+def test_blob_state_public_reconcile_keeps_governed_restore(monkeypatch):
+    """Live Dec 25: the restore returned 171/43 while the persist wrote
+    back the old state — the merge's terminal-suppression pass deleted
+    every restored entry whose identity matched a tombstone the remote
+    still had. A governed restore survives and supersedes its tombstone;
+    a stale copy with neither signal is still suppressed."""
+    monkeypatch.setenv("VARA_DURABLE_BACKEND", "blob")
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test-token")
+    monkeypatch.delenv("VARA_BLOB_ACCESS", raising=False)
+    path = durable._state_path("veil_hold.json")
+
+    def tomb(sid, at):
+        return {
+            "signal_id": sid, "lifecycle_id": "legacy:s1",
+            "first_seen_scan": "s1", "status": "EXPIRED",
+            "observations": [{"scan_id": "s1", "event": "held"}],
+            "updated_at": at,
+        }
+
+    store = {path: json.dumps({
+        "__terminal__:sig:r:legacy:s1": tomb("sig:r", "2026-12-18T11:21:00"),
+        "__terminal__:sig:n:legacy:s1": tomb("sig:n", "2026-12-18T11:21:00"),
+        "__terminal__:sig:s:legacy:s1": tomb("sig:s", "2026-12-18T11:21:00"),
+    })}
+    _public_store_fakes(monkeypatch, store)
+    local = json.dumps({
+        # Governed restore: "restored" observation + newer updated_at.
+        "sig:r": {"signal_id": "sig:r", "lifecycle_id": "legacy:s1",
+                  "first_seen_scan": "s1", "status": "HELD", "missed_scans": 0,
+                  "observations": [{"scan_id": "s1", "event": "held"},
+                                   {"scan_id": "", "event": "restored"}],
+                  "updated_at": "2026-12-25T21:55:00"},
+        # Newer active copy, no "restored" event: survives on recency.
+        "sig:n": {"signal_id": "sig:n", "lifecycle_id": "legacy:s1",
+                  "first_seen_scan": "s1", "status": "HELD", "missed_scans": 0,
+                  "observations": [{"scan_id": "s1", "event": "held"}],
+                  "updated_at": "2026-12-25T21:55:00"},
+        # Stale copy: neither signal — still suppressed.
+        "sig:s": {"signal_id": "sig:s", "lifecycle_id": "legacy:s1",
+                  "first_seen_scan": "s1", "status": "HELD",
+                  "observations": [{"scan_id": "s1", "event": "held"}]},
+    })
+
+    ok, outcome = durable._blob_merge_put_state("veil_hold.json", local)
+
+    assert ok is True and outcome == "ok"
+    saved = json.loads(store[path])
+    assert saved["sig:r"]["status"] == "HELD"
+    assert saved["sig:r"]["missed_scans"] == 0
+    assert "__terminal__:sig:r:legacy:s1" not in saved
+    assert saved["sig:n"]["status"] == "HELD"
+    assert "__terminal__:sig:n:legacy:s1" not in saved
+    assert "sig:s" not in saved
+    assert saved["__terminal__:sig:s:legacy:s1"]["status"] == "EXPIRED"
+
+
 def test_blob_state_public_reconcile_folds_concurrent_writer(monkeypatch):
     """A writer landing between our put and the verification re-read is
     folded into the union on the next reconcile round, not clobbered."""

@@ -797,20 +797,46 @@ def _merge_veil_hold(local: dict, remote: dict) -> dict:
             merged.pop(key, None)
             merged[terminal_key] = entry
 
-    terminal_identities = {
-        (
-            str(entry.get("signal_id") or ""),
-            str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}"),
-        )
-        for key, entry in merged.items()
-        if key.startswith("__terminal__:") or entry.get("status") in {"PROMOTED", "EXPIRED"}
-    }
+    # Terminal tombstones suppress STALE active copies of the same
+    # lifecycle — but a governed restore deliberately re-holds that
+    # lifecycle, and the restore's persist must not erase it. (Live
+    # Dec 25: the restore returned 171/43 while the persist wrote
+    # back the old state, because this pass deleted every restored
+    # entry whose identity matched a tombstone the remote still had.)
+    # An active entry survives when it carries a "restored" observation
+    # or its updated_at is newer than the tombstone's; the tombstone
+    # for that identity is then superseded and dropped. Anything else
+    # is a stale copy and is still suppressed.
+    tombstones_by_identity: dict = {}
+    for tkey, tentry in merged.items():
+        if tkey.startswith("__terminal__:") or tentry.get("status") in {"PROMOTED", "EXPIRED"}:
+            ident = (
+                str(tentry.get("signal_id") or ""),
+                str(tentry.get("lifecycle_id") or f"legacy:{tentry.get('first_seen_scan', '')}"),
+            )
+            tombstones_by_identity.setdefault(ident, []).append((tkey, tentry))
     for key, entry in list(merged.items()):
+        if key.startswith("__terminal__:"):
+            continue
         identity = (
             str(entry.get("signal_id") or ""),
             str(entry.get("lifecycle_id") or f"legacy:{entry.get('first_seen_scan', '')}"),
         )
-        if not key.startswith("__terminal__:") and identity in terminal_identities:
+        tombs = tombstones_by_identity.get(identity)
+        if not tombs:
+            continue
+        restored = any(
+            isinstance(o, dict) and o.get("event") == "restored"
+            for o in (entry.get("observations") or [])
+        )
+        newest_tomb_at = max(str(t.get("updated_at") or "") for _, t in tombs)
+        newer = str(entry.get("updated_at") or "") > newest_tomb_at
+        if restored or newer:
+            # Governed restore supersedes the tombstone: drop the
+            # tombstone, keep the active entry.
+            for tkey, _ in tombs:
+                merged.pop(tkey, None)
+        else:
             merged.pop(key, None)
     return merged
 
