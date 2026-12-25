@@ -105,10 +105,22 @@ DOMAIN_KEYWORDS = {
     ],
     "tech": DEFAULT_KEYWORDS,
     "scientific": [
+        # Live list (98d130c) UNION the authored 24-term arXiv register
+        # (FIX-PLANE-BINDING-2026-11-06 addendum, never transplanted —
+        # lost in the PR #48 merge repair, re-applied 2026-12-18):
+        # the 24 alone drop "AI"/"quantum"/"biology", which the MIT
+        # science/robotics feeds need; the union keeps both registers.
         "AI", "machine learning", "robotics", "biology", "biotechnology",
         "bioinformatics", "genomics", "protein design", "materials science",
         "nanotechnology", "quantum", "fusion", "semiconductor",
         "energy storage", "battery", "space technology",
+        "preprint", "transformer", "attention mechanism", "diffusion model",
+        "reinforcement learning", "neural network", "zero-shot", "few-shot",
+        "ablation", "benchmark dataset", "differential privacy",
+        "cryptography", "causal inference", "econometrics", "theorem",
+        "convergence", "generalization", "robustness", "embedding",
+        "tokenizer", "autoregressive", "probabilistic", "language model",
+        "statistical significance",
     ],
     "social": [
         "social movement", "protest", "public opinion", "misinformation",
@@ -419,6 +431,12 @@ def _harvest_rss_plane(
 
     for feed_url, feed_id, tier in sources:
         entries = _fetch_rss(feed_url)
+        # Per-feed intake log (2026-12-18, re-applied after the PR #48
+        # merge repair dropped it): scientific intake collapsed 948 -> 28
+        # in FIR-031 with no per-feed record, so the collapse could not
+        # be attributed to a feed. Log fetched vs kept per feed; a
+        # 0-entry feed is a feed failure, not a world fact.
+        _feed_before = len(signals)
         for entry in entries:
             published_parsed = entry.get("published_parsed") or entry.get("updated_parsed")
             if not _within_sweep_window(published_parsed, sweep_hours, now=now):
@@ -455,6 +473,10 @@ def _harvest_rss_plane(
                 relevance_score=relevance,
                 feed_tier=tier,
             ))
+        logger.info(
+            "harvest plane=%s feed=%s fetched=%d kept=%d",
+            plane, feed_id, len(entries), len(signals) - _feed_before,
+        )
 
     return signals
 
