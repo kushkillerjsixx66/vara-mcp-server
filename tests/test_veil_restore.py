@@ -79,6 +79,40 @@ def _restore_entry(sid, diag=DIAG[0], plane="tech"):
     }
 
 
+def _fresh_entry(sid, plane="tech"):
+    """EXPIRED tombstone killed by missing all three diagnostic scans:
+    live at missed_scans=0 after FIR-031 (held observations, no prior
+    misses), then three diagnostic misses. The as-built selector only
+    knew the standard shape, so this shape blocked every execute as a
+    mismatch (live Dec 25: 15 tombstones, pre_missed=0, trailing=3)."""
+    return {
+        f"__terminal__:{sid}:legacy:{SEED}": {
+            "source_id": f"src:{sid}",
+            "signal": _signal(sid, plane),
+            "first_seen_scan": SEED,
+            "last_seen_scan": FIR031,
+            "observation_id": f"obs:{sid}",
+            "signal_id": sid,
+            "recurrence_count": 1,
+            "consecutive_scans": 1,
+            "missed_scans": 3,
+            "status": "EXPIRED",
+            "observations": [
+                {"scan_id": SEED, "timestamp": "2026-12-18T06:00:00", "event": "held"},
+                {"scan_id": FIR031, "timestamp": "2026-12-18T06:57:38", "event": "held"},
+                _miss(DIAG[0]),
+                _miss(DIAG[1]),
+                _miss(DIAG[2]),
+            ],
+            "lifecycle_id": f"legacy:{SEED}",
+            "updated_at": "2026-12-18T11:21:00",
+            "last_processed_scan": DIAG[2],
+            "legacy_promotion": False,
+            "review_due": False,
+        }
+    }
+
+
 def _targeted_412_entry(sid):
     """EXPIRED by the Dec 13 targeted scans (rule working as designed):
     last miss is on a non-diagnostic scan, so the selector must not
@@ -275,7 +309,80 @@ def test_restore_dry_run_finds_tombstones_beyond_read_cap(tmp_path):
     assert result["counts"]["expired_after_restore"] == 0
 
 
+def test_restore_dry_run_restores_fresh_shape_at_zero(tmp_path):
+    """The live Dec 25 shape: 15 tombstones at pre_missed=0, trailing=3.
+    The dry-run restores them at missed_scans=0 (their pre-diagnostic
+    state), not 2 — and lists no mismatches, so the execute is no
+    longer blocked by them."""
+    entries = _mixed_entries()
+    entries.update(_fresh_entry("sig:fresh-1", plane="scientific"))
+    entries.update(_fresh_entry("sig:fresh-2", plane="geopolitical"))
+    st = _State(tmp_path, entries)
+
+    result = vp.restore_veil(**st.kwargs(dry_run=True))
+
+    assert result["mismatches"] == []
+    assert result["would_restore_count"] == 4  # 2 standard + 2 fresh
+    by_id = {r["signal_id"]: r for r in result["would_restore"]}
+    assert by_id["sig:fresh-1"]["missed_scans_before_restore"] == 3
+    assert by_id["sig:fresh-1"]["missed_scans_restored"] == 0
+    assert by_id["sig:fresh-1"]["last_processed_scan_restored"] == FIR031
+    assert len(by_id["sig:fresh-1"]["observations_kept"]) == 2  # held events
+    assert by_id["sig:restore-1"]["missed_scans_restored"] == 2
+    counts = result["counts"]
+    assert counts["held_after_restore"] == 5  # 3 - 2 purged + 4 restored
+    assert counts["expired_before"] == 5
+    assert counts["expired_after_restore"] == 1  # the 412 entry only
+    assert counts["expired_not_restored"] == 1
+
+
 # ─── Execute ────────────────────────────────────────────────────────────────
+
+def test_restore_execute_restores_fresh_shape_at_zero(tmp_path):
+    entries = _mixed_entries()
+    entries.update(_fresh_entry("sig:fresh-1", plane="scientific"))
+    st = _State(tmp_path, entries)
+
+    result = vp.restore_veil(**st.kwargs(dry_run=False))
+
+    assert result["restore_count"] == 3  # 2 standard + 1 fresh
+    assert result["purge_count"] == 2
+    hold = st.hold_dict()
+    entry = hold["sig:fresh-1"]
+    assert entry["status"] == "HELD"
+    assert entry["missed_scans"] == 0  # its pre-diagnostic state, not 2
+    assert entry["consecutive_scans"] == 0
+    assert entry["review_due"] is False
+    assert entry["last_processed_scan"] == FIR031
+    assert len(entry["observations"]) == 3  # 2 kept held events + restored
+    assert entry["observations"][-1]["event"] == "restored"
+    assert entry["observations"][0]["event"] == "held"
+    restored = {r["signal_id"]: r for r in result["restored"]}
+    assert restored["sig:fresh-1"]["missed_scans_restored"] == 0
+    assert restored["sig:restore-1"]["missed_scans_restored"] == 2
+
+
+def test_restore_fresh_shape_with_diagnostic_first_seen_is_mismatch(tmp_path):
+    # Same fresh shape, but first seen in a diagnostic scan: a
+    # diagnostic-origin signal, not a FIR hold — still a mismatch,
+    # and the execute still fails closed on it.
+    entry = _fresh_entry("sig:fresh-diag")
+    key = next(iter(entry))
+    entry[key]["first_seen_scan"] = DIAG[0]
+    st = _State(tmp_path, entry)
+    hold_before = st.hold.read_bytes()
+
+    result = vp.restore_veil(**st.kwargs(dry_run=True))
+    assert len(result["mismatches"]) == 1
+    assert result["mismatches"][0]["signal_id"] == "sig:fresh-diag"
+    assert result["would_restore_count"] == 0
+
+    with pytest.raises(ValueError, match="mismatch"):
+        vp.restore_veil(**st.kwargs(dry_run=False))
+
+    assert st.hold.read_bytes() == hold_before
+    assert st.decisions_list() == []
+
 
 def test_restore_execute_ledger_before_state(tmp_path):
     st = _State(tmp_path, _mixed_entries())

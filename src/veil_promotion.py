@@ -394,11 +394,26 @@ def decide(
 #   restore — EXPIRED tombstones under
 #     __terminal__:<signal_id>:<lifecycle_id>
 #     whose observations end with a missed observation on one of the
-#     caller-supplied diagnostic scan ids, whose pre-diagnostic
-#     missed_scans was exactly 2, and whose last_processed_scan is a
-#     diagnostic scan. Restored state: status HELD, keyed by signal_id,
-#     missed_scans=2, last_processed_scan=FIR-031, plus a "restored"
-#     observation recording the ruling. The 412 entries expired by the
+#     caller-supplied diagnostic scan ids and whose last_processed_scan
+#     is a diagnostic scan, in one of two shapes — both killed purely
+#     by diagnostic scans:
+#       standard — pre-diagnostic missed_scans was exactly 2, and the
+#         pre-diagnostic observations are all non-diagnostic misses
+#         (killed by the first diagnostic scan). Restored state:
+#         status HELD, keyed by signal_id, missed_scans=2,
+#         last_processed_scan=FIR-031, plus a "restored" observation
+#         recording the ruling.
+#       fresh — pre-diagnostic missed_scans was 0 and the tombstone
+#         missed all three diagnostic scans (trailing == TTL), with
+#         pre-diagnostic observations holding no diagnostic-scan
+#         observation (killed by the diagnostic sequence as a whole).
+#         Restored state: status HELD, missed_scans=0 — its
+#         pre-diagnostic state — last_processed_scan=FIR-031, plus a
+#         "restored" observation. (Found live Dec 25: 15 tombstones
+#         with pre_missed=0, trailing=3. The as-built selector knew
+#         only the standard shape, so the 15 blocked every execute
+#         as mismatches; the dry-run then reported 156 restorable
+#         of the ruled 171.) The 412 entries expired by the
 #     Dec 13 targeted scans are NOT restored — their last miss is on a
 #     non-diagnostic scan, so the selector never matches them, and the
 #     rule that expired them was working as designed.
@@ -468,6 +483,58 @@ def _classify_restore(hold: dict, diagnostic_scan_ids: set) -> dict:
             missed = int(entry.get("missed_scans") or 0)
             pre_missed = missed - trailing
             pre_obs = observations[: len(observations) - trailing] if trailing else observations
+            # Two restorable shapes — both killed purely by diagnostic
+            # scans. The standard shape is the as-built selector; the
+            # fresh shape is the live Dec 25 finding (15 tombstones at
+            # pre_missed=0, trailing=3, killed by missing all three
+            # diagnostic scans). Each restores to its own
+            # pre-diagnostic missed_scans, not a uniform constant.
+            last_is_diag = str(entry.get("last_processed_scan") or "") in diagnostic_scan_ids
+            first_is_diag = str(entry.get("first_seen_scan") or "") in diagnostic_scan_ids
+            key_ok = str(key) == f"__terminal__:{sid}:{lifecycle}"
+            pre_obs_all_misses = len(pre_obs) == pre_missed and all(
+                isinstance(o, dict)
+                and o.get("event") == "missed"
+                and str(o.get("scan_id") or "") not in diagnostic_scan_ids
+                for o in pre_obs
+            )
+            pre_obs_no_diag = all(
+                isinstance(o, dict)
+                and str(o.get("scan_id") or "") not in diagnostic_scan_ids
+                for o in pre_obs
+            )
+            standard = (
+                trailing >= 1
+                and pre_missed == RESTORED_MISSED_SCANS
+                and last_is_diag
+                and not first_is_diag
+                and key_ok
+                and pre_obs_all_misses
+            )
+            fresh = (
+                trailing == VEIL_MISSED_SCAN_TTL
+                and pre_missed == 0
+                and last_is_diag
+                and not first_is_diag
+                and key_ok
+                and pre_obs_no_diag
+            )
+            if standard or fresh:
+                expired_not_restored -= 1
+                restore.append(
+                    {
+                        "signal_id": sid,
+                        "lifecycle_id": lifecycle,
+                        "tombstone_key": str(key),
+                        "plane": (entry.get("signal") or {}).get("plane") or "",
+                        "missed_scans_before_restore": missed,
+                        "missed_scans_restored": pre_missed,
+                        "last_processed_scan_restored": "",
+                        "first_seen_scan": entry.get("first_seen_scan") or "",
+                        "observations_kept": pre_obs,
+                    }
+                )
+                continue
             problems: list[str] = []
             if trailing < 1:
                 problems.append("last observation is not a diagnostic miss")
@@ -504,20 +571,10 @@ def _classify_restore(hold: dict, diagnostic_scan_ids: set) -> dict:
                         }
                     )
                 continue
-            expired_not_restored -= 1
-            restore.append(
-                {
-                    "signal_id": sid,
-                    "lifecycle_id": lifecycle,
-                    "tombstone_key": str(key),
-                    "plane": (entry.get("signal") or {}).get("plane") or "",
-                    "missed_scans_before_restore": missed,
-                    "missed_scans_restored": RESTORED_MISSED_SCANS,
-                    "last_processed_scan_restored": "",
-                    "first_seen_scan": entry.get("first_seen_scan") or "",
-                    "observations_kept": pre_obs,
-                }
-            )
+            # No problems here is unreachable: an entry with no
+            # problems satisfies the standard shape, which the check
+            # above already restored. (Kept explicit so a future
+            # shape change cannot silently fall through to a restore.)
         elif status == "HELD":
             held_before += 1
             if str(entry.get("first_seen_scan") or "") in diagnostic_scan_ids:
@@ -664,7 +721,7 @@ def restore_veil(
         restored_from.append(dict(original))
         entry = dict(original)
         entry["status"] = "HELD"
-        entry["missed_scans"] = RESTORED_MISSED_SCANS
+        entry["missed_scans"] = int(item["missed_scans_restored"])
         entry["consecutive_scans"] = 0
         entry["review_due"] = False
         entry["legacy_promotion"] = False
@@ -685,7 +742,7 @@ def restore_veil(
         restored.append(
             {
                 **item,
-                "missed_scans_restored": RESTORED_MISSED_SCANS,
+                "missed_scans_restored": int(item["missed_scans_restored"]),
                 "last_processed_scan_restored": str(fir031_scan_id),
             }
         )
