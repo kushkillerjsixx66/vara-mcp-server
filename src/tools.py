@@ -772,10 +772,30 @@ def vara_veil_restore(arguments: dict) -> dict:
         explicit_signal_ids=list(signal_ids) if signal_ids is not None else None,
     )
     if not result.get("dry_run"):
+        # Persist loudly: a restore that returns success while its
+        # state evaporates is worse than a failure. (Live Dec 25:
+        # the execute returned 171/43 with a decision_id while the
+        # persist wrote back the old state; two read-backs showed
+        # HELD 43 / EXPIRED 583 unchanged.)
         try:
-            durable.persist_state_files()
-        except Exception:
-            pass
+            persist_status = durable.persist_state_files()
+        except Exception as e:
+            raise ValueError(
+                "restore persisted locally but durable persist failed: "
+                f"{type(e).__name__}: {e}"
+            )
+        result["persist"] = persist_status
+        written = ("veil_hold.json", "veil_promotion_decisions.json")
+        bad = {
+            name: outcome
+            for name, outcome in (persist_status.get("files") or {}).items()
+            if name in written and outcome != "ok"
+        }
+        if persist_status.get("reason") or bad:
+            raise ValueError(
+                "restore persisted locally but durable persist incomplete: "
+                f"{persist_status}"
+            )
     return result
 
 

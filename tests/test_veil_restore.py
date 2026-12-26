@@ -482,6 +482,76 @@ def test_restore_execute_with_explicit_signal_ids_restricts_set(tmp_path):
     assert result["purge_count"] == 2
 
 
+def test_restore_execute_reports_persist_status(tmp_path, monkeypatch):
+    """Live Dec 25: the execute returned 171/43 while the persist wrote
+    back the old state. The wrapper now reports the persist status on
+    success, so a caller can see what actually landed."""
+    from src import config, durable, tools
+
+    st = _State(tmp_path, _mixed_entries())
+    monkeypatch.setattr(config, "VEIL_HOLD_PATH", str(st.hold), raising=False)
+    monkeypatch.setattr(config, "VARA_DATA_ROOT", tmp_path, raising=False)
+    monkeypatch.setattr(config, "ensure_writable_data_root", lambda: None, raising=False)
+    monkeypatch.setattr(durable, "hydrate_from_durable", lambda: {}, raising=False)
+    monkeypatch.setattr(durable, "persist_state_files", lambda: {
+        "backend": "github",
+        "files": {"veil_hold.json": "ok", "veil_promotion_decisions.json": "ok"},
+    }, raising=False)
+
+    result = tools.vara_veil_restore({
+        "reviewer": REVIEWER, "reason": REASON,
+        "diagnostic_scan_ids": list(DIAG), "dry_run": False,
+    })
+
+    assert result["restore_count"] == 2
+    assert result["persist"]["files"]["veil_hold.json"] == "ok"
+
+
+def test_restore_execute_raises_when_durable_persist_incomplete(tmp_path, monkeypatch):
+    """The hollow success must not repeat: if the durable persist does
+    not land the files the restore wrote, the execute raises instead
+    of returning 171/43. The local restore still happened (ledger
+    before state); the raise is the loud signal that durable is behind."""
+    from src import config, durable, tools
+
+    st = _State(tmp_path, _mixed_entries())
+    monkeypatch.setattr(config, "VEIL_HOLD_PATH", str(st.hold), raising=False)
+    monkeypatch.setattr(config, "VARA_DATA_ROOT", tmp_path, raising=False)
+    monkeypatch.setattr(config, "ensure_writable_data_root", lambda: None, raising=False)
+    monkeypatch.setattr(durable, "hydrate_from_durable", lambda: {}, raising=False)
+    monkeypatch.setattr(durable, "persist_state_files", lambda: {
+        "backend": "github",
+        "files": {"veil_hold.json": "failed", "veil_promotion_decisions.json": "ok"},
+    }, raising=False)
+
+    with pytest.raises(ValueError, match="durable persist incomplete"):
+        tools.vara_veil_restore({
+            "reviewer": REVIEWER, "reason": REASON,
+            "diagnostic_scan_ids": list(DIAG), "dry_run": False,
+        })
+
+    assert st.hold_dict()["sig:restore-1"]["status"] == "HELD"
+
+
+def test_restore_execute_raises_when_durable_backend_not_configured(tmp_path, monkeypatch):
+    from src import config, durable, tools
+
+    st = _State(tmp_path, _mixed_entries())
+    monkeypatch.setattr(config, "VEIL_HOLD_PATH", str(st.hold), raising=False)
+    monkeypatch.setattr(config, "VARA_DATA_ROOT", tmp_path, raising=False)
+    monkeypatch.setattr(config, "ensure_writable_data_root", lambda: None, raising=False)
+    monkeypatch.setattr(durable, "hydrate_from_durable", lambda: {}, raising=False)
+    monkeypatch.setattr(durable, "persist_state_files", lambda: {
+        "backend": "none", "files": {}, "reason": "durable backend not configured",
+    }, raising=False)
+
+    with pytest.raises(ValueError, match="durable persist incomplete"):
+        tools.vara_veil_restore({
+            "reviewer": REVIEWER, "reason": REASON,
+            "diagnostic_scan_ids": list(DIAG), "dry_run": False,
+        })
+
+
 def test_restore_requires_reviewer_reason_and_diag_ids(tmp_path):
     st = _State(tmp_path, _mixed_entries())
     for over in (
