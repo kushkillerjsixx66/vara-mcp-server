@@ -1,5 +1,22 @@
 [
   {
+    "scan_id": "d388d37c-13c9-42cc-b0cf-8de5b7750ddb",
+    "scan_label": "mcp_20261229_1612",
+    "timestamp": "2026-12-29T16:12:53.695712",
+    "config_hash": "3bbd97282a9198c5",
+    "active_planes": [
+      "tech",
+      "scientific",
+      "adjacent_possible",
+      "economic",
+      "geopolitical"
+    ],
+    "signal_count": 135,
+    "all_signal_count": 275,
+    "null_result": false,
+    "file": "scan_d388d37c.json"
+  },
+  {
     "scan_id": "46ca8d69-aa4a-4120-b1bf-4426e4f90608",
     "scan_label": "fir-032-diag-entities49",
     "timestamp": "2026-12-18T11:21:05.352959",
