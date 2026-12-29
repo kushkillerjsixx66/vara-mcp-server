@@ -1,21 +1,21 @@
 {
   "openai_blog": {
-    "hash": "4bbebf7fed5f21e5d84fee02",
+    "hash": "fd87e45c7242d05e8d9407b4",
     "etag": "",
     "url": "https://openai.com/blog/rss.xml"
   },
   "anthropic_news": {
-    "hash": "98e1872d267fa11efddb3cae",
+    "hash": "a4f6051f4594de411fc7ad7b",
     "etag": "",
     "url": "https://www.anthropic.com/news"
   },
   "deepmind_blog": {
-    "hash": "2b9566391ac4e4ebc33885ac",
-    "etag": "\"QGHLww\"",
+    "hash": "d7bfc8419453067645b0e16c",
+    "etag": "\"E28kgw\"",
     "url": "https://deepmind.google/discover/blog/"
   },
   "meta_ai_blog": {
-    "hash": "16ebc41f6f540553e644d923",
+    "hash": "5f59c05b75583f4e38262ad7",
     "etag": "",
     "url": "https://ai.meta.com/blog/"
   }
