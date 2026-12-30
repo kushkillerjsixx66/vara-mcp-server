@@ -373,6 +373,18 @@ def vara_run_scan(arguments: dict) -> dict:
             ),
             "notices": budget_notices,
         }
+        # Caller identity travels with the scan record (truncated hashes
+        # only, per budget.py's privacy rule: sha256(key)[:12],
+        # sha256(ip)[:16], "unknown" with no IP). The id is computed for
+        # budgeting on every scan and was previously discarded, which is
+        # why a past scan could not be attributed to any caller. The
+        # report dict is both the response and the archived file
+        # (persist_scan_report below), so this stamps both.
+        result["caller"] = {
+            "tier": budget_ctx["tier"],
+            "key_id": budget_ctx["key_id"],
+            "caller_id": budget_ctx["caller_id"],
+        }
     elif not config.SCAN_BUDGET_ENABLED:
         # The gate can be disabled by configuration, but never silently
         # (audit 2026-12-03): every ungated scan result says so.

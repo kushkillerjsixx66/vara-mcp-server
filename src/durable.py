@@ -637,6 +637,9 @@ def persist_scan_report(report: dict, local_path: Optional[Path] = None) -> dict
         "signal_count": len(report.get("signals") or []),
         "all_signal_count": len(report.get("all_signals") or report.get("signals") or []),
         "null_result": report.get("null_result"),
+        "caller_id": (report.get("caller") or {}).get("caller_id"),
+        "caller_tier": (report.get("caller") or {}).get("tier"),
+        "key_id": (report.get("caller") or {}).get("key_id"),
         "file": filename,
     }
     index = [e for e in load_index() if e.get("scan_id") != meta["scan_id"]]
