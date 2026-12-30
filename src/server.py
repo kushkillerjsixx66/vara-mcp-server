@@ -810,8 +810,11 @@ class _NormalizeMcpPath:
 app = FastAPI(
     title="Vara MCP Server",
     description=(
-        "Vara MCP Server — governed weak-signal scanning for AI agents: "
-        "live scans of public sources, per-signal provenance, Field Intel Reports."
+        "Vara scans the outside world across five planes — technology, "
+        "science, the adjacent possible, economics, and geopolitics — and "
+        "returns a structured report of what changed, giving companies and "
+        "buyers an early-warning tool for their arsenal: they see it before "
+        "it reaches them."
     ),
     version="1.0.0",
     lifespan=lifespan,
