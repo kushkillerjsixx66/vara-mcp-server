@@ -1,5 +1,22 @@
 [
   {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "scan_label": "anthropic-claude-social-scientific-720h",
+    "timestamp": "2026-12-31T20:04:28.229244",
+    "config_hash": "c2833e3cab4b3b3d",
+    "active_planes": [
+      "social",
+      "scientific"
+    ],
+    "signal_count": 8,
+    "all_signal_count": 8,
+    "null_result": false,
+    "caller_id": "0454c14b446119ce",
+    "caller_tier": "anonymous",
+    "key_id": null,
+    "file": "scan_2a03a9e1.json"
+  },
+  {
     "scan_id": "d388d37c-13c9-42cc-b0cf-8de5b7750ddb",
     "scan_label": "mcp_20261229_1612",
     "timestamp": "2026-12-29T16:12:53.695712",
