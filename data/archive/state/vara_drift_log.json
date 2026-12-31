@@ -46987,5 +46987,1094 @@
     "z_score": 3.873,
     "spike": true,
     "timestamp": "2026-12-29T16:13:06.975977"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:ad87c3c1c3737f44",
+    "raw_velocity": 0.9998,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215644"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:3a03fe621cd466fd",
+    "raw_velocity": 0.9982,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215543"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:8b473a6a1a89c64f",
+    "raw_velocity": 0.9977,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215550"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:3d22eed8608dabbf",
+    "raw_velocity": 0.9975,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215556"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:1e3fb5db0572bbf5",
+    "raw_velocity": 0.9973,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215561"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:ecc683f58f90e496",
+    "raw_velocity": 0.9971,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215567"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:9fc4909e7b4840b1",
+    "raw_velocity": 0.9971,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215572"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:567431907a633750",
+    "raw_velocity": 0.9967,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215577"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:2f0f7ef2391f0941",
+    "raw_velocity": 0.9966,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215582"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:209aac089a75137b",
+    "raw_velocity": 0.9964,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215588"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:cd0eecb5f8e2e7d4",
+    "raw_velocity": 0.9956,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215593"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:5a7a551fdbfbc15d",
+    "raw_velocity": 0.9949,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215599"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:f44a4fac2ffae37a",
+    "raw_velocity": 0.9949,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215604"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:f524c1eee853f204",
+    "raw_velocity": 0.9947,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215609"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:22b75b2ded0524b5",
+    "raw_velocity": 0.9944,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215614"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:4dd26707c22fb882",
+    "raw_velocity": 0.9934,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215619"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:92937a60171d783e",
+    "raw_velocity": 0.9919,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215624"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:103515519aac18a8",
+    "raw_velocity": 0.9899,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215629"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:d5323a14d88f28d0",
+    "raw_velocity": 0.9895,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215634"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:c9cd069cab1d4829",
+    "raw_velocity": 0.9878,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215639"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:7446da6c1c0594b1",
+    "raw_velocity": 0.9821,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215782"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:e066d2d86660ad71",
+    "raw_velocity": 0.9761,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215654"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:3404104b07201ea3",
+    "raw_velocity": 0.976,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215659"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:23fe85daeb733411",
+    "raw_velocity": 0.9659,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215665"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:e8e3b21218641b95",
+    "raw_velocity": 0.963,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215670"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:8b12de7ebd9f027f",
+    "raw_velocity": 0.9566,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215676"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:52d96ee7282ad2a5",
+    "raw_velocity": 0.945,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215681"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:24eb99edbedd9e75",
+    "raw_velocity": 0.9407,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215686"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:5e3c7a9be04aedf6",
+    "raw_velocity": 0.9407,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215691"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:8dda32a8e3ed6d94",
+    "raw_velocity": 0.9393,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215696"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:833d4f1d84334506",
+    "raw_velocity": 0.9386,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215701"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:49dc92fd4d9823cf",
+    "raw_velocity": 0.9373,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215706"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:2f3338e36c0f7410",
+    "raw_velocity": 0.9338,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215711"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:99032b932dc69f44",
+    "raw_velocity": 0.9303,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215716"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:2944efe71913a526",
+    "raw_velocity": 0.9289,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215721"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:09bd0bd47383e0f9",
+    "raw_velocity": 0.9275,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215726"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:f4a3c6305dd10de0",
+    "raw_velocity": 0.9262,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215731"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:b783b92814b2141d",
+    "raw_velocity": 0.9227,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215736"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:8b0874b28c194665",
+    "raw_velocity": 0.9213,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215740"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:0eea652030d17403",
+    "raw_velocity": 0.9974,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215745"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:d4b6ebaaf8d00d5f",
+    "raw_velocity": 0.9973,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215751"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:354c8063b250841d",
+    "raw_velocity": 0.9938,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215756"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:effdb453da242603",
+    "raw_velocity": 0.9876,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215762"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:d5394e2b42c7a6f3",
+    "raw_velocity": 0.9868,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215767"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:1eb0429858a91ce7",
+    "raw_velocity": 0.9836,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215772"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:8cc5884746990db6",
+    "raw_velocity": 0.9834,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215777"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:afce70eeb92f4e4e",
+    "raw_velocity": 0.9776,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215786"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:ac7fd58bff339edf",
+    "raw_velocity": 0.9768,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215792"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:3e2aaef8e84b748c",
+    "raw_velocity": 0.9768,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215797"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:1c0c61d46a13eac4",
+    "raw_velocity": 0.9764,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215802"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:766cc23ad253984b",
+    "raw_velocity": 0.9764,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215808"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:ff1b7051da4e166a",
+    "raw_velocity": 0.9763,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215813"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:66a63cc1f77d2998",
+    "raw_velocity": 0.9763,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215818"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:1a3f9cf813ec83cd",
+    "raw_velocity": 0.9762,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215823"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:0a08e67e9940091a",
+    "raw_velocity": 0.9738,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215828"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:5675cab847d3ff20",
+    "raw_velocity": 0.9738,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215834"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:91eff08bd363f46a",
+    "raw_velocity": 0.973,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215838"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:51f73ecc454e92c2",
+    "raw_velocity": 0.9667,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215843"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:5986394f3143a5d3",
+    "raw_velocity": 0.9814,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215849"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:71bf30eb6721cf5a",
+    "raw_velocity": 0.9516,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215854"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:82a53643c9c3a2c4",
+    "raw_velocity": 0.9428,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215859"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:78727a58a84178fe",
+    "raw_velocity": 0.9113,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215864"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:a10c7c41c6d01f98",
+    "raw_velocity": 0.8643,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215869"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:6fa7eb099e49abc3",
+    "raw_velocity": 0.8607,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215875"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:94d6927b45e19f3f",
+    "raw_velocity": 0.838,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215901"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:5de0c1119c9d9456",
+    "raw_velocity": 0.8314,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215906"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:777052e43cda4d40",
+    "raw_velocity": 0.8311,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215911"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:ef33718bb6ff9f09",
+    "raw_velocity": 0.8304,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215916"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:e7115a17f2c93c84",
+    "raw_velocity": 0.826,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215922"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:d7d7a8008277da14",
+    "raw_velocity": 0.7996,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215927"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:58dc63598c164e5c",
+    "raw_velocity": 0.7897,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215933"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:4c2ad2d34752a13e",
+    "raw_velocity": 0.7634,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215938"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:59adc6ef72dff2c0",
+    "raw_velocity": 0.7522,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215943"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:6787c5ec1382d484",
+    "raw_velocity": 0.6982,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215948"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:51d40f0abb2723ba",
+    "raw_velocity": 0.6951,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215955"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:7186127ff662828e",
+    "raw_velocity": 0.6825,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215961"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:0a71835c07c7574b",
+    "raw_velocity": 0.6746,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215966"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "social",
+    "source_id": "src:96f1ffd8145f644e",
+    "raw_velocity": 0.6508,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.215971"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:22fd5180e8a84d23",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224079"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:5993b1a9d49d37d9",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224183"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:5b124bb311a197f1",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224266"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:92c7c5c6c9957fb8",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224345"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:c19aaad66a272c6a",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225317"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:e610e07e776bb0de",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224498"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:abd6bf002b49ab43",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225457"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:a93d03484cad3494",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224642"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:d0361f2f52a065e2",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224713"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:37be4d166ef5d63b",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225176"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:71e896eafed40a78",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224885"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:0d837393f321b0f5",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.224959"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:2a78fa5273292f2e",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225738"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:35b29d2cfadfa622",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225105"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:b39680694b04eabf",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225246"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:1f68220e00d8e2df",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225387"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:cf8e6b7f40141b3c",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225528"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:5c5cc2f7a9c5cffa",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225598"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:564d959a189b7bbd",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225668"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:a88b737bb0a97628",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225807"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:0ba687be050a4152",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225877"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:9319f788b8e2ec96",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.225946"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:b6a291d58a4b6375",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226018"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "scientific",
+    "source_id": "src:f4f5847992ab2238",
+    "raw_velocity": 0.8,
+    "z_score": 0.0,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226088"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:501d3fc6debee59a",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226173"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:28bb0292b126f62f",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226245"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:bc58dd098e95bf8a",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226313"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:2ec4ca2ca7c3341c",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226380"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:84390f386d02895d",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226445"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:534c62f747159790",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226511"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:f036486d6b3e0892",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226577"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:49ecd9aec8d2df67",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226642"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:54dc7a987aba7dfd",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226708"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:c9b110bcf19ce979",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226773"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:0b585f8b53c4cabb",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226837"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:c97e6102edd96197",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226900"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:37221d755dd3e682",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.226966"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:13c85a625164f2f2",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.227030"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "src:d1c19ea5d8d9f05c",
+    "raw_velocity": 0.75,
+    "z_score": -0.5164,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.227095"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "diff:openai_blog",
+    "raw_velocity": 0.85,
+    "z_score": 1.9365,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.227159"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "diff:anthropic_news",
+    "raw_velocity": 0.85,
+    "z_score": 1.9365,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.227222"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "diff:deepmind_blog",
+    "raw_velocity": 0.85,
+    "z_score": 1.9365,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.227285"
+  },
+  {
+    "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+    "plane": "tech",
+    "source_id": "diff:meta_ai_blog",
+    "raw_velocity": 0.85,
+    "z_score": 1.9365,
+    "spike": false,
+    "timestamp": "2026-12-31T20:04:41.227349"
   }
 ]
