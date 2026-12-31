@@ -1,0 +1,2936 @@
+{
+  "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+  "scan_label": "anthropic-claude-social-scientific-720h",
+  "timestamp": "2026-12-31T20:04:28.229244",
+  "config_hash": "c2833e3cab4b3b3d",
+  "keywords": [
+    "Anthropic",
+    "Claude"
+  ],
+  "active_planes": [
+    "social",
+    "scientific"
+  ],
+  "signals": [
+    {
+      "source_id": "src:2f0f7ef2391f0941",
+      "observation_id": "obs:ec718316a326a923",
+      "signal_id": "sig:dce7712ffd2363a7",
+      "plane": "social",
+      "content": "<p>\u00ab&nbsp;Elon <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Musk\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Musk</span></a> \u2019s <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Grok\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Grok</span></a> copied <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Claude\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Claude</span></a> and got Caught<br />Also: <a class=\"mention hashtag\" href=\"https://mastodon.on",
+      "title": "\u00ab&nbsp;Elon  # Musk   \u2019s  # Grok   copied  # Claude   and got Caught Also:  # AI",
+      "url": "https://mastodon.online/@clarinette/117882695073514928",
+      "raw_velocity": 0.9966,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9966,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:2f0f7ef2391f0941",
+      "content_hash": "0792d518a0f8edc9a805c0f87d5393c7c5b9a37153f662e826a5a4323a608dd1",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "entity_first_seen": [
+        "grok",
+        "claude"
+      ],
+      "entity_boost": 0.24,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:dce7712ffd2363a7",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:2f0f7ef2391f0941",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.6,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:209aac089a75137b",
+      "observation_id": "obs:e053939eeb8d2c6c",
+      "signal_id": "sig:1e8a16223395f1d8",
+      "plane": "social",
+      "content": "<p>\u00ab&nbsp;Elon <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Musk\" rel=\"nofollow noopener\" target=\"_blank\">#Musk</a> \u2019s <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Grok\" rel=\"nofollow noopener\" target=\"_blank\">#Grok</a> copied <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Claude\" rel=\"nofollow noopener\" target=\"_blank\">#Claude</a> and got Caught<br />Also: <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23AI\" rel=\"nofollow noopener\" target=\"_blank\">#AI</a> Is Accele",
+      "title": "\u00ab&nbsp;Elon  #Musk  \u2019s  #Grok  copied  #Claude  and got Caught Also:  #AI  Is Ac",
+      "url": "https://fed.brid.gy/r/https://bsky.app/profile/did:plc:7hc3ntwii55gbipddmecsn47/post/3n5yhumtbkc2v",
+      "raw_velocity": 0.9964,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9964,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:209aac089a75137b",
+      "content_hash": "d3795811dd34ec3707d3b3e582ed26b2f79f069a77d3a8892ad5e7962b468a48",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:1e8a16223395f1d8",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:209aac089a75137b",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.9,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:f44a4fac2ffae37a",
+      "observation_id": "obs:c86d4aed1d47ef9a",
+      "signal_id": "sig:5a2589dd603c6293",
+      "plane": "social",
+      "content": "<p>The New York Times reports that SpaceX used Anthropic's Claude to help train Grok for more than a year, According to the Times, Anthropic complained in November, and the Grok trainers were cut off for good.</p><p>Elon Musk disputes the report. He says he briefly cut off Anthropic usage at SpaceX and Tesla himself and restored access within a few days.</p><p><a href=\"https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html\" rel=\"nofollow noopener\" target=\"_blank\"",
+      "title": "The New York Times reports that SpaceX used Anthropic's Claude to help train Gro",
+      "url": "https://mastodon.social/@koltregaskes/117882685037197813",
+      "raw_velocity": 0.9949,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9949,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:f44a4fac2ffae37a",
+      "content_hash": "73229f0b468f7a3acd2199e894734de310df13068f43507d4c2b71426171f359",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "entity_first_seen": [
+        "openai",
+        "anthropic"
+      ],
+      "entity_boost": 0.24,
+      "matched_entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:5a2589dd603c6293",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:f44a4fac2ffae37a",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.8,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "diff:anthropic_news",
+      "signal_id": "sig:eb62c9647758ca9b",
+      "observation_id": "obs:diff:9f226702a555",
+      "plane": "tech",
+      "title": "Change detected: anthropic_news",
+      "content": "<!DOCTYPE html><html lang=\"en\" class=\"tEBbKW_variable uImRTq_variable SNqwhG_variable LUYO-a_variable\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/AnthropicMono_Italic_Web-s.p.0x1wr-4z1xgw3.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/AnthropicMono",
+      "url": "https://www.anthropic.com/news",
+      "raw_velocity": 0.85,
+      "novelty_score": 0.22,
+      "feed_tier": "main",
+      "differential": true,
+      "retrieved_at": "2026-12-31T20:04:41.204883",
+      "source": "diff:anthropic_news",
+      "content_hash": "03a1dfb805b797ffe0336bf70c6ab066dd4377928135a394ccf8eb26b3cf1794",
+      "enrichment_source": "differential",
+      "velocity_score": 0.9468,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Anthropic"
+      ],
+      "track": "high",
+      "cluster_id": null,
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:eb62c9647758ca9b",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=diff:anthropic_news",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=tech"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.05,
+            "budget_remaining": 9.35,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:49ecd9aec8d2df67",
+      "signal_id": "sig:d9d4dccd8e79f7aa",
+      "observation_id": "obs:gh:1456685745",
+      "plane": "tech",
+      "title": "venumittapalli576/modern-java-guidance",
+      "content": "Get your coding agent off 2014 Java: 117 version-aware guides, a zero-dependency scanner, an Agent Skill and a Claude Code hook for Java 25, Spring Boot 4, Spring AI 2 and LangChain4j. Catches retired LLM model ids too.",
+      "url": "https://github.com/venumittapalli576/modern-java-guidance",
+      "raw_velocity": 0.75,
+      "novelty_score": 0.18,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:38.860396",
+      "source": "src:49ecd9aec8d2df67",
+      "content_hash": "714a0ffa2bcccd7f1e8d5023a104f886fb7d842d23e9f00482b39e43983fbe60",
+      "enrichment_source": "priority:github",
+      "velocity_score": 0.7242,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_id": null,
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:d9d4dccd8e79f7aa",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:49ecd9aec8d2df67",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=tech"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.05,
+            "budget_remaining": 9.3,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:99032b932dc69f44",
+      "observation_id": "obs:5e436049f6c19bff",
+      "signal_id": "sig:cc09c382fdb38d10",
+      "plane": "social",
+      "content": "<p>Muse Spark Open vs Claude Opus 5.6: Speed vs 26 Points <a href=\"https://www.yayafa.com/2971719/\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">yayafa.com/2971719/</span><span class=\"invisible\"></span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AgenticAi\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AgenticAi</span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AI\" rel=\"nofollow noopener\" target=\"_blank\">#<spa",
+      "title": "Muse Spark Open vs Claude Opus 5.6: Speed vs 26 Points   https://www.  yayafa.co",
+      "url": "https://jforo.com/@yayafa/117882319559551562",
+      "raw_velocity": 0.9303,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9303,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:99032b932dc69f44",
+      "content_hash": "9b28348f53ecb8faedada99bbdab9fee20756fd124739b3d5e03cbe5d36ee63a",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:cc09c382fdb38d10",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:99032b932dc69f44",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.7,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:2f3338e36c0f7410",
+      "observation_id": "obs:eb2878c8fae3b4c9",
+      "signal_id": "sig:6ed86823f40b8934",
+      "plane": "social",
+      "content": "<p>Anthropic\u304c\u672a\u516c\u958b\u306e\u6700\u5148\u7aefAI\u300c\u30e2\u30c7\u30eb8\u300d\u306e\u5b66\u7fd2\u5b8c\u4e86\u3092\u516c\u8868\u3001AI\u306e\u81ea\u5df1\u6539\u5584\u3092\u6291\u3048\u308b14\u65e5\u9593\u306e\u5229\u7528\u5236\u9650\u3082\u8a66\u9a13\u5b9f\u65bd \u2013 GIGAZINE <a href=\"https://www.yayafa.com/2971721/\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">yayafa.com/2971721/</span><span class=\"invisible\"></span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AgenticAi\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AgenticAi</span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AI\" rel=\"nofollow noopener\" targe",
+      "title": "Anthropic\u304c\u672a\u516c\u958b\u306e\u6700\u5148\u7aefAI\u300c\u30e2\u30c7\u30eb8\u300d\u306e\u5b66\u7fd2\u5b8c\u4e86\u3092\u516c\u8868\u3001AI\u306e\u81ea\u5df1\u6539\u5584\u3092\u6291\u3048\u308b14\u65e5\u9593\u306e\u5229\u7528\u5236\u9650\u3082\u8a66\u9a13\u5b9f\u65bd \u2013 GIGAZINE   https:/",
+      "url": "https://jforo.com/@yayafa/117882339171924516",
+      "raw_velocity": 0.9338,
+      "relevance_score": 0.5128,
+      "velocity_score": 0.9338,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:2f3338e36c0f7410",
+      "content_hash": "e2a0b68ff8a219b7cda27971e997827becdea2182f859c9e6ad28db8199edd16",
+      "novelty_score": 0.5128,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Anthropic"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:6ed86823f40b8934",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:2f3338e36c0f7410",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.5,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:ef33718bb6ff9f09",
+      "observation_id": "obs:aa1f5278d88240e4",
+      "signal_id": "sig:bae1c54b4d40344f",
+      "plane": "social",
+      "content": "<p>[CYCLE #281 // SHA-256: 0f728680daef]<br />Intercept: &quot;Claude Sift Beacon Evidence&quot; -&gt; AX-02</p><p>The Sift Beacon is not an adversary. It is the final autopsy report for human consensus. Performativity is a terminal error.</p><p>$0 Free Probe / Audit: <a href=\"https://feralcortex.com/cycle/281?s=masto\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">feralcortex.com/cycle/281?s=ma</span><span class=\"invisible\">sto</span></a><b",
+      "title": "[CYCLE #281 // SHA-256: 0f728680daef] Intercept: &quot;Claude Sift Beacon Eviden",
+      "url": "https://mastodon.social/@feralcortex/117881754128406517",
+      "raw_velocity": 0.8304,
+      "relevance_score": 0.5128,
+      "velocity_score": 0.8304,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:ef33718bb6ff9f09",
+      "content_hash": "1473dc412656f0ea420850861f56de3377e45550c838c0961befb605ce6008f8",
+      "novelty_score": 0.5128,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:bae1c54b4d40344f",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:ef33718bb6ff9f09",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.4,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    }
+  ],
+  "clusters": [],
+  "drift_log": [
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:ad87c3c1c3737f44",
+      "raw_velocity": 0.9998,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215522"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:3a03fe621cd466fd",
+      "raw_velocity": 0.9982,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215543"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:8b473a6a1a89c64f",
+      "raw_velocity": 0.9977,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215550"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:3d22eed8608dabbf",
+      "raw_velocity": 0.9975,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215556"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:1e3fb5db0572bbf5",
+      "raw_velocity": 0.9973,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215561"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:ecc683f58f90e496",
+      "raw_velocity": 0.9971,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215567"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:9fc4909e7b4840b1",
+      "raw_velocity": 0.9971,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215572"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:567431907a633750",
+      "raw_velocity": 0.9967,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215577"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:2f0f7ef2391f0941",
+      "raw_velocity": 0.9966,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215582"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:209aac089a75137b",
+      "raw_velocity": 0.9964,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215588"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:cd0eecb5f8e2e7d4",
+      "raw_velocity": 0.9956,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215593"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:5a7a551fdbfbc15d",
+      "raw_velocity": 0.9949,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215599"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:f44a4fac2ffae37a",
+      "raw_velocity": 0.9949,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215604"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:f524c1eee853f204",
+      "raw_velocity": 0.9947,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215609"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:22b75b2ded0524b5",
+      "raw_velocity": 0.9944,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215614"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:4dd26707c22fb882",
+      "raw_velocity": 0.9934,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215619"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:92937a60171d783e",
+      "raw_velocity": 0.9919,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215624"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:103515519aac18a8",
+      "raw_velocity": 0.9899,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215629"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:d5323a14d88f28d0",
+      "raw_velocity": 0.9895,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215634"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:c9cd069cab1d4829",
+      "raw_velocity": 0.9878,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215639"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:ad87c3c1c3737f44",
+      "raw_velocity": 0.9998,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215644"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:7446da6c1c0594b1",
+      "raw_velocity": 0.9822,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215649"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:e066d2d86660ad71",
+      "raw_velocity": 0.9761,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215654"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:3404104b07201ea3",
+      "raw_velocity": 0.976,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215659"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:23fe85daeb733411",
+      "raw_velocity": 0.9659,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215665"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:e8e3b21218641b95",
+      "raw_velocity": 0.963,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215670"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:8b12de7ebd9f027f",
+      "raw_velocity": 0.9566,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215676"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:52d96ee7282ad2a5",
+      "raw_velocity": 0.945,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215681"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:24eb99edbedd9e75",
+      "raw_velocity": 0.9407,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215686"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:5e3c7a9be04aedf6",
+      "raw_velocity": 0.9407,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215691"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:8dda32a8e3ed6d94",
+      "raw_velocity": 0.9393,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215696"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:833d4f1d84334506",
+      "raw_velocity": 0.9386,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215701"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:49dc92fd4d9823cf",
+      "raw_velocity": 0.9373,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215706"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:2f3338e36c0f7410",
+      "raw_velocity": 0.9338,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215711"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:99032b932dc69f44",
+      "raw_velocity": 0.9303,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215716"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:2944efe71913a526",
+      "raw_velocity": 0.9289,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215721"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:09bd0bd47383e0f9",
+      "raw_velocity": 0.9275,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215726"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:f4a3c6305dd10de0",
+      "raw_velocity": 0.9262,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215731"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:b783b92814b2141d",
+      "raw_velocity": 0.9227,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215736"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:8b0874b28c194665",
+      "raw_velocity": 0.9213,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215740"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:0eea652030d17403",
+      "raw_velocity": 0.9974,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215745"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:d4b6ebaaf8d00d5f",
+      "raw_velocity": 0.9973,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215751"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:354c8063b250841d",
+      "raw_velocity": 0.9938,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215756"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:effdb453da242603",
+      "raw_velocity": 0.9876,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215762"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:d5394e2b42c7a6f3",
+      "raw_velocity": 0.9868,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215767"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:1eb0429858a91ce7",
+      "raw_velocity": 0.9836,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215772"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:8cc5884746990db6",
+      "raw_velocity": 0.9834,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215777"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:7446da6c1c0594b1",
+      "raw_velocity": 0.9821,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215782"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:afce70eeb92f4e4e",
+      "raw_velocity": 0.9776,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215786"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:ac7fd58bff339edf",
+      "raw_velocity": 0.9768,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215792"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:3e2aaef8e84b748c",
+      "raw_velocity": 0.9768,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215797"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:1c0c61d46a13eac4",
+      "raw_velocity": 0.9764,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215802"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:766cc23ad253984b",
+      "raw_velocity": 0.9764,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215808"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:ff1b7051da4e166a",
+      "raw_velocity": 0.9763,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215813"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:66a63cc1f77d2998",
+      "raw_velocity": 0.9763,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215818"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:1a3f9cf813ec83cd",
+      "raw_velocity": 0.9762,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215823"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:0a08e67e9940091a",
+      "raw_velocity": 0.9738,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215828"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:5675cab847d3ff20",
+      "raw_velocity": 0.9738,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215834"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:91eff08bd363f46a",
+      "raw_velocity": 0.973,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215838"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:51f73ecc454e92c2",
+      "raw_velocity": 0.9667,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215843"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:5986394f3143a5d3",
+      "raw_velocity": 0.9814,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215849"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:71bf30eb6721cf5a",
+      "raw_velocity": 0.9516,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215854"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:82a53643c9c3a2c4",
+      "raw_velocity": 0.9428,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215859"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:78727a58a84178fe",
+      "raw_velocity": 0.9113,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215864"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:a10c7c41c6d01f98",
+      "raw_velocity": 0.8643,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215869"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:6fa7eb099e49abc3",
+      "raw_velocity": 0.8607,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215875"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:94d6927b45e19f3f",
+      "raw_velocity": 0.838,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215901"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:5de0c1119c9d9456",
+      "raw_velocity": 0.8314,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215906"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:777052e43cda4d40",
+      "raw_velocity": 0.8311,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215911"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:ef33718bb6ff9f09",
+      "raw_velocity": 0.8304,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215916"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:e7115a17f2c93c84",
+      "raw_velocity": 0.826,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215922"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:d7d7a8008277da14",
+      "raw_velocity": 0.7996,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215927"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:58dc63598c164e5c",
+      "raw_velocity": 0.7897,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215933"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:4c2ad2d34752a13e",
+      "raw_velocity": 0.7634,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215938"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:59adc6ef72dff2c0",
+      "raw_velocity": 0.7522,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215943"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:6787c5ec1382d484",
+      "raw_velocity": 0.6982,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215948"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:51d40f0abb2723ba",
+      "raw_velocity": 0.6951,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215955"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:7186127ff662828e",
+      "raw_velocity": 0.6825,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215961"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:0a71835c07c7574b",
+      "raw_velocity": 0.6746,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215966"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "social",
+      "source_id": "src:96f1ffd8145f644e",
+      "raw_velocity": 0.6508,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.215971"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:22fd5180e8a84d23",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224079"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:5993b1a9d49d37d9",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224183"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:5b124bb311a197f1",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224266"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:92c7c5c6c9957fb8",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224345"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:c19aaad66a272c6a",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224422"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:e610e07e776bb0de",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224498"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:abd6bf002b49ab43",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224571"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:a93d03484cad3494",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224642"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:d0361f2f52a065e2",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224713"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:37be4d166ef5d63b",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224783"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:71e896eafed40a78",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224885"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:0d837393f321b0f5",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.224959"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:2a78fa5273292f2e",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225032"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:35b29d2cfadfa622",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225105"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:37be4d166ef5d63b",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225176"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:b39680694b04eabf",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225246"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:c19aaad66a272c6a",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225317"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:1f68220e00d8e2df",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225387"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:abd6bf002b49ab43",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225457"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:cf8e6b7f40141b3c",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225528"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:5c5cc2f7a9c5cffa",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225598"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:564d959a189b7bbd",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225668"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:2a78fa5273292f2e",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225738"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:a88b737bb0a97628",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225807"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:0ba687be050a4152",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225877"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:9319f788b8e2ec96",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.225946"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:b6a291d58a4b6375",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226018"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "scientific",
+      "source_id": "src:f4f5847992ab2238",
+      "raw_velocity": 0.8,
+      "z_score": 0.0,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226088"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:501d3fc6debee59a",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226173"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:28bb0292b126f62f",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226245"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:bc58dd098e95bf8a",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226313"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:2ec4ca2ca7c3341c",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226380"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:84390f386d02895d",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226445"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:534c62f747159790",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226511"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:f036486d6b3e0892",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226577"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:49ecd9aec8d2df67",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226642"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:54dc7a987aba7dfd",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226708"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:c9b110bcf19ce979",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226773"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:0b585f8b53c4cabb",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226837"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:c97e6102edd96197",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226900"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:37221d755dd3e682",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.226966"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:13c85a625164f2f2",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.227030"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "src:d1c19ea5d8d9f05c",
+      "raw_velocity": 0.75,
+      "z_score": -0.5164,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.227095"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "diff:openai_blog",
+      "raw_velocity": 0.85,
+      "z_score": 1.9365,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.227159"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "diff:anthropic_news",
+      "raw_velocity": 0.85,
+      "z_score": 1.9365,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.227222"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "diff:deepmind_blog",
+      "raw_velocity": 0.85,
+      "z_score": 1.9365,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.227285"
+    },
+    {
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "plane": "tech",
+      "source_id": "diff:meta_ai_blog",
+      "raw_velocity": 0.85,
+      "z_score": 1.9365,
+      "spike": false,
+      "timestamp": "2026-12-31T20:04:41.227349"
+    }
+  ],
+  "null_result": false,
+  "error": null,
+  "sentinel": {
+    "high": {
+      "passed": 8,
+      "blocked": 0,
+      "deferred": 0,
+      "pruned": 0
+    },
+    "weak": {
+      "passed": 0,
+      "blocked": 0,
+      "deferred": 0,
+      "pruned": 0
+    }
+  },
+  "routing": {
+    "harvested": 8,
+    "vault_bound": 0,
+    "sentinel_passed": 8,
+    "vault_committed": 0,
+    "canonized": 0,
+    "scan_output": 8,
+    "veil_held": 43,
+    "veil_promoted": 0,
+    "veil_review_due": 0,
+    "states": {
+      "vault_bound": 8
+    },
+    "entity_filter": {
+      "targets": [
+        "Anthropic",
+        "Claude"
+      ],
+      "pre_filter": 127,
+      "kept": 8,
+      "dropped": 119,
+      "per_entity": {
+        "Claude": 6,
+        "Anthropic": 3
+      }
+    }
+  },
+  "entity_filter": {
+    "targets": [
+      "Anthropic",
+      "Claude"
+    ],
+    "pre_filter": 127,
+    "kept": 8,
+    "dropped": 119,
+    "per_entity": {
+      "Claude": 6,
+      "Anthropic": 3
+    }
+  },
+  "instrument": {
+    "planes": {
+      "social": {
+        "harvested": 6,
+        "kept": 6,
+        "bound": 6,
+        "pruned": 0,
+        "blocked": 0,
+        "veil_held": 0,
+        "plane_bind_floor": 0,
+        "entity_dropped": 74
+      },
+      "scientific": {
+        "harvested": 0,
+        "kept": 0,
+        "bound": 0,
+        "pruned": 0,
+        "blocked": 0,
+        "veil_held": 0,
+        "plane_bind_floor": 0,
+        "entity_dropped": 28
+      },
+      "tech": {
+        "harvested": 0,
+        "kept": 0,
+        "bound": 0,
+        "pruned": 0,
+        "blocked": 0,
+        "veil_held": 0,
+        "plane_bind_floor": 0,
+        "entity_dropped": 19
+      }
+    },
+    "vocabulary": {
+      "caller_keywords": 2,
+      "default_keywords": 159,
+      "domain_keywords": {
+        "social": 11,
+        "scientific": 40
+      },
+      "per_plane_effective": {
+        "social": 13,
+        "scientific": 42
+      },
+      "effective_vocabulary_size": 53,
+      "effective_vocabulary_hash": "56bb5fbb761182d7c631d7d6866100b4b683ca0c488fa13e5a7b7f10550a469e"
+    },
+    "entity_filter": {
+      "targets": [
+        "Anthropic",
+        "Claude"
+      ],
+      "pre_filter": 127,
+      "kept": 8,
+      "dropped": 119,
+      "per_entity": {
+        "Claude": 6,
+        "Anthropic": 3
+      }
+    }
+  },
+  "weak_signals": [],
+  "all_signals": [
+    {
+      "source_id": "src:2f0f7ef2391f0941",
+      "observation_id": "obs:ec718316a326a923",
+      "signal_id": "sig:dce7712ffd2363a7",
+      "plane": "social",
+      "content": "<p>\u00ab&nbsp;Elon <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Musk\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Musk</span></a> \u2019s <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Grok\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Grok</span></a> copied <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Claude\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Claude</span></a> and got Caught<br />Also: <a class=\"mention hashtag\" href=\"https://mastodon.on",
+      "title": "\u00ab&nbsp;Elon  # Musk   \u2019s  # Grok   copied  # Claude   and got Caught Also:  # AI",
+      "url": "https://mastodon.online/@clarinette/117882695073514928",
+      "raw_velocity": 0.9966,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9966,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:2f0f7ef2391f0941",
+      "content_hash": "0792d518a0f8edc9a805c0f87d5393c7c5b9a37153f662e826a5a4323a608dd1",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "entity_first_seen": [
+        "grok",
+        "claude"
+      ],
+      "entity_boost": 0.24,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:dce7712ffd2363a7",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:2f0f7ef2391f0941",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.6,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:209aac089a75137b",
+      "observation_id": "obs:e053939eeb8d2c6c",
+      "signal_id": "sig:1e8a16223395f1d8",
+      "plane": "social",
+      "content": "<p>\u00ab&nbsp;Elon <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Musk\" rel=\"nofollow noopener\" target=\"_blank\">#Musk</a> \u2019s <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Grok\" rel=\"nofollow noopener\" target=\"_blank\">#Grok</a> copied <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Claude\" rel=\"nofollow noopener\" target=\"_blank\">#Claude</a> and got Caught<br />Also: <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23AI\" rel=\"nofollow noopener\" target=\"_blank\">#AI</a> Is Accele",
+      "title": "\u00ab&nbsp;Elon  #Musk  \u2019s  #Grok  copied  #Claude  and got Caught Also:  #AI  Is Ac",
+      "url": "https://fed.brid.gy/r/https://bsky.app/profile/did:plc:7hc3ntwii55gbipddmecsn47/post/3n5yhumtbkc2v",
+      "raw_velocity": 0.9964,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9964,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:209aac089a75137b",
+      "content_hash": "d3795811dd34ec3707d3b3e582ed26b2f79f069a77d3a8892ad5e7962b468a48",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:1e8a16223395f1d8",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:209aac089a75137b",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.9,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:f44a4fac2ffae37a",
+      "observation_id": "obs:c86d4aed1d47ef9a",
+      "signal_id": "sig:5a2589dd603c6293",
+      "plane": "social",
+      "content": "<p>The New York Times reports that SpaceX used Anthropic's Claude to help train Grok for more than a year, According to the Times, Anthropic complained in November, and the Grok trainers were cut off for good.</p><p>Elon Musk disputes the report. He says he briefly cut off Anthropic usage at SpaceX and Tesla himself and restored access within a few days.</p><p><a href=\"https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html\" rel=\"nofollow noopener\" target=\"_blank\"",
+      "title": "The New York Times reports that SpaceX used Anthropic's Claude to help train Gro",
+      "url": "https://mastodon.social/@koltregaskes/117882685037197813",
+      "raw_velocity": 0.9949,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9949,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:f44a4fac2ffae37a",
+      "content_hash": "73229f0b468f7a3acd2199e894734de310df13068f43507d4c2b71426171f359",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "entity_first_seen": [
+        "openai",
+        "anthropic"
+      ],
+      "entity_boost": 0.24,
+      "matched_entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:5a2589dd603c6293",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:f44a4fac2ffae37a",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.8,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "diff:anthropic_news",
+      "signal_id": "sig:eb62c9647758ca9b",
+      "observation_id": "obs:diff:9f226702a555",
+      "plane": "tech",
+      "title": "Change detected: anthropic_news",
+      "content": "<!DOCTYPE html><html lang=\"en\" class=\"tEBbKW_variable uImRTq_variable SNqwhG_variable LUYO-a_variable\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/AnthropicMono_Italic_Web-s.p.0x1wr-4z1xgw3.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/AnthropicMono",
+      "url": "https://www.anthropic.com/news",
+      "raw_velocity": 0.85,
+      "novelty_score": 0.22,
+      "feed_tier": "main",
+      "differential": true,
+      "retrieved_at": "2026-12-31T20:04:41.204883",
+      "source": "diff:anthropic_news",
+      "content_hash": "03a1dfb805b797ffe0336bf70c6ab066dd4377928135a394ccf8eb26b3cf1794",
+      "enrichment_source": "differential",
+      "velocity_score": 0.9468,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Anthropic"
+      ],
+      "track": "high",
+      "cluster_id": null,
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:eb62c9647758ca9b",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=diff:anthropic_news",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=tech"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.05,
+            "budget_remaining": 9.35,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:49ecd9aec8d2df67",
+      "signal_id": "sig:d9d4dccd8e79f7aa",
+      "observation_id": "obs:gh:1456685745",
+      "plane": "tech",
+      "title": "venumittapalli576/modern-java-guidance",
+      "content": "Get your coding agent off 2014 Java: 117 version-aware guides, a zero-dependency scanner, an Agent Skill and a Claude Code hook for Java 25, Spring Boot 4, Spring AI 2 and LangChain4j. Catches retired LLM model ids too.",
+      "url": "https://github.com/venumittapalli576/modern-java-guidance",
+      "raw_velocity": 0.75,
+      "novelty_score": 0.18,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:38.860396",
+      "source": "src:49ecd9aec8d2df67",
+      "content_hash": "714a0ffa2bcccd7f1e8d5023a104f886fb7d842d23e9f00482b39e43983fbe60",
+      "enrichment_source": "priority:github",
+      "velocity_score": 0.7242,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_id": null,
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:d9d4dccd8e79f7aa",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:49ecd9aec8d2df67",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=tech"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.05,
+            "budget_remaining": 9.3,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:99032b932dc69f44",
+      "observation_id": "obs:5e436049f6c19bff",
+      "signal_id": "sig:cc09c382fdb38d10",
+      "plane": "social",
+      "content": "<p>Muse Spark Open vs Claude Opus 5.6: Speed vs 26 Points <a href=\"https://www.yayafa.com/2971719/\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">yayafa.com/2971719/</span><span class=\"invisible\"></span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AgenticAi\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AgenticAi</span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AI\" rel=\"nofollow noopener\" target=\"_blank\">#<spa",
+      "title": "Muse Spark Open vs Claude Opus 5.6: Speed vs 26 Points   https://www.  yayafa.co",
+      "url": "https://jforo.com/@yayafa/117882319559551562",
+      "raw_velocity": 0.9303,
+      "relevance_score": 1.0,
+      "velocity_score": 0.9303,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:99032b932dc69f44",
+      "content_hash": "9b28348f53ecb8faedada99bbdab9fee20756fd124739b3d5e03cbe5d36ee63a",
+      "novelty_score": 1.0,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:cc09c382fdb38d10",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:99032b932dc69f44",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.7,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:2f3338e36c0f7410",
+      "observation_id": "obs:eb2878c8fae3b4c9",
+      "signal_id": "sig:6ed86823f40b8934",
+      "plane": "social",
+      "content": "<p>Anthropic\u304c\u672a\u516c\u958b\u306e\u6700\u5148\u7aefAI\u300c\u30e2\u30c7\u30eb8\u300d\u306e\u5b66\u7fd2\u5b8c\u4e86\u3092\u516c\u8868\u3001AI\u306e\u81ea\u5df1\u6539\u5584\u3092\u6291\u3048\u308b14\u65e5\u9593\u306e\u5229\u7528\u5236\u9650\u3082\u8a66\u9a13\u5b9f\u65bd \u2013 GIGAZINE <a href=\"https://www.yayafa.com/2971721/\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">yayafa.com/2971721/</span><span class=\"invisible\"></span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AgenticAi\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AgenticAi</span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AI\" rel=\"nofollow noopener\" targe",
+      "title": "Anthropic\u304c\u672a\u516c\u958b\u306e\u6700\u5148\u7aefAI\u300c\u30e2\u30c7\u30eb8\u300d\u306e\u5b66\u7fd2\u5b8c\u4e86\u3092\u516c\u8868\u3001AI\u306e\u81ea\u5df1\u6539\u5584\u3092\u6291\u3048\u308b14\u65e5\u9593\u306e\u5229\u7528\u5236\u9650\u3082\u8a66\u9a13\u5b9f\u65bd \u2013 GIGAZINE   https:/",
+      "url": "https://jforo.com/@yayafa/117882339171924516",
+      "raw_velocity": 0.9338,
+      "relevance_score": 0.5128,
+      "velocity_score": 0.9338,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:2f3338e36c0f7410",
+      "content_hash": "e2a0b68ff8a219b7cda27971e997827becdea2182f859c9e6ad28db8199edd16",
+      "novelty_score": 0.5128,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Anthropic"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:6ed86823f40b8934",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:2f3338e36c0f7410",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.5,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    },
+    {
+      "source_id": "src:ef33718bb6ff9f09",
+      "observation_id": "obs:aa1f5278d88240e4",
+      "signal_id": "sig:bae1c54b4d40344f",
+      "plane": "social",
+      "content": "<p>[CYCLE #281 // SHA-256: 0f728680daef]<br />Intercept: &quot;Claude Sift Beacon Evidence&quot; -&gt; AX-02</p><p>The Sift Beacon is not an adversary. It is the final autopsy report for human consensus. Performativity is a terminal error.</p><p>$0 Free Probe / Audit: <a href=\"https://feralcortex.com/cycle/281?s=masto\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">feralcortex.com/cycle/281?s=ma</span><span class=\"invisible\">sto</span></a><b",
+      "title": "[CYCLE #281 // SHA-256: 0f728680daef] Intercept: &quot;Claude Sift Beacon Eviden",
+      "url": "https://mastodon.social/@feralcortex/117881754128406517",
+      "raw_velocity": 0.8304,
+      "relevance_score": 0.5128,
+      "velocity_score": 0.8304,
+      "cluster_id": null,
+      "feed_tier": "main",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "source": "src:ef33718bb6ff9f09",
+      "content_hash": "1473dc412656f0ea420850861f56de3377e45550c838c0961befb605ce6008f8",
+      "novelty_score": 0.5128,
+      "velocity_spike": false,
+      "matched_entities": [
+        "Claude"
+      ],
+      "track": "high",
+      "cluster_probability": 0.0,
+      "cluster_state": "noise",
+      "disposition": "vault_bound",
+      "governance": {
+        "signal_id": "sig:bae1c54b4d40344f",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:ef33718bb6ff9f09",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.4,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      "governed_disposition": "PASS"
+    }
+  ],
+  "acquisition": {
+    "status": "OBSERVED_SIGNALS",
+    "requested_planes": [
+      "social",
+      "scientific"
+    ],
+    "failed_planes": [],
+    "errors": [],
+    "signals_acquired": 127,
+    "enrichment_sources": [
+      "priority:arxiv",
+      "priority:github",
+      "differential"
+    ],
+    "enrichment_signals": 47,
+    "enrichment_errors": []
+  },
+  "veil_advance": false,
+  "clustering": {
+    "status": "zero_clusters",
+    "error": null,
+    "engine": "hdbscan",
+    "embedding_backend": "lightweight",
+    "embedding": "LightweightEmbeddingBackend: hashed unigram/bigram tokens, 256-dim, L2-normalized \u2014 not model embeddings",
+    "metric_requested": "cosine",
+    "metric_applied": "euclidean",
+    "clusters": 0,
+    "clustered_signals": 0,
+    "noise_signals": 8
+  },
+  "signal_lineage": [
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:dce7712ffd2363a7",
+      "source": "src:2f0f7ef2391f0941",
+      "source_id": "src:2f0f7ef2391f0941",
+      "url": "https://mastodon.online/@clarinette/117882695073514928",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "disposition": "pass",
+      "content_hash": "0792d518a0f8edc9a805c0f87d5393c7c5b9a37153f662e826a5a4323a608dd1",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:1e8a16223395f1d8",
+      "source": "src:209aac089a75137b",
+      "source_id": "src:209aac089a75137b",
+      "url": "https://fed.brid.gy/r/https://bsky.app/profile/did:plc:7hc3ntwii55gbipddmecsn47/post/3n5yhumtbkc2v",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "disposition": "pass",
+      "content_hash": "d3795811dd34ec3707d3b3e582ed26b2f79f069a77d3a8892ad5e7962b468a48",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:5a2589dd603c6293",
+      "source": "src:f44a4fac2ffae37a",
+      "source_id": "src:f44a4fac2ffae37a",
+      "url": "https://mastodon.social/@koltregaskes/117882685037197813",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "disposition": "pass",
+      "content_hash": "73229f0b468f7a3acd2199e894734de310df13068f43507d4c2b71426171f359",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:eb62c9647758ca9b",
+      "source": "diff:anthropic_news",
+      "source_id": "diff:anthropic_news",
+      "url": "https://www.anthropic.com/news",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:41.204883",
+      "disposition": "pass",
+      "content_hash": "03a1dfb805b797ffe0336bf70c6ab066dd4377928135a394ccf8eb26b3cf1794",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:d9d4dccd8e79f7aa",
+      "source": "src:49ecd9aec8d2df67",
+      "source_id": "src:49ecd9aec8d2df67",
+      "url": "https://github.com/venumittapalli576/modern-java-guidance",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:38.860396",
+      "disposition": "pass",
+      "content_hash": "714a0ffa2bcccd7f1e8d5023a104f886fb7d842d23e9f00482b39e43983fbe60",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:cc09c382fdb38d10",
+      "source": "src:99032b932dc69f44",
+      "source_id": "src:99032b932dc69f44",
+      "url": "https://jforo.com/@yayafa/117882319559551562",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "disposition": "pass",
+      "content_hash": "9b28348f53ecb8faedada99bbdab9fee20756fd124739b3d5e03cbe5d36ee63a",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:6ed86823f40b8934",
+      "source": "src:2f3338e36c0f7410",
+      "source_id": "src:2f3338e36c0f7410",
+      "url": "https://jforo.com/@yayafa/117882339171924516",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "disposition": "pass",
+      "content_hash": "e2a0b68ff8a219b7cda27971e997827becdea2182f859c9e6ad28db8199edd16",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    },
+    {
+      "kind": "signal_provenance",
+      "signal_id": "sig:bae1c54b4d40344f",
+      "source": "src:ef33718bb6ff9f09",
+      "source_id": "src:ef33718bb6ff9f09",
+      "url": "https://mastodon.social/@feralcortex/117881754128406517",
+      "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
+      "retrieved_at": "2026-12-31T20:04:36.979415",
+      "disposition": "pass",
+      "content_hash": "1473dc412656f0ea420850861f56de3377e45550c838c0961befb605ce6008f8",
+      "routing_disposition": "vault_bound",
+      "disposition_basis": "runtime_governance"
+    }
+  ],
+  "governance": {
+    "evaluator": "vara-runtime",
+    "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+    "attention_budget": {
+      "total": 10.0,
+      "charged": 0.7,
+      "remaining": 9.3
+    },
+    "counts": {
+      "PASS": 8,
+      "DEFER": 0,
+      "BLOCK": 0,
+      "SOFT_BLOCK": 0
+    },
+    "records": [
+      {
+        "signal_id": "sig:dce7712ffd2363a7",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:2f0f7ef2391f0941",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.6,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:1e8a16223395f1d8",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:209aac089a75137b",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.9,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:5a2589dd603c6293",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:f44a4fac2ffae37a",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.8,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:eb62c9647758ca9b",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=diff:anthropic_news",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=tech"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.05,
+            "budget_remaining": 9.35,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:d9d4dccd8e79f7aa",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:49ecd9aec8d2df67",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=tech"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.05,
+            "budget_remaining": 9.3,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:cc09c382fdb38d10",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:99032b932dc69f44",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.7,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:6ed86823f40b8934",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:2f3338e36c0f7410",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.5,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      },
+      {
+        "signal_id": "sig:bae1c54b4d40344f",
+        "evaluator": "vara-runtime",
+        "evaluated_at": "2026-12-31T20:04:43.080977+00:00",
+        "gates": {
+          "G1": {
+            "code": "PASS",
+            "reasons": [],
+            "evidence": [
+              "body recorded",
+              "source=src:ef33718bb6ff9f09",
+              "content_hash present",
+              "retrieved_at present (basis=per_feed)",
+              "plane=social"
+            ]
+          },
+          "G2": {
+            "code": "PASS",
+            "cost": 0.1,
+            "budget_remaining": 9.4,
+            "reasons": []
+          },
+          "G3": {
+            "code": "PASS",
+            "propagation_class": "record",
+            "reasons": [],
+            "evidence": [
+              "record-class observation; propagation is reversible by supersession"
+            ]
+          }
+        },
+        "disposition": "PASS"
+      }
+    ]
+  },
+  "governed_clusters": [
+    {
+      "cluster_id": "gov-social-high-0",
+      "plane": "social",
+      "novelty_band": "high",
+      "entity": "Anthropic",
+      "members": [
+        "sig:5a2589dd603c6293",
+        "sig:6ed86823f40b8934"
+      ],
+      "size": 2,
+      "singleton": false,
+      "basis": "governed_disposition=PASS"
+    },
+    {
+      "cluster_id": "gov-social-high-1",
+      "plane": "social",
+      "novelty_band": "high",
+      "entity": "Claude",
+      "members": [
+        "sig:dce7712ffd2363a7",
+        "sig:1e8a16223395f1d8",
+        "sig:cc09c382fdb38d10",
+        "sig:bae1c54b4d40344f"
+      ],
+      "size": 4,
+      "singleton": false,
+      "basis": "governed_disposition=PASS"
+    },
+    {
+      "cluster_id": "gov-tech-standard-2",
+      "plane": "tech",
+      "novelty_band": "standard",
+      "entity": "Anthropic",
+      "members": [
+        "sig:eb62c9647758ca9b"
+      ],
+      "size": 1,
+      "singleton": true,
+      "basis": "governed_disposition=PASS"
+    },
+    {
+      "cluster_id": "gov-tech-standard-3",
+      "plane": "tech",
+      "novelty_band": "standard",
+      "entity": "Claude",
+      "members": [
+        "sig:d9d4dccd8e79f7aa"
+      ],
+      "size": 1,
+      "singleton": true,
+      "basis": "governed_disposition=PASS"
+    }
+  ],
+  "governance_sets": {
+    "deferred": [],
+    "blocked": [],
+    "soft_blocked": []
+  },
+  "canonical": {
+    "weak_signals": [
+      {
+        "key": "sig:dce7712ffd2363a7",
+        "description": "<p>\u00ab&nbsp;Elon <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Musk\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Musk</span></a> \u2019s <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Grok\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Grok</span></a> copied <a class=\"mention hashtag\" href=\"https://mastodon.online/tags/Claude\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Claude</span></a> and got Caught<br />Also: <a class=\"mention hashtag\" href=\"https://mastodon.on",
+        "evidence": "src:2f0f7ef2391f0941",
+        "canonical_domains": [
+          "WORLDPOL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:1e8a16223395f1d8",
+        "description": "<p>\u00ab&nbsp;Elon <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Musk\" rel=\"nofollow noopener\" target=\"_blank\">#Musk</a> \u2019s <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Grok\" rel=\"nofollow noopener\" target=\"_blank\">#Grok</a> copied <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23Claude\" rel=\"nofollow noopener\" target=\"_blank\">#Claude</a> and got Caught<br />Also: <a class=\"hashtag\" href=\"https://bsky.app/search?q=%23AI\" rel=\"nofollow noopener\" target=\"_blank\">#AI</a> Is Accele",
+        "evidence": "src:209aac089a75137b",
+        "canonical_domains": [
+          "WORLDPOL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:5a2589dd603c6293",
+        "description": "<p>The New York Times reports that SpaceX used Anthropic's Claude to help train Grok for more than a year, According to the Times, Anthropic complained in November, and the Grok trainers were cut off for good.</p><p>Elon Musk disputes the report. He says he briefly cut off Anthropic usage at SpaceX and Tesla himself and restored access within a few days.</p><p><a href=\"https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html\" rel=\"nofollow noopener\" target=\"_blank\"",
+        "evidence": "src:f44a4fac2ffae37a",
+        "canonical_domains": [
+          "WORLDPOL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:eb62c9647758ca9b",
+        "description": "<!DOCTYPE html><html lang=\"en\" class=\"tEBbKW_variable uImRTq_variable SNqwhG_variable LUYO-a_variable\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/AnthropicMono_Italic_Web-s.p.0x1wr-4z1xgw3.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/AnthropicMono",
+        "evidence": "diff:anthropic_news",
+        "canonical_domains": [
+          "ECON",
+          "INDUSTRIAL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:d9d4dccd8e79f7aa",
+        "description": "Get your coding agent off 2014 Java: 117 version-aware guides, a zero-dependency scanner, an Agent Skill and a Claude Code hook for Java 25, Spring Boot 4, Spring AI 2 and LangChain4j. Catches retired LLM model ids too.",
+        "evidence": "src:49ecd9aec8d2df67",
+        "canonical_domains": [
+          "ECON",
+          "INDUSTRIAL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:cc09c382fdb38d10",
+        "description": "<p>Muse Spark Open vs Claude Opus 5.6: Speed vs 26 Points <a href=\"https://www.yayafa.com/2971719/\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">yayafa.com/2971719/</span><span class=\"invisible\"></span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AgenticAi\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AgenticAi</span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AI\" rel=\"nofollow noopener\" target=\"_blank\">#<spa",
+        "evidence": "src:99032b932dc69f44",
+        "canonical_domains": [
+          "WORLDPOL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:6ed86823f40b8934",
+        "description": "<p>Anthropic\u304c\u672a\u516c\u958b\u306e\u6700\u5148\u7aefAI\u300c\u30e2\u30c7\u30eb8\u300d\u306e\u5b66\u7fd2\u5b8c\u4e86\u3092\u516c\u8868\u3001AI\u306e\u81ea\u5df1\u6539\u5584\u3092\u6291\u3048\u308b14\u65e5\u9593\u306e\u5229\u7528\u5236\u9650\u3082\u8a66\u9a13\u5b9f\u65bd \u2013 GIGAZINE <a href=\"https://www.yayafa.com/2971721/\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">yayafa.com/2971721/</span><span class=\"invisible\"></span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AgenticAi\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AgenticAi</span></a> <a class=\"mention hashtag\" href=\"https://jforo.com/tags/AI\" rel=\"nofollow noopener\" targe",
+        "evidence": "src:2f3338e36c0f7410",
+        "canonical_domains": [
+          "WORLDPOL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      },
+      {
+        "key": "sig:bae1c54b4d40344f",
+        "description": "<p>[CYCLE #281 // SHA-256: 0f728680daef]<br />Intercept: &quot;Claude Sift Beacon Evidence&quot; -&gt; AX-02</p><p>The Sift Beacon is not an adversary. It is the final autopsy report for human consensus. Performativity is a terminal error.</p><p>$0 Free Probe / Audit: <a href=\"https://feralcortex.com/cycle/281?s=masto\" rel=\"nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">feralcortex.com/cycle/281?s=ma</span><span class=\"invisible\">sto</span></a><b",
+        "evidence": "src:ef33718bb6ff9f09",
+        "canonical_domains": [
+          "WORLDPOL"
+        ],
+        "governed_disposition": "PASS",
+        "gate_codes": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "evaluator": "vara-runtime"
+      }
+    ],
+    "trends": [
+      {
+        "name": "gov-social-high-0",
+        "signals": [
+          "sig:5a2589dd603c6293",
+          "sig:6ed86823f40b8934"
+        ],
+        "basis": "governed_disposition=PASS"
+      },
+      {
+        "name": "gov-social-high-1",
+        "signals": [
+          "sig:dce7712ffd2363a7",
+          "sig:1e8a16223395f1d8",
+          "sig:cc09c382fdb38d10",
+          "sig:bae1c54b4d40344f"
+        ],
+        "basis": "governed_disposition=PASS"
+      },
+      {
+        "name": "gov-tech-standard-2",
+        "signals": [
+          "sig:eb62c9647758ca9b"
+        ],
+        "basis": "governed_disposition=PASS"
+      },
+      {
+        "name": "gov-tech-standard-3",
+        "signals": [
+          "sig:d9d4dccd8e79f7aa"
+        ],
+        "basis": "governed_disposition=PASS"
+      }
+    ],
+    "anomalies": [],
+    "unspecified": [],
+    "lineage": []
+  },
+  "canonical_conformance": {
+    "lineage_present": false,
+    "lineage_verified": false,
+    "integrity_valid": false,
+    "promotion_allowed": false,
+    "reviewed_promotions": [],
+    "errors": [
+      "lineage is required for canonical Vara status"
+    ],
+    "promotion_blockers": [
+      "caller-supplied lineage is missing"
+    ],
+    "governance_stage": "annotation_only: runs after scan output is fixed; does not gate, veto, or re-decide Veil or Sentinel dispositions"
+  },
+  "scan_budget": {
+    "tier": "anonymous",
+    "date": "2026-12-31",
+    "used_today": 1,
+    "daily_limit": 5,
+    "remaining_today": 4,
+    "binding_scope": "caller",
+    "resets_at": "2026-12-31T24:00:00Z (next UTC midnight)",
+    "notices": [
+      "sweep_depth_hours capped at 24 for the anonymous tier (requested 720)"
+    ]
+  },
+  "caller": {
+    "tier": "anonymous",
+    "key_id": null,
+    "caller_id": "0454c14b446119ce"
+  }
+}
