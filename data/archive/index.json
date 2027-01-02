@@ -1,5 +1,25 @@
 [
   {
+    "scan_id": "185c244a-8b6a-4025-ab42-27c6e15f6426",
+    "scan_label": "FIR-033 follow-up: Lattice structural signals",
+    "timestamp": "2027-01-02T17:06:24.185606",
+    "config_hash": "8ed8861aeef0c096",
+    "active_planes": [
+      "scientific",
+      "tech",
+      "adjacent_possible",
+      "social",
+      "economic"
+    ],
+    "signal_count": 22,
+    "all_signal_count": 43,
+    "null_result": false,
+    "caller_id": "7205d873bb301263",
+    "caller_tier": "anonymous",
+    "key_id": null,
+    "file": "scan_185c244a.json"
+  },
+  {
     "scan_id": "2a03a9e1-476e-4ce8-9681-773f11918021",
     "scan_label": "anthropic-claude-social-scientific-720h",
     "timestamp": "2026-12-31T20:04:28.229244",
